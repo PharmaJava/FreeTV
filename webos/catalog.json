@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 667,
+   "stars": 674,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 290,
+   "stars": 295,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.129",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.111/com.couchsubs.tv_0.9.129_all.ipk",
-    "ipkSize": 222724,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.114/com.couchsubs.tv_0.9.129_all.ipk",
+    "ipkSize": 222726,
     "ipkHash": {
-     "sha256": "08d0fffd2e04f3f04457dabbca82b508a494e2641b5f6306a9ffaa2e9c0f5236"
+     "sha256": "311d5db4c6de4f3f16e87e5514197c10034a621fbf32273b42acadffd43ddd8d"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -90,28 +90,6 @@
    }
   },
   {
-   "id": "com.mbs.communityhome",
-   "title": "Lg Tv Ha Home Launcher",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
-   "shortDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper.",
-   "github": true,
-   "repo": "github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
-   "stars": 102,
-   "manifest": {
-    "id": "com.mbs.communityhome",
-    "version": "0.6.0",
-    "title": "Lg Tv Ha Home Launcher",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/releases/download/v0.6/com.mbs.communityhome_0.6.0_SAMPLE_all.ipk",
-    "ipkSize": 189444,
-    "ipkHash": {
-     "sha256": "f5b9626e722bf36b9bc8794b801aeb1521711caa1c7701704b777c58f7e06cfd"
-    },
-    "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
-    "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
-   }
-  },
-  {
    "id": "com.denisefremov.luma.player",
    "title": "Luma Player",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
@@ -131,6 +109,28 @@
     },
     "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
     "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
+   }
+  },
+  {
+   "id": "com.mbs.communityhome",
+   "title": "Lg Tv Ha Home Launcher",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
+   "shortDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper.",
+   "github": true,
+   "repo": "github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
+   "stars": 101,
+   "manifest": {
+    "id": "com.mbs.communityhome",
+    "version": "0.6.0",
+    "title": "Lg Tv Ha Home Launcher",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/releases/download/v0.6/com.mbs.communityhome_0.6.0_SAMPLE_all.ipk",
+    "ipkSize": 189444,
+    "ipkHash": {
+     "sha256": "f5b9626e722bf36b9bc8794b801aeb1521711caa1c7701704b777c58f7e06cfd"
+    },
+    "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
+    "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
    }
   },
   {
@@ -184,16 +184,16 @@
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 90,
+   "stars": 92,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.6.0",
     "title": "Nino Game Translator",
     "rootRequired": false,
     "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.6.0/Nino-TV.ipk",
-    "ipkSize": 717750,
+    "ipkSize": 719776,
     "ipkHash": {
-     "sha256": "4e02367c3f4c782940cd5984c8d59a92748bc032880efc3f7bd8780685a707c0"
+     "sha256": "58800fcbc89d7fed1f8ce953599b8ab2c9f4f750f9c13e42dd52c19df08110a9"
     },
     "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
     "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
@@ -206,7 +206,7 @@
    "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 89,
+   "stars": 91,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "1.4.17",
@@ -219,6 +219,28 @@
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
+   }
+  },
+  {
+   "id": "app.vodmax.client",
+   "title": "VodMax",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.vodmax.client.png",
+   "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
+   "github": true,
+   "repo": "github.com/silirim/VodMax",
+   "stars": 84,
+   "manifest": {
+    "id": "app.vodmax.client",
+    "version": "0.6.19",
+    "title": "VodMax",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.19/app.vodmax.client_0.6.19_all.ipk",
+    "ipkSize": 18990,
+    "ipkHash": {
+     "sha256": "66d013988335065fc495014f6885f278d705e160f5c27064a21fabfcc98e2f73"
+    },
+    "sourceUrl": "https://github.com/silirim/VodMax",
+    "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
    }
   },
   {
@@ -241,28 +263,6 @@
     },
     "sourceUrl": "https://github.com/Wouterdek/magic4pc",
     "appDescription": "Allows you to use the magic remote on your LG tv as a mouse for your PC."
-   }
-  },
-  {
-   "id": "app.vodmax.client",
-   "title": "VodMax",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.vodmax.client.png",
-   "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
-   "github": true,
-   "repo": "github.com/silirim/VodMax",
-   "stars": 83,
-   "manifest": {
-    "id": "app.vodmax.client",
-    "version": "0.6.19",
-    "title": "VodMax",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.19/app.vodmax.client_0.6.19_all.ipk",
-    "ipkSize": 18990,
-    "ipkHash": {
-     "sha256": "66d013988335065fc495014f6885f278d705e160f5c27064a21fabfcc98e2f73"
-    },
-    "sourceUrl": "https://github.com/silirim/VodMax",
-    "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
    }
   },
   {
@@ -300,7 +300,7 @@
     "version": "1.1.0",
     "title": "MKCinema",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.39/com.mkcinema.app_1.1.0_all.ipk",
+    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.41/com.mkcinema.app_1.1.0_all.ipk",
     "ipkSize": 147874,
     "ipkHash": {
      "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
@@ -360,7 +360,7 @@
    "shortDescription": "Keep LG webOS TV Dev Mode always on",
    "github": true,
    "repo": "github.com/lennylxx/lg-devmode-forever",
-   "stars": 15,
+   "stars": 16,
    "manifest": {
     "id": "com.lennylxx.devmodeforever",
     "version": "1.0.2",
