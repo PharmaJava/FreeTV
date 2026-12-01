@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 674,
+   "stars": 681,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 295,
+   "stars": 298,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.129",
+    "version": "0.9.130",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.114/com.couchsubs.tv_0.9.129_all.ipk",
-    "ipkSize": 222726,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.119/com.couchsubs.tv_0.9.130_all.ipk",
+    "ipkSize": 222960,
     "ipkHash": {
-     "sha256": "311d5db4c6de4f3f16e87e5514197c10034a621fbf32273b42acadffd43ddd8d"
+     "sha256": "a58ac86ab46f3f4c53616ebd75779523aeac07301dae82828a261322c7d00c2d"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -90,28 +90,6 @@
    }
   },
   {
-   "id": "com.denisefremov.luma.player",
-   "title": "Luma Player",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
-   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
-   "github": true,
-   "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 101,
-   "manifest": {
-    "id": "com.denisefremov.luma.player",
-    "version": "0.0.11",
-    "title": "Luma Player",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
-    "ipkSize": 222926,
-    "ipkHash": {
-     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
-    },
-    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
-    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
-   }
-  },
-  {
    "id": "com.mbs.communityhome",
    "title": "Lg Tv Ha Home Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
@@ -131,6 +109,28 @@
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
+   }
+  },
+  {
+   "id": "com.denisefremov.luma.player",
+   "title": "Luma Player",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
+   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
+   "github": true,
+   "repo": "github.com/funnymataleao/luma-webos-launcher",
+   "stars": 100,
+   "manifest": {
+    "id": "com.denisefremov.luma.player",
+    "version": "0.0.11",
+    "title": "Luma Player",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
+    "ipkSize": 222926,
+    "ipkHash": {
+     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
+    },
+    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
+    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
    }
   },
   {
@@ -184,7 +184,7 @@
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 92,
+   "stars": 96,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.6.0",
@@ -206,7 +206,7 @@
    "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 91,
+   "stars": 94,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "1.4.17",
@@ -266,13 +266,35 @@
    }
   },
   {
+   "id": "com.mkcinema.app",
+   "title": "MKCinema",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
+   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
+   "github": true,
+   "repo": "github.com/itbelikethatbruh/MKCinema",
+   "stars": 76,
+   "manifest": {
+    "id": "com.mkcinema.app",
+    "version": "1.1.0",
+    "title": "MKCinema",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.45/com.mkcinema.app_1.1.0_all.ipk",
+    "ipkSize": 147874,
+    "ipkHash": {
+     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
+    },
+    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
+    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
+   }
+  },
+  {
    "id": "io.github.alexesmm.legacytv",
    "title": "StremCompat",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 73,
+   "stars": 76,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.0",
@@ -285,28 +307,6 @@
     },
     "sourceUrl": "https://github.com/StremCompat/webos",
     "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
-   }
-  },
-  {
-   "id": "com.mkcinema.app",
-   "title": "MKCinema",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
-   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
-   "github": true,
-   "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 73,
-   "manifest": {
-    "id": "com.mkcinema.app",
-    "version": "1.1.0",
-    "title": "MKCinema",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.41/com.mkcinema.app_1.1.0_all.ipk",
-    "ipkSize": 147874,
-    "ipkHash": {
-     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
-    },
-    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
-    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
    }
   },
   {
@@ -360,7 +360,7 @@
    "shortDescription": "Keep LG webOS TV Dev Mode always on",
    "github": true,
    "repo": "github.com/lennylxx/lg-devmode-forever",
-   "stars": 16,
+   "stars": 17,
    "manifest": {
     "id": "com.lennylxx.devmodeforever",
     "version": "1.0.2",
@@ -373,6 +373,28 @@
     },
     "sourceUrl": "https://github.com/lennylxx/lg-devmode-forever",
     "appDescription": "Keep LG webOS TV Dev Mode always on"
+   }
+  },
+  {
+   "id": "io.github.theogal.homehelper.settings",
+   "title": "Home Helper Settings",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.theogal.homehelper.settings.png",
+   "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
+   "github": true,
+   "repo": "github.com/TheoGal/lg-homehelper",
+   "stars": 15,
+   "manifest": {
+    "id": "io.github.theogal.homehelper.settings",
+    "version": "1.2.2",
+    "title": "Home Helper Settings",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.2/io.github.theogal.homehelper.settings_1.2.2_all.ipk",
+    "ipkSize": 111156,
+    "ipkHash": {
+     "sha256": "aaee15bd4385f18766ca8183dd09c63f942ab75f7e452278fb641812be5e10d6"
+    },
+    "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
+    "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
    }
   }
  ]
