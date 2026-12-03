@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 681,
+   "stars": 683,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 298,
+   "stars": 301,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.130",
+    "version": "0.9.132",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.119/com.couchsubs.tv_0.9.130_all.ipk",
-    "ipkSize": 222960,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.121/com.couchsubs.tv_0.9.132_all.ipk",
+    "ipkSize": 226548,
     "ipkHash": {
-     "sha256": "a58ac86ab46f3f4c53616ebd75779523aeac07301dae82828a261322c7d00c2d"
+     "sha256": "052a0ecec3cb2a9d353cd16290202fff52bc552dd27030af20f5afd38ba96090"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -90,6 +90,28 @@
    }
   },
   {
+   "id": "com.denisefremov.luma.player",
+   "title": "Luma Player",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
+   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
+   "github": true,
+   "repo": "github.com/funnymataleao/luma-webos-launcher",
+   "stars": 101,
+   "manifest": {
+    "id": "com.denisefremov.luma.player",
+    "version": "0.0.11",
+    "title": "Luma Player",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
+    "ipkSize": 222926,
+    "ipkHash": {
+     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
+    },
+    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
+    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
+   }
+  },
+  {
    "id": "com.mbs.communityhome",
    "title": "Lg Tv Ha Home Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
@@ -109,28 +131,6 @@
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
-   }
-  },
-  {
-   "id": "com.denisefremov.luma.player",
-   "title": "Luma Player",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
-   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
-   "github": true,
-   "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 100,
-   "manifest": {
-    "id": "com.denisefremov.luma.player",
-    "version": "0.0.11",
-    "title": "Luma Player",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
-    "ipkSize": 222926,
-    "ipkHash": {
-     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
-    },
-    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
-    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
    }
   },
   {
@@ -156,35 +156,13 @@
    }
   },
   {
-   "id": "com.spacesarmat.torrplayer",
-   "title": "OMP",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
-   "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
-   "github": true,
-   "repo": "github.com/spacesarmat/omp",
-   "stars": 97,
-   "manifest": {
-    "id": "com.spacesarmat.torrplayer",
-    "version": "0.30.4",
-    "title": "OMP",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.4/OMP-0.30.4-webOS.ipk",
-    "ipkSize": 1257308,
-    "ipkHash": {
-     "sha256": "c21f4429edc2228f507c3dd79e449d254089c34fbc0c0fc9d30895a9e7242fab"
-    },
-    "sourceUrl": "https://github.com/spacesarmat/omp",
-    "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
-   }
-  },
-  {
    "id": "com.ninotranslator.tv",
    "title": "Nino Game Translator",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.ninotranslator.tv.png",
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 96,
+   "stars": 98,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.6.0",
@@ -200,13 +178,35 @@
    }
   },
   {
+   "id": "com.spacesarmat.torrplayer",
+   "title": "OMP",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
+   "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
+   "github": true,
+   "repo": "github.com/spacesarmat/omp",
+   "stars": 96,
+   "manifest": {
+    "id": "com.spacesarmat.torrplayer",
+    "version": "0.30.4",
+    "title": "OMP",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.4/OMP-0.30.4-webOS.ipk",
+    "ipkSize": 1257308,
+    "ipkHash": {
+     "sha256": "c21f4429edc2228f507c3dd79e449d254089c34fbc0c0fc9d30895a9e7242fab"
+    },
+    "sourceUrl": "https://github.com/spacesarmat/omp",
+    "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
+   }
+  },
+  {
    "id": "com.knikt.apltv",
    "title": "APL TV",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
    "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 94,
+   "stars": 95,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "1.4.17",
@@ -266,6 +266,28 @@
    }
   },
   {
+   "id": "io.github.alexesmm.legacytv",
+   "title": "StremCompat",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
+   "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
+   "github": true,
+   "repo": "github.com/StremCompat/webos",
+   "stars": 77,
+   "manifest": {
+    "id": "io.github.alexesmm.legacytv",
+    "version": "4.8.0",
+    "title": "StremCompat",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.8.0/StremCompat-v4.8.0-1080p.ipk",
+    "ipkSize": 6736164,
+    "ipkHash": {
+     "sha256": "8cb8223dbb02a4dc013d1d0e97ba6517042f7ceb5ee4b23d41a90a0161a6652f"
+    },
+    "sourceUrl": "https://github.com/StremCompat/webos",
+    "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
+   }
+  },
+  {
    "id": "com.mkcinema.app",
    "title": "MKCinema",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
@@ -285,28 +307,6 @@
     },
     "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
     "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
-   }
-  },
-  {
-   "id": "io.github.alexesmm.legacytv",
-   "title": "StremCompat",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
-   "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
-   "github": true,
-   "repo": "github.com/StremCompat/webos",
-   "stars": 76,
-   "manifest": {
-    "id": "io.github.alexesmm.legacytv",
-    "version": "4.8.0",
-    "title": "StremCompat",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.8.0/StremCompat-v4.8.0-1080p.ipk",
-    "ipkSize": 6736164,
-    "ipkHash": {
-     "sha256": "8cb8223dbb02a4dc013d1d0e97ba6517042f7ceb5ee4b23d41a90a0161a6652f"
-    },
-    "sourceUrl": "https://github.com/StremCompat/webos",
-    "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
    }
   },
   {
