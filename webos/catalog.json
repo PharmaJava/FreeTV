@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 683,
+   "stars": 685,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 301,
+   "stars": 302,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.132",
+    "version": "0.9.133",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.121/com.couchsubs.tv_0.9.132_all.ipk",
-    "ipkSize": 226548,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.122/com.couchsubs.tv_0.9.133_all.ipk",
+    "ipkSize": 227122,
     "ipkHash": {
-     "sha256": "052a0ecec3cb2a9d353cd16290202fff52bc552dd27030af20f5afd38ba96090"
+     "sha256": "1ca72f5ecea556194dad824dcda6a6bd7058e614d25cb43d86c73bd7b61e9d84"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -90,6 +90,28 @@
    }
   },
   {
+   "id": "app.torsher.webos",
+   "title": "Torsher",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
+   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
+   "github": true,
+   "repo": "github.com/torsher-app/torsher",
+   "stars": 102,
+   "manifest": {
+    "id": "app.torsher.webos",
+    "version": "1.10.0",
+    "title": "Torsher",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.10.0/app.torsher.webos_1.10.0_all.ipk",
+    "ipkSize": 199062,
+    "ipkHash": {
+     "sha256": "103422371388d233a66ff5c0e15b30a82bdf43f189d6f80f79fe11b352c5ebe8"
+    },
+    "sourceUrl": "https://github.com/torsher-app/torsher",
+    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
+   }
+  },
+  {
    "id": "com.denisefremov.luma.player",
    "title": "Luma Player",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
@@ -134,35 +156,13 @@
    }
   },
   {
-   "id": "app.torsher.webos",
-   "title": "Torsher",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
-   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
-   "github": true,
-   "repo": "github.com/torsher-app/torsher",
-   "stars": 99,
-   "manifest": {
-    "id": "app.torsher.webos",
-    "version": "1.10.0",
-    "title": "Torsher",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.10.0/app.torsher.webos_1.10.0_all.ipk",
-    "ipkSize": 199062,
-    "ipkHash": {
-     "sha256": "103422371388d233a66ff5c0e15b30a82bdf43f189d6f80f79fe11b352c5ebe8"
-    },
-    "sourceUrl": "https://github.com/torsher-app/torsher",
-    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
-   }
-  },
-  {
    "id": "com.ninotranslator.tv",
    "title": "Nino Game Translator",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.ninotranslator.tv.png",
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 98,
+   "stars": 99,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.6.0",
@@ -206,7 +206,7 @@
    "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 95,
+   "stars": 96,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "1.4.17",
@@ -228,7 +228,7 @@
    "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
    "github": true,
    "repo": "github.com/silirim/VodMax",
-   "stars": 84,
+   "stars": 85,
    "manifest": {
     "id": "app.vodmax.client",
     "version": "0.6.19",
@@ -329,6 +329,28 @@
     },
     "sourceUrl": "https://github.com/partridgeworks/webos-launcher",
     "appDescription": "Minimalist home-screen launcher for LG webOS TVs (webOS 6 / Chrome 79). No root required."
+   }
+  },
+  {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 50,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.126",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.126/io.github.sarahahzub.webosatl_0.2.126_arm.ipk",
+    "ipkSize": 113561468,
+    "ipkHash": {
+     "sha256": "52c7c14219b35d481705a69275b1088a9413bbc7ac9a77d7a5a771b68df212ab"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
