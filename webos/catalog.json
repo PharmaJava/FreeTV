@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 685,
+   "stars": 688,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 302,
+   "stars": 305,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.133",
+    "version": "0.9.134",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.122/com.couchsubs.tv_0.9.133_all.ipk",
-    "ipkSize": 227122,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.123/com.couchsubs.tv_0.9.134_all.ipk",
+    "ipkSize": 227430,
     "ipkHash": {
-     "sha256": "1ca72f5ecea556194dad824dcda6a6bd7058e614d25cb43d86c73bd7b61e9d84"
+     "sha256": "69329ab4e25d5da0264cd40637860a025c704616f5fa0f3e04981f23ea7fa3ef"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -118,7 +118,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 101,
+   "stars": 102,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -178,6 +178,28 @@
    }
   },
   {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
+   "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
+   "github": true,
+   "repo": "github.com/Knikt/APL-TV",
+   "stars": 97,
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "1.4.17",
+    "title": "APL TV",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v1.4.17/apl-tv-v1.4.17-lg-webos.ipk",
+    "ipkSize": 1158206,
+    "ipkHash": {
+     "sha256": "8f9b5a5000e84b5f532c36f364c00217ff0665121a5d589ab9bc2bce7648ab8f"
+    },
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
+   }
+  },
+  {
    "id": "com.spacesarmat.torrplayer",
    "title": "OMP",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
@@ -197,28 +219,6 @@
     },
     "sourceUrl": "https://github.com/spacesarmat/omp",
     "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
-   }
-  },
-  {
-   "id": "com.knikt.apltv",
-   "title": "APL TV",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
-   "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
-   "github": true,
-   "repo": "github.com/Knikt/APL-TV",
-   "stars": 96,
-   "manifest": {
-    "id": "com.knikt.apltv",
-    "version": "1.4.17",
-    "title": "APL TV",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v1.4.17/apl-tv-v1.4.17-lg-webos.ipk",
-    "ipkSize": 1158206,
-    "ipkHash": {
-     "sha256": "8f9b5a5000e84b5f532c36f364c00217ff0665121a5d589ab9bc2bce7648ab8f"
-    },
-    "sourceUrl": "https://github.com/Knikt/APL-TV",
-    "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
    }
   },
   {
@@ -266,6 +266,28 @@
    }
   },
   {
+   "id": "com.mkcinema.app",
+   "title": "MKCinema",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
+   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
+   "github": true,
+   "repo": "github.com/itbelikethatbruh/MKCinema",
+   "stars": 77,
+   "manifest": {
+    "id": "com.mkcinema.app",
+    "version": "1.1.0",
+    "title": "MKCinema",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.48/com.mkcinema.app_1.1.0_all.ipk",
+    "ipkSize": 147874,
+    "ipkHash": {
+     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
+    },
+    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
+    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
+   }
+  },
+  {
    "id": "io.github.alexesmm.legacytv",
    "title": "StremCompat",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
@@ -288,25 +310,25 @@
    }
   },
   {
-   "id": "com.mkcinema.app",
-   "title": "MKCinema",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
-   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
-   "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 76,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 63,
    "manifest": {
-    "id": "com.mkcinema.app",
-    "version": "1.1.0",
-    "title": "MKCinema",
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.138",
+    "title": "ATL WebOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.45/com.mkcinema.app_1.1.0_all.ipk",
-    "ipkSize": 147874,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.138/io.github.sarahahzub.webosatl_0.2.138_arm.ipk",
+    "ipkSize": 113580244,
     "ipkHash": {
-     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
+     "sha256": "f460b56cab99873d4c838f2d8c5298b3c90c24a4a386be622c6825f00f4877f6"
     },
-    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
-    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -332,35 +354,13 @@
    }
   },
   {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 50,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.126",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.126/io.github.sarahahzub.webosatl_0.2.126_arm.ipk",
-    "ipkSize": 113561468,
-    "ipkHash": {
-     "sha256": "52c7c14219b35d481705a69275b1088a9413bbc7ac9a77d7a5a771b68df212ab"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
-   }
-  },
-  {
    "id": "com.zui.player",
    "title": "ZUI",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.zui.player.png",
    "shortDescription": "Rootless IPTV player for LG webOS TVs, designed for Developer Mode deployment.",
    "github": true,
    "repo": "github.com/ZUI-WebOS/ZUI-IPTV-Player",
-   "stars": 21,
+   "stars": 22,
    "manifest": {
     "id": "com.zui.player",
     "version": "1.0.1",
@@ -398,25 +398,25 @@
    }
   },
   {
-   "id": "io.github.theogal.homehelper.settings",
-   "title": "Home Helper Settings",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.theogal.homehelper.settings.png",
-   "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
+   "id": "io.github.andreswhr.octane.twitch",
+   "title": "Octane for Twitch",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.andreswhr.octane.twitch.png",
+   "shortDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)",
    "github": true,
-   "repo": "github.com/TheoGal/lg-homehelper",
+   "repo": "github.com/andreswhr/octane-twitch",
    "stars": 15,
    "manifest": {
-    "id": "io.github.theogal.homehelper.settings",
-    "version": "1.2.2",
-    "title": "Home Helper Settings",
+    "id": "io.github.andreswhr.octane.twitch",
+    "version": "0.3.1",
+    "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.2/io.github.theogal.homehelper.settings_1.2.2_all.ipk",
-    "ipkSize": 111156,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.3.1/io.github.andreswhr.octane.twitch_0.3.1_arm.ipk",
+    "ipkSize": 2226702,
     "ipkHash": {
-     "sha256": "aaee15bd4385f18766ca8183dd09c63f942ab75f7e452278fb641812be5e10d6"
+     "sha256": "8a409ff3592e670595c4616e8a0ebe1d99ed2398bafee497174e2a076f632a74"
     },
-    "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
-    "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
+    "sourceUrl": "https://github.com/andreswhr/octane-twitch",
+    "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
    }
   }
  ]
