@@ -472,6 +472,52 @@ Promise.resolve()
     });
   })
   .then(function () {
+    console.log('Stremio Claude when api.github.com cannot be read (older TVs)');
+    return ok('the Store takes it from the project\'s Pages feed, only our id, only a package on that site, only with its SHA-256', async function () {
+      function feed(pkgs) {
+        var s = new Store({}), asked = [];
+        s.exec = async function (c, cmd) {
+          asked.push(cmd);
+          if (/api\.github\.com/.test(cmd)) return {code: 60, out: '', err: 'curl: (60) SSL certificate problem'};
+          if (/pharmajava\.github\.io\/webos\/apps\.json/.test(cmd)) return {code: 0, out: JSON.stringify({packages: pkgs}), err: ''};
+          return {code: 22, out: '', err: ''};
+        };
+        s.asked = asked;
+        return s;
+      }
+      function entry(over) {
+        var m = {id: 'tv.stremioorigin.app', version: '1.6.3', rootRequired: false, ipkUrl: 'https://pharmajava.github.io/webos/tv.stremioorigin.app_1.6.3_arm.ipk', ipkHash: {sha256: 'c'.repeat(64)}};
+        for (var k in over) m[k] = over[k];
+        return {id: m.id, manifest: m};
+      }
+      var cache = require(path.join(root, 'store-service', 'store.js')).GH_CACHE, before = {};
+      Object.keys(cache).forEach(function (k) { before[k] = cache[k]; });
+      delete cache['PharmaJava/webos'];
+      var s = feed([{id: 'other.app', manifest: {id: 'other.app', version: '9.9.9', ipkUrl: 'https://pharmajava.github.io/webos/o.ipk', ipkHash: {sha256: 'd'.repeat(64)}}}, entry({})]);
+      var p = await s.githubPackage(null, 'PharmaJava/webos');
+      assert.strictEqual(p.id, 'tv.stremioorigin.app');
+      assert.strictEqual(p.title, 'Stremio Claude');
+      assert.strictEqual(p.manifest.version, '1.6.3');
+      assert.strictEqual(p.manifest.ipkHash.sha256, 'c'.repeat(64));
+      assert.ok(p.own, 'still our own project');
+      function fresh() { Object.keys(cache).forEach(function (k) { delete cache[k]; }); }
+      async function refused(over, repo) {
+        fresh();
+        try { await feed([entry(over)]).githubPackage(null, repo || 'PharmaJava/webos'); } catch (e) { return true; }
+        return false;
+      }
+      assert.ok(await refused({ipkUrl: 'https://evil.example.com/tv.stremioorigin.app_1.6.3_arm.ipk'}), 'a package on another site');
+      assert.ok(await refused({ipkUrl: 'https://pharmajava.github.io/other/tv.stremioorigin.app_1.6.3_arm.ipk'}), 'a package on another project\'s site');
+      assert.ok(await refused({ipkHash: {}}), 'no SHA-256');
+      assert.ok(await refused({rootRequired: true}), 'root');
+      assert.ok(await refused({id: 'other.app'}), 'an id that is not ours');
+      assert.ok(!(await refused({})), 'the good one passes');
+      assert.ok(await refused({}, 'someone/else'), 'a project without a Pages feed gets no fallback');
+      fresh();
+      Object.keys(before).forEach(function (k) { cache[k] = before[k]; });   // the next checks lean on what was cached before
+    });
+  })
+  .then(function () {
     console.log('our Stremio over the catalogue\'s');
     return ok('Stremio Claude from PharmaJava/webos replaces the original Stremio Origin the webOS Homebrew catalogue lists under the same id; a repository the person added never replaces an entry', async function () {
       var sha = 'b'.repeat(64);
