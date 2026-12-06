@@ -125,6 +125,8 @@ var GITHUB_TITLES = {'PharmaJava/webos': 'Stremio Claude', '4gray/iptvnator': 'I
 var OWN_IDS = ['tv.stremioorigin.app'];
 var REPO_RE = /^[A-Za-z0-9_.-]{1,39}\/[A-Za-z0-9_.-]{1,100}$/;
 var GH_CACHE = {};
+// Our own projects' GitHub Pages feeds (apps.json with each package's SHA-256), read when api.github.com cannot be (older TVs).
+var PAGES_FEEDS = {'PharmaJava/webos': 'https://pharmajava.github.io/webos/apps.json'};
 
 /** A GitHub release package's copy on the project's own Pages site: https://github.com/o/r/releases/download/v/f.ipk -> https://o.github.io/r/f.ipk ('' otherwise). */
 function githubMirror(url) {
@@ -152,6 +154,11 @@ Store.prototype.githubPackage = async function (conn, repo) {
   // The newest release that has a webOS package: a project can publish other ones in between (PharmaJava/webos publishes its
   // Android TV APK as android-tv-v*), and "latest" may be one of those.
   var r = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 40' + head + q('https://api.github.com/repos/' + repo + '/releases?per_page=15'));
+  if (r.code !== 0 && PAGES_FEEDS[repo]) {
+    // An older TV may not trust api.github.com's certificate (the same Sectigo ECC as github.com's): our own project's Pages feed instead.
+    this.log('github ' + repo + ': api.github.com failed (' + (r.err.trim().split('\n').pop() || 'no answer') + '), trying its Pages feed');
+    return this.pagesPackage(conn, repo);
+  }
   if (r.code !== 0) throw fail('No pude leer la última versión de ' + repo + ' en GitHub (' + (r.err.trim().split('\n').pop() || 'sin respuesta') + ').');
   var rels, rel = null;
   try { rels = JSON.parse(r.out); } catch (e) { throw fail('GitHub no respondió con el formato esperado.'); }
@@ -187,6 +194,32 @@ Store.prototype.githubPackage = async function (conn, repo) {
   var title = GITHUB_TITLES[repo] || repo.split('/')[1];
   var pkg = {id: nm[1], title: title, github: true, own: GITHUB_DEFAULT.indexOf(repo) >= 0, repo: 'github.com/' + repo, shortDescription: '',
     manifest: {id: nm[1], version: nm[2], title: title, rootRequired: false, ipkUrl: ipk.browser_download_url, ipkSize: ipk.size || 0, ipkHash: {sha256: hash},
+      sourceUrl: 'https://github.com/' + repo, appDescription: ''}};
+  GH_CACHE[repo] = {at: Date.now(), pkg: pkg};
+  return pkg;
+};
+
+/**
+ * Our own project's latest webOS package from its GitHub Pages feed (a webOS Homebrew style apps.json, served with Let's Encrypt's
+ * certificate), for a TV that cannot read api.github.com. Only for the projects in PAGES_FEEDS, only the ids that project publishes
+ * (OWN_IDS), only a package on that same Pages site, and only with its SHA-256: the download is checked against it like any other.
+ */
+Store.prototype.pagesPackage = async function (conn, repo) {
+  var url = PAGES_FEEDS[repo], site = url.replace(/[^\/]*$/, '');
+  var r = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 40 ' + q(url));
+  if (r.code !== 0) throw fail('No pude leer la última versión de ' + repo + ' ni en GitHub ni en su web (' + (r.err.trim().split('\n').pop() || 'sin respuesta') + ').');
+  var list;
+  try { list = JSON.parse(r.out).packages; } catch (e) { throw fail('La web de ' + repo + ' no respondió con el formato esperado.'); }
+  var p = (Array.isArray(list) ? list : []).filter(function (x) { return x && OWN_IDS.indexOf(x.id) >= 0 && x.manifest && x.manifest.id === x.id; })[0];
+  if (!p) throw fail('La web de ' + repo + ' no trae ningún paquete suyo.');
+  var m = p.manifest, hash = String((m.ipkHash || {}).sha256 || '').toLowerCase(), version = String(m.version || '');
+  if (m.rootRequired) throw fail('Ese paquete necesita root: no lo instalo.');
+  if (!/^\d[0-9A-Za-z.+-]*$/.test(version)) throw fail('La web de ' + repo + ' no dice qué versión es.');
+  if (typeof m.ipkUrl !== 'string' || m.ipkUrl.indexOf(site) !== 0 || !/\.ipk$/i.test(m.ipkUrl) || !URL_RE.test(m.ipkUrl)) throw fail('La dirección del paquete no es de la web de ' + repo + '.');
+  if (!SHA_RE.test(hash)) throw fail(repo + ' no publica el hash SHA-256 de su paquete en su web: no lo instalo sin poder comprobarlo.');
+  var title = GITHUB_TITLES[repo] || repo.split('/')[1];
+  var pkg = {id: p.id, title: title, github: true, own: GITHUB_DEFAULT.indexOf(repo) >= 0, repo: 'github.com/' + repo, shortDescription: '',
+    manifest: {id: p.id, version: version, title: title, rootRequired: false, ipkUrl: m.ipkUrl, ipkSize: m.ipkSize || 0, ipkHash: {sha256: hash},
       sourceUrl: 'https://github.com/' + repo, appDescription: ''}};
   GH_CACHE[repo] = {at: Date.now(), pkg: pkg};
   return pkg;
@@ -640,4 +673,4 @@ Store.prototype.check = async function () {
   }
 };
 
-module.exports = {Store: Store, CAUTION: CAUTION, PROTECTED: PROTECTED, isNewer: isNewer, githubRepo: githubRepo, githubMirror: githubMirror, GITHUB_DEFAULT: GITHUB_DEFAULT};
+module.exports = {Store: Store, CAUTION: CAUTION, PROTECTED: PROTECTED, isNewer: isNewer, githubRepo: githubRepo, githubMirror: githubMirror, GITHUB_DEFAULT: GITHUB_DEFAULT, GH_CACHE: GH_CACHE};

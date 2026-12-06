@@ -3,6 +3,15 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.20.1 (2026-12-06)
+
+### Fixed (LG)
+- **Stremio Claude did not show up or update in the Store on older TVs.** The Store reads the project's releases from api.github.com,
+  whose certificate (Sectigo ECC, the same as github.com's) an older TV's curl may not trust: Stremio Claude was then left out of the
+  Store and its updates. When api.github.com cannot be read, the Store now takes it from the project's own GitHub Pages feed
+  (`pharmajava.github.io/webos/apps.json`, Let's Encrypt): only Stremio Claude's id, only a package on that same site, only with its
+  SHA-256, and the download is checked against it like any other. Not tried on a TV that has the problem yet.
+
 ## 2.20.0 (2026-11-26)
 
 ### Added (LG)
