@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 691,
+   "stars": 698,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 306,
+   "stars": 307,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.134",
+    "version": "0.9.140",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.123/com.couchsubs.tv_0.9.134_all.ipk",
-    "ipkSize": 227430,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.125/com.couchsubs.tv_0.9.140_all.ipk",
+    "ipkSize": 231408,
     "ipkHash": {
-     "sha256": "69329ab4e25d5da0264cd40637860a025c704616f5fa0f3e04981f23ea7fa3ef"
+     "sha256": "6b41912f0cb466d785e25d1ac1535d2b78512a77274a140a4cb82fbfa12ab88c"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -99,13 +99,13 @@
    "stars": 103,
    "manifest": {
     "id": "app.torsher.webos",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "title": "Torsher",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.10.0/app.torsher.webos_1.10.0_all.ipk",
-    "ipkSize": 199062,
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.11.0/app.torsher.webos_1.11.0_all.ipk",
+    "ipkSize": 199432,
     "ipkHash": {
-     "sha256": "103422371388d233a66ff5c0e15b30a82bdf43f189d6f80f79fe11b352c5ebe8"
+     "sha256": "0aedd7602fc6dda46ac109539d177109138cc06f55c3206b916c62f339d50d17"
     },
     "sourceUrl": "https://github.com/torsher-app/torsher",
     "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
@@ -131,6 +131,28 @@
     },
     "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
     "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
+   }
+  },
+  {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
+   "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
+   "github": true,
+   "repo": "github.com/Knikt/APL-TV",
+   "stars": 101,
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "1.4.17",
+    "title": "APL TV",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v1.4.17/apl-tv-v1.4.17-lg-webos.ipk",
+    "ipkSize": 1158206,
+    "ipkHash": {
+     "sha256": "8f9b5a5000e84b5f532c36f364c00217ff0665121a5d589ab9bc2bce7648ab8f"
+    },
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
    }
   },
   {
@@ -168,35 +190,13 @@
     "version": "4.6.0",
     "title": "Nino Game Translator",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.0/Nino-TV.ipk",
+    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.1/Nino-TV.ipk",
     "ipkSize": 719776,
     "ipkHash": {
      "sha256": "58800fcbc89d7fed1f8ce953599b8ab2c9f4f750f9c13e42dd52c19df08110a9"
     },
     "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
     "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
-   }
-  },
-  {
-   "id": "com.knikt.apltv",
-   "title": "APL TV",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
-   "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
-   "github": true,
-   "repo": "github.com/Knikt/APL-TV",
-   "stars": 100,
-   "manifest": {
-    "id": "com.knikt.apltv",
-    "version": "1.4.17",
-    "title": "APL TV",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v1.4.17/apl-tv-v1.4.17-lg-webos.ipk",
-    "ipkSize": 1158206,
-    "ipkHash": {
-     "sha256": "8f9b5a5000e84b5f532c36f364c00217ff0665121a5d589ab9bc2bce7648ab8f"
-    },
-    "sourceUrl": "https://github.com/Knikt/APL-TV",
-    "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
    }
   },
   {
@@ -272,7 +272,7 @@
    "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
    "github": true,
    "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 78,
+   "stars": 80,
    "manifest": {
     "id": "com.mkcinema.app",
     "version": "1.1.0",
@@ -294,7 +294,7 @@
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 77,
+   "stars": 79,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.0",
@@ -338,7 +338,7 @@
    "shortDescription": "Minimalist home-screen launcher for LG webOS TVs (webOS 6 / Chrome 79). No root required.",
    "github": true,
    "repo": "github.com/partridgeworks/webos-launcher",
-   "stars": 57,
+   "stars": 58,
    "manifest": {
     "id": "works.partridge.webos-launcher",
     "version": "1.0.0",
@@ -398,6 +398,28 @@
    }
   },
   {
+   "id": "io.github.theogal.homehelper.settings",
+   "title": "Home Helper Settings",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.theogal.homehelper.settings.png",
+   "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
+   "github": true,
+   "repo": "github.com/TheoGal/lg-homehelper",
+   "stars": 16,
+   "manifest": {
+    "id": "io.github.theogal.homehelper.settings",
+    "version": "1.2.2",
+    "title": "Home Helper Settings",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.2/io.github.theogal.homehelper.settings_1.2.2_all.ipk",
+    "ipkSize": 111156,
+    "ipkHash": {
+     "sha256": "aaee15bd4385f18766ca8183dd09c63f942ab75f7e452278fb641812be5e10d6"
+    },
+    "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
+    "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
+   }
+  },
+  {
    "id": "io.github.andreswhr.octane.twitch",
    "title": "Octane for Twitch",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.andreswhr.octane.twitch.png",
@@ -407,13 +429,13 @@
    "stars": 16,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.3.1/io.github.andreswhr.octane.twitch_0.3.1_arm.ipk",
-    "ipkSize": 2226702,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.4.0/io.github.andreswhr.octane.twitch_0.4.0_arm.ipk",
+    "ipkSize": 2261628,
     "ipkHash": {
-     "sha256": "8a409ff3592e670595c4616e8a0ebe1d99ed2398bafee497174e2a076f632a74"
+     "sha256": "fac5e6326e03105ebe257665de94ddc276dec245541ba07d79e938d754d3892d"
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
