@@ -10,13 +10,13 @@
    "id": "tv.stremioorigin.app",
    "minSdk": 24,
    "repo": "PharmaJava/webos",
-   "sha256": "0002692c5d640e1c6373e889bff468ab14734f3d8bb30f77a64841167e1dba7d",
-   "size": 17756259,
-   "tag": "android-tv-v1.6.2",
+   "sha256": "9ec583be618add51c3a51d02bc4c19b760e44479d66da4e3e12d8fb3141892ac",
+   "size": 17756571,
+   "tag": "android-tv-v1.6.3",
    "title": "Stremio Claude",
-   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.6.2/StremioClaude-AndroidTV-1.6.2.apk",
-   "version": "1.6.2",
-   "versionCode": 10602
+   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.6.3/StremioClaude-AndroidTV-1.6.3.apk",
+   "version": "1.6.3",
+   "versionCode": 10603
   },
   {
    "desc": [
@@ -44,13 +44,13 @@
    "id": "org.jellyfin.androidtv",
    "minSdk": 23,
    "repo": "jellyfin/jellyfin-androidtv",
-   "sha256": "5a9ec1d489b542eafc6fe628278f6aa2c077fd1b15f8f9b7da1924b52566111c",
-   "size": 29957341,
-   "tag": "v0.20.1",
+   "sha256": "c7e2c84f916a43d8403b117d64cfd289d0fac16fa86233e9aa06acdf90ac9701",
+   "size": 29957352,
+   "tag": "v0.20.2",
    "title": "Jellyfin",
-   "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.1/jellyfin-androidtv-v0.20.1-release.apk",
-   "version": "0.20.1",
-   "versionCode": 200199
+   "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.2/jellyfin-androidtv-v0.20.2-release.apk",
+   "version": "0.20.2",
+   "versionCode": 200299
   },
   {
    "desc": [
@@ -78,13 +78,13 @@
    "id": "org.courville.nova",
    "minSdk": 23,
    "repo": "nova-video-player/aos-AVP",
-   "sha256": "17dc371d25b56c0c40beff141028dc6b333c0ab11501abc3015b56e141d13960",
-   "size": 32819422,
-   "tag": "v6.6.9",
+   "sha256": "dcb26580cdc8f2a29eaed30abfdfe4ca3bbd347b471dca52dfa98233a90bf99c",
+   "size": 30652894,
+   "tag": "v6.6.10",
    "title": "Nova Video Player",
-   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.9/org.courville.nova-2676590-6.6.9-20261130.1943-armeabi-v7a-release.apk",
-   "version": "6.6.9-20261130.1943",
-   "versionCode": 2676590
+   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.10/org.courville.nova-2677105-6.6.10-20261206.1838-armeabi-v7a-release.apk",
+   "version": "6.6.10-20261206.1838",
+   "versionCode": 2677105
   },
   {
    "desc": [
