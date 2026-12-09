@@ -7,19 +7,19 @@
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/space.nuvio.native.legacy.png",
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
-   "repo": "github.com/VRF-Tech/nuvio-native-legacy",
-   "stars": 700,
+   "repo": "github.com/iqui27/nuvio-native-legacy",
+   "stars": 705,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
     "title": "Nuvio Legacy",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/VRF-Tech/nuvio-native-legacy/releases/download/v2.0.8/space.nuvio.native.legacy_2.0.8_arm.ipk",
+    "ipkUrl": "https://github.com/iqui27/nuvio-native-legacy/releases/download/v2.0.8/space.nuvio.native.legacy_2.0.8_arm.ipk",
     "ipkSize": 65645392,
     "ipkHash": {
      "sha256": "cea89bbc27940c0a966f0b972f58dddfbb8f5616a6df8a3f1efa7e9ec05ad9ce"
     },
-    "sourceUrl": "https://github.com/VRF-Tech/nuvio-native-legacy",
+    "sourceUrl": "https://github.com/iqui27/nuvio-native-legacy",
     "appDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9), plus a WebAssembly .wgt for Tizen 5.5+. Install from the Homebrew Channel or the releases."
    }
   },
@@ -30,7 +30,7 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 308,
+   "stars": 309,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.140",
@@ -90,13 +90,35 @@
    }
   },
   {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
+   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
+   "github": true,
+   "repo": "github.com/Knikt/APL-TV",
+   "stars": 105,
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "2.0.2",
+    "title": "APL TV",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.0.2/apl-tv-lg-webos.ipk",
+    "ipkSize": 1586612,
+    "ipkHash": {
+     "sha256": "1fc26c3e747777bf0ded6bf356b944595534bc9838f7f808e5d8cbd97750e229"
+    },
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
+   }
+  },
+  {
    "id": "app.torsher.webos",
    "title": "Torsher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
    "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
    "github": true,
    "repo": "github.com/torsher-app/torsher",
-   "stars": 104,
+   "stars": 103,
    "manifest": {
     "id": "app.torsher.webos",
     "version": "1.11.0",
@@ -131,28 +153,6 @@
     },
     "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
     "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
-   }
-  },
-  {
-   "id": "com.knikt.apltv",
-   "title": "APL TV",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
-   "shortDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launche",
-   "github": true,
-   "repo": "github.com/Knikt/APL-TV",
-   "stars": 102,
-   "manifest": {
-    "id": "com.knikt.apltv",
-    "version": "1.4.17",
-    "title": "APL TV",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v1.4.17/apl-tv-v1.4.17-lg-webos.ipk",
-    "ipkSize": 1158206,
-    "ipkHash": {
-     "sha256": "8f9b5a5000e84b5f532c36f364c00217ff0665121a5d589ab9bc2bce7648ab8f"
-    },
-    "sourceUrl": "https://github.com/Knikt/APL-TV",
-    "appDescription": "An Apple TV style IPTV player for Samsung (Tizen), LG (webOS) and Android TV. Your own M3U and Xtream playlists, in the style of APL Launcher."
    }
   },
   {
@@ -228,7 +228,7 @@
    "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
    "github": true,
    "repo": "github.com/silirim/VodMax",
-   "stars": 85,
+   "stars": 86,
    "manifest": {
     "id": "app.vodmax.client",
     "version": "0.6.19",
@@ -316,16 +316,16 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 75,
+   "stars": 79,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.180",
+    "version": "0.2.183",
     "title": "ATL WebOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.180/io.github.sarahahzub.webosatl_0.2.180_arm.ipk",
-    "ipkSize": 113617208,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
+    "ipkSize": 113617712,
     "ipkHash": {
-     "sha256": "8e8b88cb78b87ed2f42050c795faeb3ea12bd8b963864d0d097cba0d1e6f4763"
+     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
     },
     "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
     "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
@@ -376,6 +376,28 @@
    }
   },
   {
+   "id": "io.github.theogal.homehelper.settings",
+   "title": "Home Helper Settings",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.theogal.homehelper.settings.png",
+   "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
+   "github": true,
+   "repo": "github.com/TheoGal/lg-homehelper",
+   "stars": 18,
+   "manifest": {
+    "id": "io.github.theogal.homehelper.settings",
+    "version": "1.2.2",
+    "title": "Home Helper Settings",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.2/io.github.theogal.homehelper.settings_1.2.2_all.ipk",
+    "ipkSize": 111156,
+    "ipkHash": {
+     "sha256": "aaee15bd4385f18766ca8183dd09c63f942ab75f7e452278fb641812be5e10d6"
+    },
+    "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
+    "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
+   }
+  },
+  {
    "id": "com.lennylxx.devmodeforever",
    "title": "Dev Mode Forever",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.lennylxx.devmodeforever.png",
@@ -417,28 +439,6 @@
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
-   }
-  },
-  {
-   "id": "io.github.theogal.homehelper.settings",
-   "title": "Home Helper Settings",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.theogal.homehelper.settings.png",
-   "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
-   "github": true,
-   "repo": "github.com/TheoGal/lg-homehelper",
-   "stars": 16,
-   "manifest": {
-    "id": "io.github.theogal.homehelper.settings",
-    "version": "1.2.2",
-    "title": "Home Helper Settings",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.2/io.github.theogal.homehelper.settings_1.2.2_all.ipk",
-    "ipkSize": 111156,
-    "ipkHash": {
-     "sha256": "aaee15bd4385f18766ca8183dd09c63f942ab75f7e452278fb641812be5e10d6"
-    },
-    "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
-    "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
    }
   }
  ]
