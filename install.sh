@@ -7,6 +7,7 @@
 #   3. fixes it for TVs that run Node 8 and for the return after Back, and puts FreeTV's home in it,
 #   4. runs the helper's own installer, which asks for your TV's Developer Mode passphrase and installs everything.
 # Run it again with the same IP to update. Nothing leaves your computer except what goes to your TV.
+# On a TV rooted with Homebrew Channel, after bash tools/root_secure.sh <IP>, step 4 goes as root: no Developer Mode, no passphrase.
 # (FREETV_PREPARE_ONLY=1 bash install.sh <IP> does steps 1 to 3 and stops, to check everything without touching the TV.
 #  FREETV_STORE=1 or 0 answers the question about installing apps from the TV itself in advance.)
 set -euo pipefail
@@ -17,7 +18,7 @@ HELPER_URL=https://github.com/Razdva122/clean-your-tv-lg-webos.git
 HELPER_COMMIT=a5b4fdb6535911ba31a6507e92c1efdd4ef5f134
 
 if [[ "${1:-}" == --help || "${1:-}" == -h || $# -ne 1 ]]; then
-  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
   exit 0
 fi
 TV_IP="$1"
@@ -56,6 +57,14 @@ cp -R out/home/. work/helper/launcher/
 if [[ "${FREETV_PREPARE_ONLY:-}" == 1 ]]; then
   echo 'Prepared (FREETV_PREPARE_ONLY=1): nothing was installed on the TV.'
   exit 0
+fi
+
+# A TV rooted with Homebrew Channel, and this computer has its root key (tools/root_secure.sh): no Developer Mode, no passphrase.
+# FREETV_ROOT=0 installs the Developer Mode way anyway.
+if [[ "${FREETV_ROOT:-1}" == 1 && -f "$HOME/.ssh/freetv_root_$TV_IP" ]] &&
+   ssh -o ConnectTimeout=8 -o BatchMode=yes -i "$HOME/.ssh/freetv_root_$TV_IP" "root@$TV_IP" 'test -d /media/developer/apps/usr/palm/services/org.webosbrew.hbchannel.service' 2>/dev/null; then
+  echo '== 4/4 This TV is rooted: installing as root (no Developer Mode)'
+  exec bash "$ROOT/tools/root_install.sh" "$TV_IP"
 fi
 
 echo '== 4/4 Installing on the TV (it will ask for the Developer Mode passphrase)'

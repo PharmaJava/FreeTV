@@ -3,6 +3,25 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.0 (2026-12-09)
+
+### Added (LG with root)
+- **Root through Homebrew Channel.** `store-service/root.js` asks `org.webosbrew.hbchannel.service/getConfiguration` (cached a minute) and runs
+  the store's shell commands through its `spawn` (output as it comes) instead of the Developer Mode SSH session; every service method waits
+  for that answer. With root the store needs no `key.pem`, `devmode` answers `root: true` (nothing to renew) and `status` reports `root`.
+- `rootInfo` (telnet, SSH, factory password, blocked hosts, init.d scripts, Life's Good Without Spying, the LG clean-up, backups) and
+  `rootRun` (`homeOn`/`homeOff`, `telnetOff`/`sshOff`, `debloatOn`/`debloatOff`, `close`, `backup`), each reversible.
+- *Home Settings → Root* (only on a rooted TV): Home and power-on into FreeTV, the TV's security, LG updates, privacy with root, TV backup,
+  startup scripts. Developer Mode shows "never expires"; "Free now" closes apps as root and drops the page cache; the LG privacy dialog adds
+  what root blocks.
+- `store-service/root/freetv-home.sh`: the startup watcher (init.d `60-freetv-home`) that opens FreeTV when LG's home comes to the front and
+  at power-on; it steps aside when the Developer Mode Home helper is installed, when the helper's stop marker is fresh, or on a second Home
+  within 3 s.
+- `tools/root_secure.sh` (key-only root console, factory password locked, telnet off), `tools/root_backup.sh` (list, make, pull, restore),
+  `tools/root_install.sh` (package and install as root); `install.sh` uses it when it finds the root key (`FREETV_ROOT=0` to skip).
+
+### Fixed
+- `pgrep -f`/`pkill -f` patterns use `[x]` so they never match the shell that runs them.
 ## 2.20.1 (2026-12-06)
 
 ### Fixed (LG)

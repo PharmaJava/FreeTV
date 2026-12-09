@@ -803,5 +803,43 @@ Promise.resolve()
     });
   })
   .then(function () {
+    console.log('root (Homebrew Channel)');
+    return ok('with root the store runs its commands through Homebrew Channel, and without root nothing changes', async function () {
+      var Root = require(path.join(root, 'store-service', 'root.js')).Root, asked = [];
+      function svc(rooted) {
+        return {
+          call: function (uri, p, cb) { asked.push(uri); cb({payload: {returnValue: true, root: rooted}}); },
+          subscribe: function (uri, p) {
+            asked.push(uri + ' ' + p.command);
+            var h = {};
+            setTimeout(function () {
+              h.response({payload: {returnValue: true, event: 'stdoutData', stdoutString: 'hello\n'}});
+              h.response({payload: {returnValue: true, event: 'close', closeCode: 0}});
+            }, 1);
+            return {on: function (k, f) { h[k] = f; }, cancel: function () {}};
+          }
+        };
+      }
+      var r = new Root(svc(true));
+      await new Promise(function (done) { r.config(done); });
+      assert.ok(r.on(), 'root seen');
+      var s = new Store({root: r}), conn = await s.connect();
+      assert.ok(conn.root, 'a root session, no SSH');
+      var out = await s.exec(conn, 'echo hello');
+      assert.strictEqual(out.code, 0);
+      assert.strictEqual(out.out, 'hello\n');
+      assert.ok(asked.some(function (u) { return /hbchannel\.service\/spawn echo hello/.test(u); }), 'through spawn');
+      var plain = new Root(svc(false));
+      await new Promise(function (done) { plain.config(done); });
+      assert.ok(!plain.on(), 'no root: off');
+      var js = fs.readFileSync(path.join(root, 'home', 'home.js'), 'utf8');
+      var sh = fs.readFileSync(path.join(root, 'store-service', 'root', 'freetv-home.sh'), 'utf8');
+      var svcjs = fs.readFileSync(path.join(root, 'store-service', 'service.js'), 'utf8');
+      assert.ok(/if \(rootOn\(\)\) cats\.push\(\{id: 'root'/.test(js), 'the Root section only with root');
+      assert.ok(/com\.local\.nativehome \] && exit 0/.test(sh), 'the watcher steps aside for the Home helper');
+      assert.ok(!/p(grep|kill) -f "[^"[]*"/.test(svcjs + sh), 'pgrep/pkill patterns cannot match their own shell');
+    });
+  })
+  .then(function () {
     console.log('\n' + passed + ' checks passed' + (process.exitCode ? ', some FAILED' : ''));
   });

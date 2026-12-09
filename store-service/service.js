@@ -16,13 +16,23 @@ var service = new Service('com.gathin.tvhome.store');
 process.on('unhandledRejection', function (e) { console.log('unhandled: ' + String(e && e.stack || e).slice(0, 400)); });
 process.on('uncaughtException', function (e) { console.log('uncaught: ' + String(e && e.stack || e).slice(0, 400)); });
 var dir = path.join(__dirname, 'state'), keyFile = path.join(dir, 'key.pem');
-var store = null;
+var store = null, rootStore = null;
+// A rooted TV (Homebrew Channel): root.js runs the store's commands as root, and Developer Mode (its SSH, its key, its renewal) is
+// not needed. Every method that reaches the TV's shell asks first whether the TV is rooted (cached a minute).
+var root = new (require('./root').Root)(service);
+var register0 = service.register.bind(service);
+service.register = function (name, fn) { return register0(name, function (message) { root.config(function () { fn(message); }); }); };
 
 function readKey() {
   try { return fs.readFileSync(keyFile, 'utf8'); } catch (e) { return ''; }
 }
 
 function current() {
+  if (root.on()) {
+    if (!rootStore) rootStore = Store({root: root, log: function (m) { console.log(m); }});
+    rootStore.github = readJson(path.join(dir, 'github-repos.json'), []).filter(function (x) { return typeof x === 'string'; });
+    return rootStore;
+  }
   var key = readKey();
   if (!key) { store = null; return null; }
   if (!store || store.key !== key) {
@@ -37,8 +47,8 @@ service.register('status', function (message) {
   var s = current();
   if (!s) { message.respond({returnValue: true, provisioned: false, ready: false, job: null}); return; }
   s.check().then(function (r) {
-    message.respond({returnValue: true, provisioned: true, ready: r.ok, error: r.error || '', job: s.job});
-  }).catch(function (e) { message.respond({returnValue: true, provisioned: true, ready: false, error: String(e && e.message || e), job: s.job}); });
+    message.respond({returnValue: true, provisioned: true, root: root.on(), ready: r.ok, error: r.error || '', job: s.job});
+  }).catch(function (e) { message.respond({returnValue: true, provisioned: true, root: root.on(), ready: false, error: String(e && e.message || e), job: s.job}); });
 });
 
 service.register('install', function (message) {
@@ -141,6 +151,7 @@ function writeJson(file, value) {
 service.register('devmode', function (message) {
   var s = current(), p = message.payload || {}, below = p.below === undefined ? 336 : Math.max(0, Number(p.below) || 0);
   var history = readJson(HISTORY, []);
+  if (root.on()) { message.respond({returnValue: true, ok: true, root: true, hours: null, extended: false, error: '', history: history}); return; }   // rooted: no session to keep alive
   if (!s) { message.respond({returnValue: false, error: 'sin permiso', history: history}); return; }
   s.devmodeTick(below).then(function (r) {
     var last = history[history.length - 1];
@@ -408,4 +419,85 @@ service.register('privacy', function (message) {
 service.register('job', function (message) {
   var s = current();
   message.respond({returnValue: true, job: s ? s.job : null});
+});
+
+/*
+ * Root (Homebrew Channel). rootInfo: what is on and off on a rooted TV: its own access (telnet, SSH, its password), LG's update
+ * servers, FreeTV's Home watcher, the startup scripts (init.d) and Life's Good Without Spying. rootRun {action}: the few changes the
+ * screen offers, each one reversible. Nothing here is offered on a TV without root.
+ */
+var HOME_SH = path.join(__dirname, 'root', 'freetv-home.sh');
+var INITD = '/var/lib/webosbrew/init.d', HOME_INIT = INITD + '/60-freetv-home', HOME_OFF = '/var/lib/webosbrew/freetv-home-off';
+var BACKUPS = '/media/developer/freetv-backups';
+var LGWS = '/var/lib/webosbrew/lifesgoodwithoutspying.conf-applied';
+var STATUS_SH = [
+  'k() { printf "%s=%s\n" "$1" "$2"; }',
+  'k keys $([ -s /home/root/.ssh/authorized_keys ] && echo 1 || echo 0)',
+  'k alpine $(grep -q "^root:xGVw8H4GqkKg6:" /etc/shadow && echo 1 || echo 0)',
+  'k telnet $(pgrep -f "bin/[t]elnetd" >/dev/null && echo 1 || echo 0)',
+  'k ssh $(pgrep dropbear >/dev/null && echo 1 || echo 0)',
+  'k updates $(grep -c "snu.lge.com" /etc/hosts)',
+  'k blocked $(grep -c "^0.0.0.0" /etc/hosts)',
+  'k home $([ -f ' + HOME_INIT + ' ] && [ ! -e ' + HOME_OFF + ' ] && echo 1 || echo 0)',
+  'k homeRun $(pgrep -f "60-freetv-home [w]atch" >/dev/null && echo 1 || echo 0)',
+  'k helper $([ -d /media/developer/apps/usr/palm/applications/com.local.nativehome ] && echo 1 || echo 0)',
+  'k scripts "$(ls ' + INITD + ' 2>/dev/null | tr "\n" " ")"',
+  'k debloat $([ -f ' + INITD + '/50-debloat ] && [ ! -e /var/lib/webosbrew/debloat-off ] && echo 1 || echo 0)',
+  'k debloatApps $(grep -c "app off" /tmp/debloat.log 2>/dev/null || echo 0)',
+  'k lgws $([ -f ' + LGWS + ' ] && echo 1 || echo 0)',
+  'k lgwsOn "$(grep "=on" ' + LGWS + ' 2>/dev/null | cut -d= -f1 | tr "\n" " ")"',
+  'k backups "$(ls -t ' + BACKUPS + '/freetv-*.tar.gz 2>/dev/null | head -3 | while read f; do echo "$(basename $f):$(du -k $f | cut -f1)"; done | tr "\n" " ")"'
+].join('\n');
+
+function rootShell(cmd, done) {
+  root.exec(cmd).then(function (r) { done(r); }, function (e) { done({code: 1, out: '', err: String(e && e.message || e)}); });
+}
+
+service.register('rootInfo', function (message) {
+  if (!root.on()) { message.respond({returnValue: true, root: false}); return; }
+  rootShell(STATUS_SH, function (r) {
+    var info = {returnValue: true, root: true, config: root.info};
+    String(r.out || '').split('\n').forEach(function (line) {
+      var at = line.indexOf('=');
+      if (at > 0) { var v = line.slice(at + 1).trim(); info[line.slice(0, at)] = /^\d+$/.test(v) ? Number(v) : v; }
+    });
+    message.respond(info);
+  });
+});
+
+var APP_ID = /^[a-zA-Z0-9][a-zA-Z0-9._-]{1,120}$/;
+service.register('rootRun', function (message) {
+  var p = message.payload || {}, action = String(p.action || ''), cmd = '';
+  if (!root.on()) { message.respond({returnValue: false, error: 'Esta tele no tiene root.'}); return; }
+  function ok(r) { message.respond(r.code === 0 ? {returnValue: true, out: String(r.out || '').trim().slice(-400)} : {returnValue: false, error: String(r.err || r.out || 'falló').trim().slice(-300)}); }
+  if (action === 'homeOn') {
+    // the watcher is copied out of the app: Homebrew Channel runs init.d before apps are mounted on some firmware
+    cmd = 'mkdir -p ' + INITD + ' && cp ' + JSON.stringify(HOME_SH) + ' ' + HOME_INIT + ' && chmod 755 ' + HOME_INIT + ' && rm -f ' + HOME_OFF + ' && ' + HOME_INIT + ' && echo on';
+  } else if (action === 'homeOff') {
+    cmd = 'touch ' + HOME_OFF + '; pkill -f "60-freetv-home [w]atch"; pkill -f "luna-send -i luna://com.webos.applicationManager/[g]etForegroundAppInfo"; rm -f ' + HOME_INIT + '; echo off';
+  } else if (action === 'debloatOff') {
+    cmd = 'touch /var/lib/webosbrew/debloat-off && echo "off at the next power-on"';
+  } else if (action === 'debloatOn') {
+    cmd = 'rm -f /var/lib/webosbrew/debloat-off && echo "on at the next power-on"';
+  } else if (action === 'telnetOff' || action === 'sshOff') {
+    root.setConfig(action === 'telnetOff' ? {telnetDisabled: true} : {sshdEnabled: false}, function (r) {
+      if (r.returnValue === false) { message.respond({returnValue: false, error: r.errorText || 'Homebrew Channel dijo que no.'}); return; }
+      rootShell(action === 'telnetOff' ? 'pkill -f "bin/[t]elnetd"; echo off' : 'pkill dropbear; echo off', ok);
+    });
+    return;
+  } else if (action === 'close') {
+    // apps closed as root: no question from the TV, nothing kept; then the kernel's page cache (it fills again by itself)
+    var ids = (Array.isArray(p.ids) ? p.ids : []).filter(function (id) { return typeof id === 'string' && APP_ID.test(id) && !/^com\.gathin\.tvhome/.test(id); }).slice(0, 60);
+    cmd = ids.map(function (id) { return 'luna-send -n 1 luna://com.webos.applicationManager/closeByAppId \'{"id":"' + id + '"}\' >/dev/null 2>&1'; }).join('; ') +
+      (ids.length ? '; ' : '') + 'sync; echo 1 > /proc/sys/vm/drop_caches; echo closed ' + ids.length;
+  } else if (action === 'backup') {
+    // the TV's preferences, the startup scripts, FreeTV's own state (never its Developer Mode key), LG's settings database and
+    // the list of apps; the newest three are kept. tools/root_backup.sh copies them to the computer and puts them back.
+    cmd = 'set -e; mkdir -p ' + BACKUPS + '; F=' + BACKUPS + '/freetv-$(date +%Y%m%d-%H%M%S).tar.gz; ' +
+      'luna-send -n 1 luna://com.webos.applicationManager/listApps \'{}\' > /tmp/freetv-apps.json; ' +
+      'echo ' + JSON.stringify(path.join(__dirname, 'state', 'key.pem').slice(1)) + ' > /tmp/freetv-backup-skip; ' +
+      'tar -czf $F -X /tmp/freetv-backup-skip /var/luna/preferences /var/lib/webosbrew ' + JSON.stringify(path.join(__dirname, 'state')) + ' /tmp/freetv-apps.json /var/db 2>/dev/null || [ -s $F ]; ' +
+      'rm -f /tmp/freetv-apps.json /tmp/freetv-backup-skip; ls -t ' + BACKUPS + '/freetv-*.tar.gz | tail -n +4 | xargs rm -f; echo "$(basename $F) $(du -k $F | cut -f1)"';
+  } else { message.respond({returnValue: false, error: 'Acción desconocida.'}); return; }
+  rootShell(cmd, ok);
 });

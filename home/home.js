@@ -1114,6 +1114,7 @@
       {id: 'remote', icon: 'gamepad', label: tr('Controle remoto', 'Remote', 'Mando')}
     ];
     cats.push({id: 'privacy', icon: 'lock', label: tr('Privacidade e crianças', 'Privacy and kids', 'Privacidad y niños')});
+    if (rootOn()) cats.push({id: 'root', icon: 'lock', label: tr('Root', 'Root', 'Root')});
     cats.push({id: 'care', icon: 'settings', label: tr('Manutenção', 'Maintenance', 'Mantenimiento')});
     return cats;
   }
@@ -1356,8 +1357,13 @@
       var kl = +Prefs.opt('kidsLimit', 0);
       rows.push({label: tr('Tempo máximo no modo crianças', 'Time limit in kids mode', 'Tiempo máximo en modo niños'), value: kl ? kl + ' min' : tr('Sem limite', 'No limit', 'Sin límite'),
         step: function (d) { cycle('kidsLimit', [0, 30, 60, 90, 120], kl, d); }});
+    } else if (settingsCat === 'root') {
+      rootRows(rows);
     } else if (settingsCat === 'care') {
-      if (TV.name === 'webos') {
+      if (TV.name === 'webos' && rootOn()) {
+        rows.push({label: tr('Modo Desenvolvedor', 'Developer Mode', 'Modo Desarrollador'), value: tr('Não expira com root ✓', 'Never expires with root ✓', 'No caduca con root ✓'),
+          step: function (d) { if (d >= 0) toast(tr('Com root o FreeTV não precisa do Modo Desenvolvedor: nada para renovar.', 'With root FreeTV does not need Developer Mode: nothing to renew.', 'Con root FreeTV no necesita el Modo Desarrollador: nada que renovar.')); }});
+      } else if (TV.name === 'webos') {
         rows.push({label: tr('Modo Desenvolvedor: tempo restante', 'Developer Mode: time left', 'Modo Desarrollador: tiempo restante'), value: devText(), step: function (d) { if (d >= 0) openDevMode(); }});
         rows.push({label: tr('Renovar o Modo Desenvolvedor sozinha', 'Renew Developer Mode by itself', 'Renovar el Modo Desarrollador sola'), toggle: Prefs.devAuto(), step: function () { Prefs.set('devAuto', !Prefs.devAuto()); }});
       }
@@ -1523,7 +1529,7 @@
 
   /** One call to the store service on this TV (store-service/, packed with this app): it installs through the TV's own Developer Mode. */
   function svcCall(method, payload, done) {
-    var bridge = null, over = false, timer = setTimeout(function () { finish(null); }, method === 'status' || method === 'channels' || method === 'stremioList' || method === 'stremioLogin' || method === 'companionStart' || method === 'stremioOpen' || method === 'githubApps' || method === 'githubAdd' || method === 'updateCheck' || method === 'updateInstall' ? 70000 : method === 'remove' ? 130000 : 20000);
+    var bridge = null, over = false, timer = setTimeout(function () { finish(null); }, method === 'status' || method === 'channels' || method === 'stremioList' || method === 'stremioLogin' || method === 'companionStart' || method === 'stremioOpen' || method === 'githubApps' || method === 'githubAdd' || method === 'rootRun' || method === 'updateCheck' || method === 'updateInstall' ? 70000 : method === 'remove' ? 130000 : 20000);
     function finish(r) {
       if (over) return;
       over = true;
@@ -2108,11 +2114,118 @@
             'Turn it off in LG\'s own settings: General → System → Additional Settings → Live Plus (off); Home Settings → Home Promotion (off); Advertisement → Limit Ad Tracking (on); User Agreements → untick the optional ones.',
             'Apágalo en los ajustes de LG: General → Sistema → Ajustes adicionales → Live Plus (apagado); Ajustes de inicio → Promoción (apagado); Publicidad → Limitar seguimiento (activado); Acuerdos de usuario → desmarca los opcionales.')});
       } else lines.push({text: tr('O ACR da LG está desligado. Confira também a publicidade e as promoções (docs/PRIVACIDAD.md).', 'LG\'s ACR is off. Also check the advertising and promotion settings (docs/PRIVACIDAD.md).', 'El ACR de LG está apagado. Revisa también la publicidad y las promociones (docs/PRIVACIDAD.md).')});
-      showDialog(title, lines, [{label: tr('Fechar', 'Close', 'Cerrar')}], 0);
+      var buttons = [];
+      if (rootOn()) {
+        lines.push({text: rootTv.blocked + tr(' domínios da LG bloqueados (publicidade, ACR, telemetria, atualizações).', ' LG domains blocked (ads, ACR, telemetry, updates).', ' dominios de LG bloqueados (publicidad, ACR, telemetría, actualizaciones).')});
+        lines.push({text: rootTv.lgws ? 'Life\'s Good Without Spying: ' + (String(rootTv.lgwsOn || '').trim() || tr('nada ligado', 'nothing on', 'nada activado'))
+          : tr('Life\'s Good Without Spying não está instalado (está na Loja).', 'Life\'s Good Without Spying is not installed (it is in the Store).', 'Life\'s Good Without Spying no está instalado (está en la Tienda).')});
+        if (/50-debloat/.test(rootTv.scripts || '')) {
+          lines.push({text: rootTv.debloat ? tr('Limpeza da LG ligada: ' + rootTv.debloatApps + ' apps da LG desligadas.', 'LG clean-up on: ' + rootTv.debloatApps + ' LG apps switched off.', 'Limpieza de LG activa: ' + rootTv.debloatApps + ' apps de LG desactivadas.')
+            : tr('Limpeza da LG desligada a partir do próximo arranque.', 'LG clean-up off from the next power-on.', 'Limpieza de LG desactivada desde el próximo encendido.')});
+          buttons.push({label: rootTv.debloat ? tr('Desligar a limpeza (ao reiniciar)', 'Turn the clean-up off (at restart)', 'Desactivar la limpieza (al reiniciar)') : tr('Ligar a limpeza (ao reiniciar)', 'Turn the clean-up on (at restart)', 'Activar la limpieza (al reiniciar)'),
+            run: function () { rootRun(rootTv.debloat ? 'debloatOff' : 'debloatOn', null, function (r) { toast(r.returnValue ? tr('Feito: vale ao ligar a TV de novo', 'Done: it counts once the TV is turned on again', 'Hecho: vale al volver a encender la tele') : r.error); }); }});
+        }
+      }
+      buttons.push({label: tr('Fechar', 'Close', 'Cerrar')});
+      showDialog(title, lines, buttons, 0);
       if (st.zone === Z.SETTINGS) renderSettings();
     });
   }
 
+
+  // MARK: - Root: a TV rooted with Homebrew Channel (rootmy.tv). The store service's rootInfo says what is on; rootRun changes it.
+  // Nothing here shows on a TV without root. Every change is reversible from the same row.
+
+  var rootTv = null;   // {root, keys, alpine, telnet, ssh, updates, blocked, home, homeRun, scripts, debloat, debloatApps, lgws, lgwsOn, backups}
+
+  function rootOn() { return !!(rootTv && rootTv.root); }
+
+  function rootCheck(done) {
+    if (TV.name !== 'webos') { if (done) done(); return; }
+    svcCall('rootInfo', {}, function (r) {
+      if (r && r.returnValue) rootTv = r;
+      if (done) done();
+    });
+  }
+
+  function rootRun(action, extra, done) {
+    var p = extra || {};
+    p.action = action;
+    svcCall('rootRun', p, function (r) {
+      rootCheck(function () {
+        if (done) done(r || {returnValue: false, error: tr('A TV não respondeu.', 'The TV did not answer.', 'La tele no respondió.')});
+        if (st.zone === Z.SETTINGS) renderSettings();
+      });
+    });
+  }
+
+  /** Is the TV's own door shut: no telnet, and SSH (if on) only with a key? */
+  function rootSafe() { return !!rootTv && !rootTv.telnet && !(rootTv.ssh && (rootTv.alpine || !rootTv.keys)); }
+
+  function rootRows(rows) {
+    if (!rootOn()) return;
+    if (rootTv.helper) rows.push({label: tr('Início e ligar a TV abrem o FreeTV', 'Home and turning the TV on open FreeTV', 'Inicio y encender la tele abren FreeTV'), value: tr('Pelo ajudante ✓', 'By the helper ✓', 'Por el ayudante ✓'),
+      step: function (d) { if (d >= 0) toast(tr('O ajudante do botão Início já faz isto (e com root não expira).', 'The Home button helper already does this (and with root it never expires).', 'El ayudante del botón Inicio ya lo hace (y con root no caduca).')); }});
+    else rows.push({label: tr('Início e ligar a TV abrem o FreeTV', 'Home and turning the TV on open FreeTV', 'Inicio y encender la tele abren FreeTV'), toggle: !!rootTv.home,
+      step: function () {
+        var was = !!rootTv.home;
+        toast(was ? tr('Desligando…', 'Turning it off…', 'Desactivando…') : tr('Ligando…', 'Turning it on…', 'Activando…'));
+        rootRun(was ? 'homeOff' : 'homeOn', null, function (r) {
+          toast(!r.returnValue ? r.error : was ? tr('O Início volta a ser o da LG', 'Home is LG\'s again', 'Inicio vuelve a ser el de LG')
+            : tr('Feito. Para sair: Início duas vezes seguidas, ou segure Início 2 s', 'Done. To leave: Home twice in a row, or hold Home 2 s', 'Hecho. Para salir: Inicio dos veces seguidas, o mantén Inicio 2 s'));
+        });
+      }});
+    rows.push({label: tr('Segurança da TV', 'The TV\'s security', 'Seguridad de la tele'), value: rootSafe() ? tr('Fechada ✓', 'Shut ✓', 'Cerrada ✓') : tr('Aberta ⚠', 'Open ⚠', 'Abierta ⚠'),
+      step: function (d) { if (d >= 0) openRootSecurity(); }});
+    rows.push({label: tr('Atualizações da LG', 'LG updates', 'Actualizaciones de LG'), value: rootTv.updates ? tr('Bloqueadas ✓', 'Blocked ✓', 'Bloqueadas ✓') : tr('Não bloqueadas ⚠', 'Not blocked ⚠', 'Sin bloquear ⚠'),
+      step: function (d) { if (d >= 0) toast(rootTv.updates ? tr('Uma atualização da LG tiraria o root: os servidores dela estão bloqueados.', 'An LG update would take root away: its servers are blocked.', 'Una actualización de LG quitaría el root: sus servidores están bloqueados.')
+        : tr('Ative «Block system updates» no Homebrew Channel: uma atualização tiraria o root.', 'Turn on "Block system updates" in Homebrew Channel: an update would take root away.', 'Activa «Block system updates» en Homebrew Channel: una actualización quitaría el root.')); }});
+    rows.push({label: tr('Privacidade com root', 'Privacy with root', 'Privacidad con root'), value: rootTv.blocked ? rootTv.blocked + tr(' domínios bloqueados', ' domains blocked', ' dominios bloqueados') : '›',
+      step: function (d) { if (d >= 0) openPrivacy(); }});
+    rows.push({label: tr('Cópia de segurança da TV', 'TV backup', 'Copia de seguridad de la tele'), value: rootBackups().length ? rootBackups()[0].when : tr('Nenhuma', 'None', 'Ninguna'),
+      step: function (d) { if (d >= 0) openRootBackup(); }});
+    rows.push({label: tr('Scripts de arranque', 'Startup scripts', 'Scripts de arranque'), value: String(rootTv.scripts || '').trim() || tr('Nenhum', 'None', 'Ninguno'),
+      step: function (d) { if (d >= 0) toast(tr('Em /var/lib/webosbrew/init.d: o Homebrew Channel corre-os ao ligar.', 'In /var/lib/webosbrew/init.d: Homebrew Channel runs them at power-on.', 'En /var/lib/webosbrew/init.d: Homebrew Channel los ejecuta al encender.')); }});
+  }
+
+  function openRootSecurity() {
+    var title = tr('Segurança da TV', 'The TV\'s security', 'Seguridad de la tele'), lines = [], buttons = [];
+    if (rootTv.telnet) {
+      lines.push({cls: 'warn', text: tr('Telnet aberto: qualquer pessoa na sua rede entra como root, sem senha.', 'Telnet is open: anyone on your network gets in as root, with no password.', 'Telnet abierto: cualquiera en tu red entra como root, sin contraseña.')});
+      buttons.push({label: tr('Fechar o telnet', 'Close telnet', 'Cerrar telnet'), run: function () { rootRun('telnetOff', null, function (r) { toast(r.returnValue ? tr('Telnet fechado', 'Telnet closed', 'Telnet cerrado') : r.error); }); }});
+    } else lines.push({text: tr('Telnet fechado ✓', 'Telnet closed ✓', 'Telnet cerrado ✓')});
+    if (rootTv.ssh && (rootTv.alpine || !rootTv.keys)) {
+      lines.push({cls: 'warn', text: tr('SSH com a senha de fábrica (alpine): qualquer pessoa na sua rede entra como root.', 'SSH with the factory password (alpine): anyone on your network gets in as root.', 'SSH con la contraseña de fábrica (alpine): cualquiera en tu red entra como root.')});
+      buttons.push({label: tr('Fechar o SSH', 'Close SSH', 'Cerrar SSH'), run: function () { rootRun('sshOff', null, function (r) { toast(r.returnValue ? tr('SSH fechado', 'SSH closed', 'SSH cerrado') : r.error); }); }});
+    } else lines.push({text: rootTv.ssh ? tr('SSH só com chave ✓', 'SSH with a key only ✓', 'SSH solo con clave ✓') : tr('SSH fechado ✓', 'SSH closed ✓', 'SSH cerrado ✓')});
+    lines.push({text: tr('Para usar o console a partir do computador, com chave e sem senha: bash tools/root_secure.sh <IP da TV>.',
+      'To use the console from the computer, with a key and no password: bash tools/root_secure.sh <TV IP>.',
+      'Para usar la consola desde el ordenador, con clave y sin contraseña: bash tools/root_secure.sh <IP de la tele>.')});
+    buttons.push({label: tr('Fechar', 'Close', 'Cerrar')});
+    showDialog(title, lines, buttons, 0);
+  }
+
+  function rootBackups() {
+    return String(rootTv && rootTv.backups || '').split(' ').filter(function (x) { return x; }).map(function (x) {
+      var name = x.split(':')[0], kb = +x.split(':')[1] || 0, m = /(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/.exec(name);
+      return {name: name, kb: kb, when: m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : name};
+    });
+  }
+
+  function openRootBackup() {
+    var list = rootBackups(), lines = [];
+    lines.push({text: tr('Guarda as preferências da TV, os scripts de arranque, os dados do FreeTV, a base de ajustes da LG e a lista de apps. Ficam na TV (as três últimas).',
+      'Keeps the TV\'s preferences, the startup scripts, FreeTV\'s data, LG\'s settings database and the list of apps. They stay on the TV (the newest three).',
+      'Guarda las preferencias de la tele, los scripts de arranque, los datos de FreeTV, la base de ajustes de LG y la lista de apps. Se quedan en la tele (las tres últimas).')});
+    list.forEach(function (b) { lines.push({text: b.when + '  ·  ' + Math.max(1, Math.round(b.kb / 1024)) + ' MB'}); });
+    lines.push({text: tr('Para levá-las ao computador ou repor uma: bash tools/root_backup.sh <IP da TV>.', 'To copy them to the computer or put one back: bash tools/root_backup.sh <TV IP>.', 'Para llevarlas al ordenador o restaurar una: bash tools/root_backup.sh <IP de la tele>.')});
+    showDialog(tr('Cópia de segurança da TV', 'TV backup', 'Copia de seguridad de la tele'), lines, [
+      {label: tr('Fazer uma cópia agora', 'Make a backup now', 'Hacer una copia ahora'), run: function () {
+        toast(tr('Fazendo a cópia…', 'Making the backup…', 'Haciendo la copia…'));
+        rootRun('backup', null, function (r) { toast(r.returnValue ? tr('Cópia feita', 'Backup made', 'Copia hecha') : r.error); });
+      }},
+      {label: tr('Fechar', 'Close', 'Cerrar')}], 0);
+  }
 
   // MARK: - Tile sheets: the quick panel and the TV's health, big glass tiles you move over with the arrows
 
@@ -2453,6 +2566,7 @@
   }
 
   function devText() {
+    if (rootOn()) return tr('Não expira ✓', 'Never expires ✓', 'No caduca ✓');
     if (dev.hours === null) return dev.busy ? '…' : (dev.error ? '!' : '›');
     return devDays(dev.hours) + (dev.ok ? '' : ' !');
   }
@@ -2480,6 +2594,7 @@
   }
 
   function devAuto() {
+    if (rootOn()) return;   // rooted: there is no session to renew
     devTick(Prefs.devAuto() ? 336 : 0, function (d) {
       if (d.extended) toast(tr('Modo Desenvolvedor renovado: ', 'Developer Mode renewed: ', 'Modo Desarrollador renovado: ') + devDays(d.hours));
       else if (d.hours !== null && d.hours < 120) toast(tr('Modo Desenvolvedor: restam ', 'Developer Mode: ', 'Modo Desarrollador: quedan ') + devDays(d.hours) +
@@ -4046,7 +4161,7 @@
   /** Closes these apps and says how many MB that freed. */
   function memClose(ids, title) {
     var before = mem.sys ? mem.sys.avail : 0;
-    TV.closeApps(ids, false, function (r) {
+    closeAny(ids, false, function (r) {
       if (!r.ok) { toast(tr('Não deu para fechar', 'Could not close it', 'No se pudo cerrar')); return; }
       memGain(before, true);
     });
@@ -4058,10 +4173,10 @@
     var keep = all ? [] : memKeep(), ids = closable().map(function (a) { return a.id; }).filter(function (id) { return keep.indexOf(id) < 0; });
     if (Prefs.opt('ramLg', false) === true) ids = ids.concat(LG_CLOSABLE);
     var before = mem.sys ? mem.sys.avail : 0;
-    if (quiet && !TV.canCloseApps()) { if (done) done(); return; }
-    if (!quiet) toast(TV.canCloseApps() ? tr('Fechando apps em segundo plano…', 'Closing background apps…', 'Cerrando apps en segundo plano…')
+    if (quiet && !rootOn() && !TV.canCloseApps()) { if (done) done(); return; }
+    if (!quiet) toast(rootOn() || TV.canCloseApps() ? tr('Fechando apps em segundo plano…', 'Closing background apps…', 'Cerrando apps en segundo plano…')
       : tr('A TV vai perguntar se pode: aceite no controle (uma vez só)', 'The TV will ask if it may: accept it (just once)', 'La tele te preguntará si puede: acéptalo (solo una vez)'));
-    TV.closeApps(ids, quiet, function (r) {
+    closeAny(ids, quiet, function (r) {
       pollSysmem();
       if (!quiet) {
         if (r.ok) memGain(before, true);
@@ -4070,6 +4185,12 @@
       }
       if (done) done(r);
     });
+  }
+
+  /** Closes apps: as root on a rooted TV (no question, and the kernel's cache too), else through the TV's remote API. */
+  function closeAny(ids, quiet, done) {
+    if (!rootOn()) { TV.closeApps(ids, quiet, done); return; }
+    svcCall('rootRun', {action: 'close', ids: ids}, function (r) { done({ok: !!(r && r.returnValue), refused: false}); });
   }
 
   // What the TV's own processes are, in plain words (the ones that show up in the Memory sheet; LG needs them all).
@@ -5966,6 +6087,7 @@
   if (TV.name === 'webos') {
     setTimeout(function () { svcCall('status', {}, function () {}); }, 20000);
     setTimeout(autoUpdate, 90000);
+    setTimeout(function () { rootCheck(function () { if (st.zone === Z.SETTINGS) renderSettings(); }); }, 30000);
     setTimeout(devAuto, 120000);
     setTimeout(function () { versionCheck(); }, 180000);
     setTimeout(function () { privacyCheck(function () { if (st.zone === Z.SETTINGS) renderSettings(); }); }, 150000);

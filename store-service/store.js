@@ -67,6 +67,7 @@ function Store(options) {
   this.user = options.user || 'prisoner';
   this.key = options.key;             // the private key (PEM text) of the Developer Mode SSH session
   this.passphrase = options.passphrase || undefined;
+  this.root = options.root || null;   // a rooted TV: root.js (Homebrew Channel) in place of the Developer Mode SSH session
   this.log = options.log || function () {};
   this.job = {phase: 'idle', id: '', title: '', message: '', note: '', at: 0};
   this.busy = false;
@@ -79,6 +80,7 @@ Store.prototype.set = function (fields) {
 
 Store.prototype.connect = function () {
   var self = this;
+  if (self.root) return Promise.resolve({root: true, end: function () {}});
   return new Promise(function (resolve, reject) {
     var conn = new Client(), settled = false;
     conn.on('ready', function () { settled = true; resolve(conn); });
@@ -91,6 +93,7 @@ Store.prototype.connect = function () {
 
 /** Runs one command in the SSH session. onData(text) sees the output as it comes; returning true from it ends the command early. */
 Store.prototype.exec = function (conn, command, onData) {
+  if (conn && conn.root && this.root) return this.root.exec(command, onData);
   return new Promise(function (resolve, reject) {
     conn.exec(command, function (err, stream) {
       if (err) { reject(err); return; }

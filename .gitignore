@@ -14,3 +14,5 @@ out/
 work/
 release/
 android/FreeMyTV.apk.idsig
+# backups of a rooted TV (tools/root_backup.sh pull)
+backups/

@@ -11,6 +11,16 @@
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Home Settings: language, theme, start tab…"><br><sub>Home Settings: language, theme, start tab…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="The Store lists what you have installed, with its version"><br><sub>The Store lists what you have installed, with its version</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Apps with a new version are marked; Update all"><br><sub>Apps with a new version are marked; Update all</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Developer Mode: time left and automatic renewal"><br><sub>Developer Mode: time left and automatic renewal</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="LG privacy: is the TV listening? (ACR)"><br><sub>LG privacy: is the TV listening? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Hold OK on a channel: open, move, remove"><br><sub>Hold OK on a channel: open, move, remove</sub></td></tr></table>
 
+### FreeTV 2.21: with root, more of it
+
+- **On an LG rooted with Homebrew Channel** (rootmy.tv), FreeTV notices it by itself and uses root instead of Developer Mode: the Store
+  installs, Developer Mode never expires and there is nothing to renew, and a new *Root* section in Home Settings shows the TV's security
+  (telnet, SSH, its factory password), whether LG's updates are blocked, the privacy blocking (Life's Good Without Spying, the LG clean-up
+  script) and backups of the TV. "Free now" in Memory closes apps without the TV asking. Nothing changes on a TV without root.
+- From the computer: `tools/root_secure.sh` shuts the rooted TV's open doors (root console only with a key), `tools/root_backup.sh` copies
+  its backups and puts one back, and `install.sh` installs as root (no Developer Mode, no passphrase) when it finds that key.
+  [With root](#with-root-homebrew-channel).
+
 ### FreeTV 2.20: Stremio Claude comes with FreeTV
 
 - **Installing FreeTV on an LG now installs Stremio Claude too** (our fixed Stremio, github.com/PharmaJava/webos): `install.sh` puts its
@@ -459,6 +469,27 @@ Anything that needs root is **not installed**: FreeTV does not root TVs. Some ap
 extra (RezkaTV, by a third party) behind its own confirmation. The catalogue and the apps are made by other people: read before
 installing. Details in [docs/COMUNIDAD.md](docs/COMUNIDAD.md) (Spanish).
 
+## With root (Homebrew Channel)
+
+FreeTV never roots a TV. If yours already is (rootmy.tv, Homebrew Channel), FreeTV asks Homebrew Channel at start and, when it answers
+`root: true`, does through it what it otherwise does through Developer Mode. Everything else stays as on any LG.
+
+- **First, shut the doors.** A freshly rooted TV has a root telnet with no password and an SSH whose root password is `alpine`: anyone
+  on your network can take it. `bash tools/root_secure.sh <TV IP>` makes a key on your computer (`~/.ssh/freetv_root_<IP>`), puts it on the
+  TV, checks it works and only then locks the factory password and turns telnet off. *Home Settings → Root → The TV's security* shows it.
+- **Installing and updating:** with that key, `bash install.sh <TV IP>` installs as root (`tools/root_install.sh`): no Developer Mode, no
+  passphrase, no helper. `FREETV_ROOT=0` installs the usual way.
+- **Home button:** installed the usual way, the Home helper keeps doing it (with root its Developer Mode never expires). Installed as root,
+  *Root → Home and turning the TV on open FreeTV* adds a small startup script (`/var/lib/webosbrew/init.d/60-freetv-home`) that opens
+  FreeTV when LG's home comes up and at power-on. Home twice in a row leaves LG's home; the same row turns it off.
+- **Privacy:** *Root → Privacy with root* lists the LG domains blocked, what Life's Good Without Spying has on, and the LG clean-up script
+  (`50-debloat`) if you have one, with a button to turn it off or on from the next power-on.
+- **Memory:** "Free now" closes apps as root (no question on screen) and drops the kernel's cache.
+- **Backups:** *Root → TV backup* keeps the newest three on the TV (`/media/developer/freetv-backups`): the TV's preferences, the startup
+  scripts, FreeTV's data (never its key), LG's settings database and the list of apps. `bash tools/root_backup.sh <TV IP> pull` copies them to
+  `backups/` on your computer; `restore <file>` puts back the preferences, scripts and FreeTV's data (not LG's database) and restarts the TV.
+- **LG updates** would take root away: keep *Block system updates* on in Homebrew Channel (the *Root* section tells you if it is off).
+
 ## Other TVs
 
 | TV | What there is | Status |
@@ -502,6 +533,17 @@ affiliated with LG.
 ![FreeTV en una LG OLED](docs/screenshot.png)
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Ajustes de inicio: idioma, tema, pestaña de inicio…"><br><sub>Ajustes de inicio: idioma, tema, pestaña de inicio…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="La Tienda enseña lo que tienes instalado, con su versión"><br><sub>La Tienda enseña lo que tienes instalado, con su versión</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Las apps con versión nueva salen marcadas; Actualizar todo"><br><sub>Las apps con versión nueva salen marcadas; Actualizar todo</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Modo Desarrollador: tiempo restante y renovación automática"><br><sub>Modo Desarrollador: tiempo restante y renovación automática</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="Privacidad de LG: ¿la tele escucha? (ACR)"><br><sub>Privacidad de LG: ¿la tele escucha? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Mantén OK sobre un canal: abrir, mover, quitar"><br><sub>Mantén OK sobre un canal: abrir, mover, quitar</sub></td></tr></table>
+
+### FreeTV 2.21: con root, más
+
+- **En una LG rooteada con Homebrew Channel** (rootmy.tv), FreeTV lo nota solo y usa root en vez del Modo Desarrollador: la Tienda instala,
+  el Modo Desarrollador no caduca y no hay nada que renovar, y una sección nueva *Root* en Ajustes de inicio enseña la seguridad de la tele
+  (telnet, SSH, su contraseña de fábrica), si las actualizaciones de LG están bloqueadas, el bloqueo de privacidad (Life's Good Without
+  Spying, el script de limpieza de LG) y las copias de seguridad de la tele. «Liberar ahora» en Memoria cierra apps sin que la tele pregunte.
+  En una tele sin root no cambia nada.
+- Desde el ordenador: `tools/root_secure.sh` cierra las puertas abiertas de la tele rooteada (consola root solo con clave),
+  `tools/root_backup.sh` copia sus copias de seguridad y repone una, e `install.sh` instala como root (sin Modo Desarrollador ni frase de
+  paso) cuando encuentra esa clave. [Con root](#con-root-homebrew-channel).
 
 ### FreeTV 2.20: Stremio Claude viene con FreeTV
 
@@ -1014,6 +1056,30 @@ Lo que pide root **no se instala**: FreeTV no hace root. Algunas apps tienen un 
 anuncios exige borrar antes el YouTube oficial, y eso solo se puede hacer en la tele). También hay una extra **no oficial** (RezkaTV,
 de un tercero) detrás de una confirmación aparte. El catálogo y las apps las hacen otras personas: léelas antes. Todo en
 [docs/COMUNIDAD.md](docs/COMUNIDAD.md).
+
+## Con root (Homebrew Channel)
+
+FreeTV nunca rootea una tele. Si la tuya ya lo está (rootmy.tv, Homebrew Channel), FreeTV le pregunta a Homebrew Channel al arrancar y,
+cuando contesta `root: true`, hace con él lo que si no hace con el Modo Desarrollador. Todo lo demás queda como en cualquier LG.
+
+- **Primero, cierra las puertas.** Una tele recién rooteada tiene un telnet root sin contraseña y un SSH cuya contraseña de root es
+  `alpine`: cualquiera en tu red puede hacerse con ella. `bash tools/root_secure.sh <IP de la tele>` crea una clave en tu ordenador
+  (`~/.ssh/freetv_root_<IP>`), la pone en la tele, comprueba que funciona y solo entonces bloquea la contraseña de fábrica y apaga el telnet.
+  *Ajustes de inicio → Root → Seguridad de la tele* lo enseña.
+- **Instalar y actualizar:** con esa clave, `bash install.sh <IP de la tele>` instala como root (`tools/root_install.sh`): sin Modo
+  Desarrollador, sin frase de paso, sin ayudante. `FREETV_ROOT=0` instala de la forma de siempre.
+- **Botón Inicio:** instalado de la forma de siempre, lo sigue haciendo el ayudante del botón Inicio (con root su Modo Desarrollador no
+  caduca). Instalado como root, *Root → Inicio y encender la tele abren FreeTV* añade un pequeño script de arranque
+  (`/var/lib/webosbrew/init.d/60-freetv-home`) que abre FreeTV cuando sale el inicio de LG y al encender. Inicio dos veces seguidas deja el
+  inicio de LG; la misma fila lo apaga.
+- **Privacidad:** *Root → Privacidad con root* enseña los dominios de LG bloqueados, lo que tiene activado Life's Good Without Spying y el
+  script de limpieza de LG (`50-debloat`) si lo tienes, con un botón para apagarlo o encenderlo desde el próximo encendido.
+- **Memoria:** «Liberar ahora» cierra las apps como root (sin pregunta en pantalla) y vacía la caché del núcleo.
+- **Copias de seguridad:** *Root → Copia de seguridad de la tele* guarda las tres últimas en la tele (`/media/developer/freetv-backups`):
+  las preferencias de la tele, los scripts de arranque, los datos de FreeTV (nunca su clave), la base de ajustes de LG y la lista de apps.
+  `bash tools/root_backup.sh <IP de la tele> pull` las copia a `backups/` en tu ordenador; `restore <archivo>` repone las preferencias, los
+  scripts y los datos de FreeTV (no la base de LG) y reinicia la tele.
+- **Las actualizaciones de LG** quitarían el root: deja *Block system updates* activado en Homebrew Channel (la sección *Root* avisa si no).
 
 ## Otras teles
 
