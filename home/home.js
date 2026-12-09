@@ -2164,9 +2164,9 @@
 
   function rootRows(rows) {
     if (!rootOn()) return;
-    if (rootTv.helper) rows.push({label: tr('Início e ligar a TV abrem o FreeTV', 'Home and turning the TV on open FreeTV', 'Inicio y encender la tele abren FreeTV'), value: tr('Pelo ajudante ✓', 'By the helper ✓', 'Por el ayudante ✓'),
+    if (rootTv.helper) rows.push({label: tr('Botão Início → FreeTV', 'Home button → FreeTV', 'Botón Inicio → FreeTV'), value: tr('Pelo ajudante ✓', 'By the helper ✓', 'Por el ayudante ✓'),
       step: function (d) { if (d >= 0) toast(tr('O ajudante do botão Início já faz isto (e com root não expira).', 'The Home button helper already does this (and with root it never expires).', 'El ayudante del botón Inicio ya lo hace (y con root no caduca).')); }});
-    else rows.push({label: tr('Início e ligar a TV abrem o FreeTV', 'Home and turning the TV on open FreeTV', 'Inicio y encender la tele abren FreeTV'), toggle: !!rootTv.home,
+    else rows.push({label: tr('Botão Início → FreeTV', 'Home button → FreeTV', 'Botón Inicio → FreeTV'), toggle: !!rootTv.home,
       step: function () {
         var was = !!rootTv.home;
         toast(was ? tr('Desligando…', 'Turning it off…', 'Desactivando…') : tr('Ligando…', 'Turning it on…', 'Activando…'));
@@ -2175,6 +2175,15 @@
             : tr('Feito. Para sair: Início duas vezes seguidas, ou segure Início 2 s', 'Done. To leave: Home twice in a row, or hold Home 2 s', 'Hecho. Para salir: Inicio dos veces seguidas, o mantén Inicio 2 s'));
         });
       }});
+    ROOT_KEYS.forEach(function (k) {
+      var now = rootKeyTarget(k.id), names = rootKeyNames();
+      rows.push({label: tr('Botão ', 'Button ', 'Botón ') + k.name + tr(' do controle', ' on the remote', ' del mando'), value: names[now] || now,
+        step: function (d) {
+          var order = ['', 'tv.stremioorigin.app', 'com.gathin.tvhome', 'youtube.leanback.v4'], i = order.indexOf(now);
+          var next = order[((i < 0 ? 0 : i) + (d < 0 ? order.length - 1 : 1)) % order.length];
+          rootRun('keySet', {from: k.id, to: next}, function (r) { toast(r.returnValue ? k.name + ': ' + (names[next] || next) : r.error); });
+        }});
+    });
     rows.push({label: tr('Segurança da TV', 'The TV\'s security', 'Seguridad de la tele'), value: rootSafe() ? tr('Fechada ✓', 'Shut ✓', 'Cerrada ✓') : tr('Aberta ⚠', 'Open ⚠', 'Abierta ⚠'),
       step: function (d) { if (d >= 0) openRootSecurity(); }});
     rows.push({label: tr('Atualizações da LG', 'LG updates', 'Actualizaciones de LG'), value: rootTv.updates ? tr('Bloqueadas ✓', 'Blocked ✓', 'Bloqueadas ✓') : tr('Não bloqueadas ⚠', 'Not blocked ⚠', 'Sin bloquear ⚠'),
@@ -2186,6 +2195,16 @@
       step: function (d) { if (d >= 0) openRootBackup(); }});
     rows.push({label: tr('Scripts de arranque', 'Startup scripts', 'Scripts de arranque'), value: String(rootTv.scripts || '').trim() || tr('Nenhum', 'None', 'Ninguno'),
       step: function (d) { if (d >= 0) toast(tr('Em /var/lib/webosbrew/init.d: o Homebrew Channel corre-os ao ligar.', 'In /var/lib/webosbrew/init.d: Homebrew Channel runs them at power-on.', 'En /var/lib/webosbrew/init.d: Homebrew Channel los ejecuta al encender.')); }});
+  }
+
+  // The remote's app buttons, by the app LG opens with each. Opened from the app list, those apps open as always.
+  var ROOT_KEYS = [{id: 'netflix', name: 'Netflix'}, {id: 'amazon', name: 'Prime Video'}, {id: 'com.disney.disneyplus-prod', name: 'Disney+'}, {id: 'ui30', name: 'Rakuten TV'}];
+  function rootKeyTarget(id) {
+    var m = new RegExp('(^| )' + id.replace(/\./g, '\\.') + '=([^ ]+)').exec(String(rootTv && rootTv.remap || ''));
+    return m ? m[2] : '';
+  }
+  function rootKeyNames() {
+    return {'': tr('O de sempre', 'As always', 'La de siempre'), 'tv.stremioorigin.app': 'Stremio Claude', 'com.gathin.tvhome': 'FreeTV', 'youtube.leanback.v4': 'YouTube'};
   }
 
   function openRootSecurity() {

@@ -429,6 +429,7 @@ service.register('job', function (message) {
 var HOME_SH = path.join(__dirname, 'root', 'freetv-home.sh');
 var INITD = '/var/lib/webosbrew/init.d', HOME_INIT = INITD + '/60-freetv-home', HOME_OFF = '/var/lib/webosbrew/freetv-home-off';
 var BACKUPS = '/media/developer/freetv-backups';
+var KEYS_SH = path.join(__dirname, 'root', 'freetv-keys.sh'), KEYS_INIT = INITD + '/61-freetv-keys', KEYS_CONF = '/var/lib/webosbrew/freetv-keys.conf';
 var LGWS = '/var/lib/webosbrew/lifesgoodwithoutspying.conf-applied';
 var STATUS_SH = [
   'k() { printf "%s=%s\n" "$1" "$2"; }',
@@ -444,6 +445,7 @@ var STATUS_SH = [
   'k scripts "$(ls ' + INITD + ' 2>/dev/null | tr "\n" " ")"',
   'k debloat $([ -f ' + INITD + '/50-debloat ] && [ ! -e /var/lib/webosbrew/debloat-off ] && echo 1 || echo 0)',
   'k debloatApps $(grep -c "app off" /tmp/debloat.log 2>/dev/null || echo 0)',
+  'k remap "$(tr "\\n" " " < ' + KEYS_CONF + ' 2>/dev/null)"',
   'k lgws $([ -f ' + LGWS + ' ] && echo 1 || echo 0)',
   'k lgwsOn "$(grep "=on" ' + LGWS + ' 2>/dev/null | cut -d= -f1 | tr "\n" " ")"',
   'k backups "$(ls -t ' + BACKUPS + '/freetv-*.tar.gz 2>/dev/null | head -3 | while read f; do echo "$(basename $f):$(du -k $f | cut -f1)"; done | tr "\n" " ")"'
@@ -475,6 +477,14 @@ service.register('rootRun', function (message) {
     cmd = 'mkdir -p ' + INITD + ' && cp ' + JSON.stringify(HOME_SH) + ' ' + HOME_INIT + ' && chmod 755 ' + HOME_INIT + ' && rm -f ' + HOME_OFF + ' && ' + HOME_INIT + ' && echo on';
   } else if (action === 'homeOff') {
     cmd = 'touch ' + HOME_OFF + '; pkill -f "60-freetv-home [w]atch"; pkill -f "luna-send -i luna://com.webos.applicationManager/[g]etForegroundAppInfo"; rm -f ' + HOME_INIT + '; echo off';
+  } else if (action === 'keySet') {
+    // a remote button (the app LG opens with it: ui30 is Rakuten TV) opens another app; to '' gives it back to the TV
+    var from = String(p.from || ''), to = String(p.to || '');
+    if (!APP_ID.test(from) || (to && !APP_ID.test(to))) { message.respond({returnValue: false, error: 'App no válida.'}); return; }
+    cmd = 'C=' + KEYS_CONF + '; touch $C; grep -v "^' + from.replace(/\./g, '\\.') + '=" $C > $C.new; ' + (to ? 'echo "' + from + '=' + to + '" >> $C.new; ' : '') +
+      'mv $C.new $C; pkill -f "61-freetv-keys [w]atch"; pkill -f "luna-send -i luna://com.webos.applicationManager/[g]etAppLifeEvents"; ' +
+      'if [ -s $C ]; then mkdir -p ' + INITD + ' && cp ' + JSON.stringify(KEYS_SH) + ' ' + KEYS_INIT + ' && chmod 755 ' + KEYS_INIT + ' && ' + KEYS_INIT +
+      '; else rm -f $C ' + KEYS_INIT + '; fi; tr "\\n" " " < $C 2>/dev/null; echo ok';
   } else if (action === 'debloatOff') {
     cmd = 'touch /var/lib/webosbrew/debloat-off && echo "off at the next power-on"';
   } else if (action === 'debloatOn') {

@@ -3,6 +3,18 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.1 (2026-12-09)
+
+### Added (LG with root)
+- **The remote's app buttons.** *Root → Button Netflix / Prime Video / Disney+ / Rakuten TV* (`rootRun keySet {from, to}`, kept in
+  `/var/lib/webosbrew/freetv-keys.conf`): `store-service/root/freetv-keys.sh` (init.d `61-freetv-keys`) watches `getAppLifeEvents` and,
+  when an app is launched with `reason: "hotKey"` (its button), opens the chosen app and closes it. Launched from the app list
+  (`reason: "launcher"`) nothing changes. LG's own mapping (`mapping_info`, read by the compositor's `appLaunch.js` only at start and
+  rewritten from LG's server at power-on) is left alone.
+
+### Fixed
+- The Root section's first row is shorter, so it no longer runs into its value.
+
 ## 2.21.0 (2026-12-09)
 
 ### Added (LG with root)

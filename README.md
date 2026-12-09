@@ -11,6 +11,11 @@
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Home Settings: language, theme, start tab…"><br><sub>Home Settings: language, theme, start tab…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="The Store lists what you have installed, with its version"><br><sub>The Store lists what you have installed, with its version</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Apps with a new version are marked; Update all"><br><sub>Apps with a new version are marked; Update all</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Developer Mode: time left and automatic renewal"><br><sub>Developer Mode: time left and automatic renewal</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="LG privacy: is the TV listening? (ACR)"><br><sub>LG privacy: is the TV listening? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Hold OK on a channel: open, move, remove"><br><sub>Hold OK on a channel: open, move, remove</sub></td></tr></table>
 
+### FreeTV 2.21.1: the remote's app buttons, your way (root)
+
+- On a rooted LG, *Home Settings → Root* can make the Netflix, Prime Video, Disney+ or Rakuten TV button open Stremio Claude, FreeTV or
+  YouTube. The apps still open as always from the app list.
+
 ### FreeTV 2.21: with root, more of it
 
 - **On an LG rooted with Homebrew Channel** (rootmy.tv), FreeTV notices it by itself and uses root instead of Developer Mode: the Store
@@ -480,10 +485,13 @@ FreeTV never roots a TV. If yours already is (rootmy.tv, Homebrew Channel), Free
 - **Installing and updating:** with that key, `bash install.sh <TV IP>` installs as root (`tools/root_install.sh`): no Developer Mode, no
   passphrase, no helper. `FREETV_ROOT=0` installs the usual way.
 - **Home button:** installed the usual way, the Home helper keeps doing it (with root its Developer Mode never expires). Installed as root,
-  *Root → Home and turning the TV on open FreeTV* adds a small startup script (`/var/lib/webosbrew/init.d/60-freetv-home`) that opens
+  *Root → Home button → FreeTV* adds a small startup script (`/var/lib/webosbrew/init.d/60-freetv-home`) that opens
   FreeTV when LG's home comes up and at power-on. Home twice in a row leaves LG's home; the same row turns it off.
 - **Privacy:** *Root → Privacy with root* lists the LG domains blocked, what Life's Good Without Spying has on, and the LG clean-up script
   (`50-debloat`) if you have one, with a button to turn it off or on from the next power-on.
+- **Remote buttons:** *Root → Button Netflix / Prime Video / Disney+ / Rakuten TV* makes that button open Stremio Claude, FreeTV or
+  YouTube instead (a startup script, `61-freetv-keys`, sees the app opened by its button and opens yours). Opened from the app list,
+  those apps open as always; *As always* gives the button back.
 - **Memory:** "Free now" closes apps as root (no question on screen) and drops the kernel's cache.
 - **Backups:** *Root → TV backup* keeps the newest three on the TV (`/media/developer/freetv-backups`): the TV's preferences, the startup
   scripts, FreeTV's data (never its key), LG's settings database and the list of apps. `bash tools/root_backup.sh <TV IP> pull` copies them to
@@ -533,6 +541,11 @@ affiliated with LG.
 ![FreeTV en una LG OLED](docs/screenshot.png)
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Ajustes de inicio: idioma, tema, pestaña de inicio…"><br><sub>Ajustes de inicio: idioma, tema, pestaña de inicio…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="La Tienda enseña lo que tienes instalado, con su versión"><br><sub>La Tienda enseña lo que tienes instalado, con su versión</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Las apps con versión nueva salen marcadas; Actualizar todo"><br><sub>Las apps con versión nueva salen marcadas; Actualizar todo</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Modo Desarrollador: tiempo restante y renovación automática"><br><sub>Modo Desarrollador: tiempo restante y renovación automática</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="Privacidad de LG: ¿la tele escucha? (ACR)"><br><sub>Privacidad de LG: ¿la tele escucha? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Mantén OK sobre un canal: abrir, mover, quitar"><br><sub>Mantén OK sobre un canal: abrir, mover, quitar</sub></td></tr></table>
+
+### FreeTV 2.21.1: los botones de apps del mando, a tu gusto (root)
+
+- En una LG rooteada, *Ajustes de inicio → Root* puede hacer que el botón de Netflix, Prime Video, Disney+ o Rakuten TV abra Stremio
+  Claude, FreeTV o YouTube. Desde la lista de apps se siguen abriendo como siempre.
 
 ### FreeTV 2.21: con root, más
 
@@ -1069,11 +1082,14 @@ cuando contesta `root: true`, hace con él lo que si no hace con el Modo Desarro
 - **Instalar y actualizar:** con esa clave, `bash install.sh <IP de la tele>` instala como root (`tools/root_install.sh`): sin Modo
   Desarrollador, sin frase de paso, sin ayudante. `FREETV_ROOT=0` instala de la forma de siempre.
 - **Botón Inicio:** instalado de la forma de siempre, lo sigue haciendo el ayudante del botón Inicio (con root su Modo Desarrollador no
-  caduca). Instalado como root, *Root → Inicio y encender la tele abren FreeTV* añade un pequeño script de arranque
+  caduca). Instalado como root, *Root → Botón Inicio → FreeTV* añade un pequeño script de arranque
   (`/var/lib/webosbrew/init.d/60-freetv-home`) que abre FreeTV cuando sale el inicio de LG y al encender. Inicio dos veces seguidas deja el
   inicio de LG; la misma fila lo apaga.
 - **Privacidad:** *Root → Privacidad con root* enseña los dominios de LG bloqueados, lo que tiene activado Life's Good Without Spying y el
   script de limpieza de LG (`50-debloat`) si lo tienes, con un botón para apagarlo o encenderlo desde el próximo encendido.
+- **Botones del mando:** *Root → Botón Netflix / Prime Video / Disney+ / Rakuten TV* hace que ese botón abra Stremio Claude, FreeTV o
+  YouTube (un script de arranque, `61-freetv-keys`, ve la app que abre su botón y abre la tuya). Abiertas desde la lista de apps, esas
+  apps se abren como siempre; *La de siempre* devuelve el botón.
 - **Memoria:** «Liberar ahora» cierra las apps como root (sin pregunta en pantalla) y vacía la caché del núcleo.
 - **Copias de seguridad:** *Root → Copia de seguridad de la tele* guarda las tres últimas en la tele (`/media/developer/freetv-backups`):
   las preferencias de la tele, los scripts de arranque, los datos de FreeTV (nunca su clave), la base de ajustes de LG y la lista de apps.

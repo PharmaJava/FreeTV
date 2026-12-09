@@ -835,6 +835,8 @@ Promise.resolve()
       var js = fs.readFileSync(path.join(root, 'home', 'home.js'), 'utf8');
       var sh = fs.readFileSync(path.join(root, 'store-service', 'root', 'freetv-home.sh'), 'utf8');
       var svcjs = fs.readFileSync(path.join(root, 'store-service', 'service.js'), 'utf8');
+      sh += fs.readFileSync(path.join(root, 'store-service', 'root', 'freetv-keys.sh'), 'utf8');
+      assert.ok(/"reason":"hotKey"/.test(sh), 'remote buttons: only launches made by their button are changed');
       assert.ok(/if \(rootOn\(\)\) cats\.push\(\{id: 'root'/.test(js), 'the Root section only with root');
       assert.ok(/com\.local\.nativehome \] && exit 0/.test(sh), 'the watcher steps aside for the Home helper');
       assert.ok(!/p(grep|kill) -f "[^"[]*"/.test(svcjs + sh), 'pgrep/pkill patterns cannot match their own shell');
