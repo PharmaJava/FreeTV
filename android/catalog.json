@@ -10,13 +10,13 @@
    "id": "tv.stremioorigin.app",
    "minSdk": 24,
    "repo": "PharmaJava/webos",
-   "sha256": "9ec583be618add51c3a51d02bc4c19b760e44479d66da4e3e12d8fb3141892ac",
-   "size": 17756571,
-   "tag": "android-tv-v1.6.3",
+   "sha256": "7e22eaa5fd70bd050afdf8f2c8923f20f06f124ee38406c9378edb29e512ec26",
+   "size": 17768167,
+   "tag": "android-tv-v1.6.4",
    "title": "Stremio Claude",
-   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.6.3/StremioClaude-AndroidTV-1.6.3.apk",
-   "version": "1.6.3",
-   "versionCode": 10603
+   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.6.4/StremioClaude-AndroidTV-1.6.4.apk",
+   "version": "1.6.4",
+   "versionCode": 10604
   },
   {
    "desc": [
@@ -78,13 +78,13 @@
    "id": "org.courville.nova",
    "minSdk": 23,
    "repo": "nova-video-player/aos-AVP",
-   "sha256": "898c6201b403c3e5d1d338df958abc2f944028bccec530e13119abc4354e519a",
-   "size": 30655552,
-   "tag": "v6.6.11",
+   "sha256": "36c2062941c896e1c4456bf6fa1f3ef02c02ee507cfe06809e52f8fef0a1806d",
+   "size": 30658380,
+   "tag": "v6.6.12",
    "title": "Nova Video Player",
-   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.11/org.courville.nova-2677205-6.6.11-20261207.2233-armeabi-v7a-release.apk",
-   "version": "6.6.11-20261207.2233",
-   "versionCode": 2677205
+   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.12/org.courville.nova-2677366-6.6.12-20261209.1911-armeabi-v7a-release.apk",
+   "version": "6.6.12-20261209.1911",
+   "versionCode": 2677366
   },
   {
    "desc": [
