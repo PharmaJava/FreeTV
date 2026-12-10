@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 705,
+   "stars": 713,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -68,13 +68,35 @@
    }
   },
   {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
+   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
+   "github": true,
+   "repo": "github.com/Knikt/APL-TV",
+   "stars": 110,
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "2.1.2",
+    "title": "APL TV",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.1.2/apl-tv-lg-webos.ipk",
+    "ipkSize": 1666312,
+    "ipkHash": {
+     "sha256": "426fa815862e2cb2080f7421d830bd5237f7f50518b4b6800fcda8f79a1787b4"
+    },
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
+   }
+  },
+  {
    "id": "io.github.chiotas.lightkeeper",
    "title": "Lightkeeper",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
    "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
    "github": true,
    "repo": "github.com/chiotas/lightkeeper",
-   "stars": 107,
+   "stars": 108,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
     "version": "1.1.1",
@@ -87,28 +109,6 @@
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
-   }
-  },
-  {
-   "id": "com.knikt.apltv",
-   "title": "APL TV",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
-   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
-   "github": true,
-   "repo": "github.com/Knikt/APL-TV",
-   "stars": 105,
-   "manifest": {
-    "id": "com.knikt.apltv",
-    "version": "2.0.2",
-    "title": "APL TV",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.0.2/apl-tv-lg-webos.ipk",
-    "ipkSize": 1586612,
-    "ipkHash": {
-     "sha256": "1fc26c3e747777bf0ded6bf356b944595534bc9838f7f808e5d8cbd97750e229"
-    },
-    "sourceUrl": "https://github.com/Knikt/APL-TV",
-    "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
    }
   },
   {
@@ -206,7 +206,7 @@
    "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
    "github": true,
    "repo": "github.com/spacesarmat/omp",
-   "stars": 96,
+   "stars": 95,
    "manifest": {
     "id": "com.spacesarmat.torrplayer",
     "version": "0.30.4",
@@ -288,6 +288,28 @@
    }
   },
   {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 81,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.183",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
+    "ipkSize": 113617712,
+    "ipkHash": {
+     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
+   }
+  },
+  {
    "id": "io.github.alexesmm.legacytv",
    "title": "StremCompat",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
@@ -310,35 +332,13 @@
    }
   },
   {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 79,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.183",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
-    "ipkSize": 113617712,
-    "ipkHash": {
-     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
-   }
-  },
-  {
    "id": "works.partridge.webos-launcher",
    "title": "Webos Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/works.partridge.webos-launcher.png",
    "shortDescription": "Minimalist home-screen launcher for LG webOS TVs (webOS 6 / Chrome 79). No root required.",
    "github": true,
    "repo": "github.com/partridgeworks/webos-launcher",
-   "stars": 59,
+   "stars": 60,
    "manifest": {
     "id": "works.partridge.webos-launcher",
     "version": "1.0.0",
@@ -382,7 +382,7 @@
    "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
    "github": true,
    "repo": "github.com/TheoGal/lg-homehelper",
-   "stars": 18,
+   "stars": 19,
    "manifest": {
     "id": "io.github.theogal.homehelper.settings",
     "version": "1.2.2",
@@ -439,6 +439,28 @@
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
+   }
+  },
+  {
+   "id": "com.israeltv.plus",
+   "title": "ישראל TV פלוס",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.israeltv.plus.png",
+   "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
+   "github": true,
+   "repo": "github.com/dor2500/israel-tv-plus",
+   "stars": 15,
+   "manifest": {
+    "id": "com.israeltv.plus",
+    "version": "4.9.0",
+    "title": "ישראל TV פלוס",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.0/com.israeltv.plus_4.9.0_all.ipk",
+    "ipkSize": 32000730,
+    "ipkHash": {
+     "sha256": "390a189fa97324a79b38b91bab8047699ab2918b0eba814b21f5c3d946131e0a"
+    },
+    "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
+    "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
    }
   }
  ]
