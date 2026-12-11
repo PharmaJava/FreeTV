@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 309,
+   "stars": 310,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.140",
+    "version": "0.9.143",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.125/com.couchsubs.tv_0.9.140_all.ipk",
-    "ipkSize": 231408,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.126/com.couchsubs.tv_0.9.143_all.ipk",
+    "ipkSize": 233020,
     "ipkHash": {
-     "sha256": "6b41912f0cb466d785e25d1ac1535d2b78512a77274a140a4cb82fbfa12ab88c"
+     "sha256": "5e1045333dc14db0574e3c9ec5de5d16cd3c53d139f13b662cc345cc2db17e58"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -74,7 +74,7 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 110,
+   "stars": 113,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "2.1.2",
@@ -112,35 +112,13 @@
    }
   },
   {
-   "id": "app.torsher.webos",
-   "title": "Torsher",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
-   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
-   "github": true,
-   "repo": "github.com/torsher-app/torsher",
-   "stars": 103,
-   "manifest": {
-    "id": "app.torsher.webos",
-    "version": "1.11.0",
-    "title": "Torsher",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.11.0/app.torsher.webos_1.11.0_all.ipk",
-    "ipkSize": 199432,
-    "ipkHash": {
-     "sha256": "0aedd7602fc6dda46ac109539d177109138cc06f55c3206b916c62f339d50d17"
-    },
-    "sourceUrl": "https://github.com/torsher-app/torsher",
-    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
-   }
-  },
-  {
    "id": "com.denisefremov.luma.player",
    "title": "Luma Player",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 103,
+   "stars": 105,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -153,6 +131,28 @@
     },
     "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
     "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
+   }
+  },
+  {
+   "id": "app.torsher.webos",
+   "title": "Torsher",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
+   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
+   "github": true,
+   "repo": "github.com/torsher-app/torsher",
+   "stars": 104,
+   "manifest": {
+    "id": "app.torsher.webos",
+    "version": "1.11.0",
+    "title": "Torsher",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.11.0/app.torsher.webos_1.11.0_all.ipk",
+    "ipkSize": 199432,
+    "ipkHash": {
+     "sha256": "0aedd7602fc6dda46ac109539d177109138cc06f55c3206b916c62f339d50d17"
+    },
+    "sourceUrl": "https://github.com/torsher-app/torsher",
+    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
    }
   },
   {
@@ -187,13 +187,13 @@
    "stars": 101,
    "manifest": {
     "id": "com.mbs.communityhome",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "title": "Lg Tv Ha Home Launcher",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/releases/download/v0.6/com.mbs.communityhome_0.6.0_SAMPLE_all.ipk",
-    "ipkSize": 189444,
+    "ipkUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher/releases/download/v0.7/com.mbs.communityhome_0.7.0_SAMPLE_all.ipk",
+    "ipkSize": 196854,
     "ipkHash": {
-     "sha256": "f5b9626e722bf36b9bc8794b801aeb1521711caa1c7701704b777c58f7e06cfd"
+     "sha256": "50c1dbfa4612c408bacb9b2717a0f3e180d5965fa50de2ccf700e36d4efe8bb6"
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
@@ -206,7 +206,7 @@
    "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
    "github": true,
    "repo": "github.com/spacesarmat/omp",
-   "stars": 95,
+   "stars": 94,
    "manifest": {
     "id": "com.spacesarmat.torrplayer",
     "version": "0.30.4",
@@ -272,7 +272,7 @@
    "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
    "github": true,
    "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 81,
+   "stars": 82,
    "manifest": {
     "id": "com.mkcinema.app",
     "version": "1.1.0",
@@ -294,7 +294,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 81,
+   "stars": 80,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.183",
@@ -316,7 +316,7 @@
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 79,
+   "stars": 78,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.0",
@@ -360,7 +360,7 @@
    "shortDescription": "Rootless IPTV player for LG webOS TVs, designed for Developer Mode deployment.",
    "github": true,
    "repo": "github.com/ZUI-WebOS/ZUI-IPTV-Player",
-   "stars": 22,
+   "stars": 23,
    "manifest": {
     "id": "com.zui.player",
     "version": "1.0.1",
@@ -398,6 +398,28 @@
    }
   },
   {
+   "id": "io.github.andreswhr.octane.twitch",
+   "title": "Octane for Twitch",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.andreswhr.octane.twitch.png",
+   "shortDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)",
+   "github": true,
+   "repo": "github.com/andreswhr/octane-twitch",
+   "stars": 18,
+   "manifest": {
+    "id": "io.github.andreswhr.octane.twitch",
+    "version": "0.4.0",
+    "title": "Octane for Twitch",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.4.0/io.github.andreswhr.octane.twitch_0.4.0_arm.ipk",
+    "ipkSize": 2261628,
+    "ipkHash": {
+     "sha256": "fac5e6326e03105ebe257665de94ddc276dec245541ba07d79e938d754d3892d"
+    },
+    "sourceUrl": "https://github.com/andreswhr/octane-twitch",
+    "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
+   }
+  },
+  {
    "id": "com.lennylxx.devmodeforever",
    "title": "Dev Mode Forever",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.lennylxx.devmodeforever.png",
@@ -417,28 +439,6 @@
     },
     "sourceUrl": "https://github.com/lennylxx/lg-devmode-forever",
     "appDescription": "Keep LG webOS TV Dev Mode always on"
-   }
-  },
-  {
-   "id": "io.github.andreswhr.octane.twitch",
-   "title": "Octane for Twitch",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.andreswhr.octane.twitch.png",
-   "shortDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)",
-   "github": true,
-   "repo": "github.com/andreswhr/octane-twitch",
-   "stars": 17,
-   "manifest": {
-    "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.4.0",
-    "title": "Octane for Twitch",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.4.0/io.github.andreswhr.octane.twitch_0.4.0_arm.ipk",
-    "ipkSize": 2261628,
-    "ipkHash": {
-     "sha256": "fac5e6326e03105ebe257665de94ddc276dec245541ba07d79e938d754d3892d"
-    },
-    "sourceUrl": "https://github.com/andreswhr/octane-twitch",
-    "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
    }
   },
   {
