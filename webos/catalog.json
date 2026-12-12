@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 713,
+   "stars": 720,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,7 +30,7 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 310,
+   "stars": 311,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.143",
@@ -58,7 +58,7 @@
     "version": "1.0.0",
     "title": "Crunchyroll",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.1.6/com.difix.crunchyroll_1.0.0_all.ipk",
+    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.1.7/com.difix.crunchyroll_1.0.0_all.ipk",
     "ipkSize": 72076,
     "ipkHash": {
      "sha256": "af8218f0cdbe161d5fb28b80e1f2a3ba5791501a4004fe75f1e294b4ade2a29e"
@@ -74,7 +74,7 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 113,
+   "stars": 115,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "2.1.2",
@@ -118,7 +118,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 105,
+   "stars": 107,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -156,28 +156,6 @@
    }
   },
   {
-   "id": "com.ninotranslator.tv",
-   "title": "Nino Game Translator",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.ninotranslator.tv.png",
-   "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
-   "github": true,
-   "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 101,
-   "manifest": {
-    "id": "com.ninotranslator.tv",
-    "version": "4.6.0",
-    "title": "Nino Game Translator",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.1/Nino-TV.ipk",
-    "ipkSize": 719776,
-    "ipkHash": {
-     "sha256": "58800fcbc89d7fed1f8ce953599b8ab2c9f4f750f9c13e42dd52c19df08110a9"
-    },
-    "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
-    "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
-   }
-  },
-  {
    "id": "com.mbs.communityhome",
    "title": "Lg Tv Ha Home Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
@@ -200,13 +178,35 @@
    }
   },
   {
+   "id": "com.ninotranslator.tv",
+   "title": "Nino Game Translator",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.ninotranslator.tv.png",
+   "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
+   "github": true,
+   "repo": "github.com/yunusdemirbag/nino-game-translator",
+   "stars": 100,
+   "manifest": {
+    "id": "com.ninotranslator.tv",
+    "version": "4.6.0",
+    "title": "Nino Game Translator",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.1/Nino-TV.ipk",
+    "ipkSize": 719776,
+    "ipkHash": {
+     "sha256": "58800fcbc89d7fed1f8ce953599b8ab2c9f4f750f9c13e42dd52c19df08110a9"
+    },
+    "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
+    "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
+   }
+  },
+  {
    "id": "com.spacesarmat.torrplayer",
    "title": "OMP",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
    "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
    "github": true,
    "repo": "github.com/spacesarmat/omp",
-   "stars": 94,
+   "stars": 93,
    "manifest": {
     "id": "com.spacesarmat.torrplayer",
     "version": "0.30.4",
@@ -278,7 +278,7 @@
     "version": "1.1.0",
     "title": "MKCinema",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.50/com.mkcinema.app_1.1.0_all.ipk",
+    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.51/com.mkcinema.app_1.1.0_all.ipk",
     "ipkSize": 147874,
     "ipkHash": {
      "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
@@ -294,7 +294,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 80,
+   "stars": 82,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.183",
@@ -407,13 +407,13 @@
    "stars": 18,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.4.0/io.github.andreswhr.octane.twitch_0.4.0_arm.ipk",
-    "ipkSize": 2261628,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.5.0/io.github.andreswhr.octane.twitch_0.5.0_arm.ipk",
+    "ipkSize": 2340360,
     "ipkHash": {
-     "sha256": "fac5e6326e03105ebe257665de94ddc276dec245541ba07d79e938d754d3892d"
+     "sha256": "ffa79f5349bfd9558b65811b515f75f7b77f7839bef9cb2f40bff549ad793803"
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
@@ -448,16 +448,16 @@
    "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
    "github": true,
    "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 15,
+   "stars": 16,
    "manifest": {
     "id": "com.israeltv.plus",
-    "version": "4.9.0",
+    "version": "4.9.1",
     "title": "ישראל TV פלוס",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.0/com.israeltv.plus_4.9.0_all.ipk",
-    "ipkSize": 32000730,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.1/com.israeltv.plus_4.9.1_all.ipk",
+    "ipkSize": 32456846,
     "ipkHash": {
-     "sha256": "390a189fa97324a79b38b91bab8047699ab2918b0eba814b21f5c3d946131e0a"
+     "sha256": "e4fdb1d54f81390112ef9c9afcaad5f77a8633da34664df20c2c2a9efaa24193"
     },
     "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
     "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
