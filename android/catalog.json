@@ -78,13 +78,13 @@
    "id": "org.courville.nova",
    "minSdk": 23,
    "repo": "nova-video-player/aos-AVP",
-   "sha256": "36c2062941c896e1c4456bf6fa1f3ef02c02ee507cfe06809e52f8fef0a1806d",
-   "size": 30658380,
-   "tag": "v6.6.12",
+   "sha256": "50a9c1e08846b2d213ad62e9fd21618e96e876556e877815414c812a33c33235",
+   "size": 30682720,
+   "tag": "v6.6.13",
    "title": "Nova Video Player",
-   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.12/org.courville.nova-2677366-6.6.12-20261209.1911-armeabi-v7a-release.apk",
-   "version": "6.6.12-20261209.1911",
-   "versionCode": 2677366
+   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.13/org.courville.nova-2677613-6.6.13-20261212.1557-armeabi-v7a-release.apk",
+   "version": "6.6.13-20261212.1557",
+   "versionCode": 2677613
   },
   {
    "desc": [
@@ -95,13 +95,13 @@
    "id": "org.localsend.localsend_app",
    "minSdk": 24,
    "repo": "localsend/localsend",
-   "sha256": "75a5184bfc41be92b16a8506721761e8437634fe71df92c5fa0f3f4d8320cfb0",
-   "size": 39516499,
-   "tag": "v1.19.0",
+   "sha256": "a58b36731b6a93b33c25519dfc3843b30a6c84ea49c0867f4fbfde759e122354",
+   "size": 39654267,
+   "tag": "v1.19.1",
    "title": "LocalSend",
-   "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm32v7.apk",
-   "version": "1.19.0",
-   "versionCode": 652
+   "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm32v7.apk",
+   "version": "1.19.1",
+   "versionCode": 662
   }
  ]
 }
