@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 720,
+   "stars": 725,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 311,
+   "stars": 312,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.143",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.126/com.couchsubs.tv_0.9.143_all.ipk",
-    "ipkSize": 233020,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.127/com.couchsubs.tv_0.9.143_all.ipk",
+    "ipkSize": 233022,
     "ipkHash": {
-     "sha256": "5e1045333dc14db0574e3c9ec5de5d16cd3c53d139f13b662cc345cc2db17e58"
+     "sha256": "bbd00e074466c564166a0f02535411eebeea7f5d6e9528b7f8bef4f2de5999cb"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -58,7 +58,7 @@
     "version": "1.0.0",
     "title": "Crunchyroll",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.1.7/com.difix.crunchyroll_1.0.0_all.ipk",
+    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.2.0/com.difix.crunchyroll_1.0.0_all.ipk",
     "ipkSize": 72076,
     "ipkHash": {
      "sha256": "af8218f0cdbe161d5fb28b80e1f2a3ba5791501a4004fe75f1e294b4ade2a29e"
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 115,
+   "stars": 120,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.1.2",
+    "version": "2.2.0",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.1.2/apl-tv-lg-webos.ipk",
-    "ipkSize": 1666312,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.2.0/apl-tv-lg-webos.ipk",
+    "ipkSize": 1718812,
     "ipkHash": {
-     "sha256": "426fa815862e2cb2080f7421d830bd5237f7f50518b4b6800fcda8f79a1787b4"
+     "sha256": "66e16b0c12f85deb34b11f8e115d6e12bb6f572a668e175affcd31bc54903817"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -118,7 +118,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 107,
+   "stars": 108,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -244,6 +244,28 @@
    }
   },
   {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 84,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.183",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
+    "ipkSize": 113617712,
+    "ipkHash": {
+     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
+   }
+  },
+  {
    "id": "me.wouterdek.magic4pc",
    "title": "Magic4PC",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/me.wouterdek.magic4pc.png",
@@ -288,35 +310,13 @@
    }
   },
   {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 82,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.183",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
-    "ipkSize": 113617712,
-    "ipkHash": {
-     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
-   }
-  },
-  {
    "id": "io.github.alexesmm.legacytv",
    "title": "StremCompat",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 78,
+   "stars": 80,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.0",
