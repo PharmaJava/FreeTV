@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 725,
+   "stars": 726,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -74,7 +74,7 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 120,
+   "stars": 124,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "2.2.0",
@@ -96,7 +96,7 @@
    "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
    "github": true,
    "repo": "github.com/chiotas/lightkeeper",
-   "stars": 108,
+   "stars": 109,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
     "version": "1.1.1",
@@ -140,7 +140,7 @@
    "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
    "github": true,
    "repo": "github.com/torsher-app/torsher",
-   "stars": 104,
+   "stars": 105,
    "manifest": {
     "id": "app.torsher.webos",
     "version": "1.11.0",
@@ -187,13 +187,13 @@
    "stars": 100,
    "manifest": {
     "id": "com.ninotranslator.tv",
-    "version": "4.6.0",
+    "version": "4.7.2",
     "title": "Nino Game Translator",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.1/Nino-TV.ipk",
-    "ipkSize": 719776,
+    "ipkUrl": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.2/Nino-TV.ipk",
+    "ipkSize": 719858,
     "ipkHash": {
-     "sha256": "58800fcbc89d7fed1f8ce953599b8ab2c9f4f750f9c13e42dd52c19df08110a9"
+     "sha256": "9e094116c3522e18da00db1323c20a0be18438ab6a6886f9e9d05aa7f69b0d8c"
     },
     "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
     "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
@@ -228,7 +228,7 @@
    "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
    "github": true,
    "repo": "github.com/silirim/VodMax",
-   "stars": 86,
+   "stars": 87,
    "manifest": {
     "id": "app.vodmax.client",
     "version": "0.6.19",
@@ -250,16 +250,16 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 84,
+   "stars": 86,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.183",
+    "version": "0.2.231",
     "title": "ATL WebOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.183/io.github.sarahahzub.webosatl_0.2.183_arm.ipk",
-    "ipkSize": 113617712,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.231/io.github.sarahahzub.webosatl_0.2.231_arm.ipk",
+    "ipkSize": 114034146,
     "ipkHash": {
-     "sha256": "89aad9bacd3f2536de63027bbdf4d2dc2771730aa7b6dd93079b3284948cc84b"
+     "sha256": "7b50479d69fdcf856d38a14d05df1044effb91c5c10ab186eff40bf63f7846b0"
     },
     "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
     "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
@@ -316,7 +316,7 @@
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 80,
+   "stars": 81,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.0",
