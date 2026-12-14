@@ -27,13 +27,13 @@
    "id": "org.smarttube.stable",
    "minSdk": 17,
    "repo": "yuliskov/SmartTube",
-   "sha256": "f90eea37b474f848ba37e8bfc37df5ab31517aa41e12d0d38e185e62378488b8",
-   "size": 25569109,
-   "tag": "32.80s",
+   "sha256": "fd5da3b3c83818431bcd994a44ecc3f5a4a8d8605d16ba40ab8fabf5f83d1f9f",
+   "size": 25680390,
+   "tag": "32.97s",
    "title": "SmartTube",
-   "url": "https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_armeabi-v7a.apk",
-   "version": "32.80",
-   "versionCode": 2470
+   "url": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_armeabi-v7a.apk",
+   "version": "32.97",
+   "versionCode": 2487
   },
   {
    "desc": [
