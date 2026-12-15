@@ -23,8 +23,26 @@ if [[ "${1:-}" == --help || "${1:-}" == -h || $# -ne 1 ]]; then
 fi
 TV_IP="$1"
 
+# Windows (Git Bash or WSL on /mnt/c): Python prints emoji titles in UTF-8 instead of failing on the cp1252 console, and git never
+# stops to ask "Should I try again? (y/n)" when Windows holds a folder it is cleaning.
+export PYTHONIOENCODING=utf-8 GIT_ASK_YESNO=false
+# OneDrive locks folders it has just seen created, and the build deletes and makes many: inside it the install hangs or fails halfway.
+case "$PWD" in
+  *OneDrive*|*onedrive*)
+    if [[ "${FREETV_ALLOW_ONEDRIVE:-}" != 1 ]]; then
+      echo "FreeTV is inside a OneDrive folder ($PWD): OneDrive locks the folders the build makes and the install hangs." >&2
+      echo 'Copy or clone FreeTV to a folder outside OneDrive (for example C:\Users\<you>\FreeTV) and run it from there.' >&2
+      echo '(FREETV_ALLOW_ONEDRIVE=1 tries anyway.)' >&2
+      exit 1
+    fi ;;
+esac
+
 for tool in python3 node npm git; do
-  command -v "$tool" >/dev/null || { echo "Missing '$tool'. See the README (Requirements)." >&2; exit 1; }
+  if ! command -v "$tool" >/dev/null; then
+    echo "Missing '$tool'. See the README (Requirements)." >&2
+    [[ "$tool" == python3 && -n "${WINDIR:-}" ]] && echo 'In Git Bash, run it as  bash -l install.sh <IP>  so python3 is found.' >&2
+    exit 1
+  fi
 done
 [[ $(node -p 'Number(process.versions.node.split(".")[0])') -ge 20 ]] || { echo 'Node.js 20 or newer is needed on this computer.' >&2; exit 1; }
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' || { echo 'Python 3.9 or newer is needed.' >&2; exit 1; }
@@ -78,12 +96,24 @@ echo '== The Store on the TV (always: it is part of FreeTV)'
 # Developer Mode (the one this computer already uses): it is copied, over the encrypted SSH session, to a folder only that
 # service reads. Without it the Store shows the apps but can never install one, so it always goes (the web installer does the same).
 # It can be taken back any time with:  node tools/provision_store.js <TV IP> --forget
-(cd "$ROOT" && node tools/provision_store.js "$TV_IP") || echo '!! The Store could not get its key (everything else is installed): run this again. See docs/COMUNIDAD.md.'
+STORE=ok STREMIO=ok
+(cd "$ROOT" && node tools/provision_store.js "$TV_IP") || { STORE=failed; echo '!! The Store could not get its key (everything else is installed): run this again. See docs/COMUNIDAD.md.'; }
 
 echo
 echo '== Stremio Claude, our Stremio, comes with FreeTV'
 # The newest release of github.com/PharmaJava/webos, checked against its SHA-256, installed with the same Developer Mode session.
-(cd "$ROOT" && node tools/install_stremio.js "$TV_IP") || echo '!! Stremio Claude could not be installed (FreeTV is): run this again, or install it from the Store on the TV.'
+(cd "$ROOT" && node tools/install_stremio.js "$TV_IP") || { STREMIO=failed; echo '!! Stremio Claude could not be installed (FreeTV is): run this again, or install it from the Store on the TV.'; }
+
+echo
+echo '== Summary'
+echo '  [ok] FreeTV and the Home button'
+[[ "$STORE" == ok ]] && echo '  [ok] The Store' || echo '  [FAILED] The Store: it shows the apps but cannot install them. Run this again.'
+[[ "$STREMIO" == ok ]] && echo '  [ok] Stremio Claude' || echo '  [FAILED] Stremio Claude: run this again.'
+if [[ "$STORE" != ok || "$STREMIO" != ok ]]; then
+  echo
+  echo 'FreeTV is installed, but not all of it: see the lines marked !! above.'
+  exit 2
+fi
 
 cat <<'EOF'
 

@@ -4,6 +4,12 @@
  * (the store service's logic with a mocked TV shell, and the shape of what the screen builds). CI runs it on every push.
  */
 var assert = require('assert'), path = require('path'), fs = require('fs');
+// python3 on Linux and macOS; on Windows (Git Bash, cmd) it is often only python or the py launcher.
+var PYTHON = (function () {
+  var names = process.platform === 'win32' ? ['python3', 'python', 'py'] : ['python3'];
+  for (var i = 0; i < names.length; i++) if (!require('child_process').spawnSync(names[i], ['--version']).error) return names[i];
+  return 'python3';
+})();
 var root = path.join(__dirname, '..');
 var store = require(path.join(root, 'store-service', 'store.js')), Store = store.Store, isNewer = store.isNewer;
 var passed = 0;
@@ -301,7 +307,7 @@ Promise.resolve()
     return ok('the web version ships in the Samsung package only; the TV lists it as Stremio Claude and opens it', function () {
       var cp = require('child_process'), vm = require('vm');
       function names(flag) {
-        return JSON.parse(cp.execFileSync('python3', ['-c', 'import sys,json; sys.path.insert(0,"tools"); import build_home as b; ' +
+        return JSON.parse(cp.execFileSync(PYTHON, ['-c', 'import sys,json; sys.path.insert(0,"tools"); import build_home as b; ' +
           'c=b.read_config("config.example.properties"); f=b.files(c' + flag + '); print(json.dumps(sorted(f)))'], {cwd: root, encoding: 'utf8'}));
       }
       var tizen = names(', tizen=True'), lg = names(''), android = names(', android=True');
@@ -354,7 +360,7 @@ Promise.resolve()
       win.FreeTVHostKey('keydown', 461);
       assert.deepStrictEqual(keys[0], ['keydown', 461], 'Back reaches the page as LG\'s Back');
       assert.strictEqual(TV.keys.back, 461);
-      var build = require('child_process').execFileSync('python3', ['-c', 'import sys,json; sys.path.insert(0,"tools"); import build_home as b; ' +
+      var build = require('child_process').execFileSync(PYTHON, ['-c', 'import sys,json; sys.path.insert(0,"tools"); import build_home as b; ' +
         'c=b.read_config("config.example.properties"); f=b.files(c, android=True); print(json.dumps(sorted(f)))'], {cwd: root, encoding: 'utf8'});
       var names = JSON.parse(build);
       ['extras.js', 'renewal.js', 'helper-control.js', 'native-bootstrap.js', 'apps.js'].forEach(function (n) { assert.ok(names.indexOf(n) < 0, n + ' is LG only'); });
@@ -371,7 +377,7 @@ Promise.resolve()
   .then(function () {
     console.log('Android TV Store');
     return ok('the catalogue pins each APK: only the package the source names, from its own project, its SHA-256 kept; the TV checks every entry; LG\'s Store is untouched', function () {
-      var out = require('child_process').execFileSync('python3', ['-c', [
+      var out = require('child_process').execFileSync(PYTHON, ['-c', [
         'import sys, json, hashlib; sys.path.insert(0, "tools"); import android_catalog as c',
         'src = {"id": "a.b.c", "title": "T", "desc": ["x", "y", "z"], "repo": "o/r", "asset": "[.]apk$", "prefer": ["armeabi-v7a"]}',
         'rels = [{"tag_name": "v2", "prerelease": True, "assets": []}, {"tag_name": "v1", "assets": [',
@@ -754,7 +760,7 @@ Promise.resolve()
               assert.ok(!err2 && z.loggedIn(dir));
               var f = path.join(dir, 'stremio.json'), text = fs.readFileSync(f, 'utf8');
               assert.ok(text.indexOf('KEY123') > 0 && text.indexOf('good') < 0 && text.indexOf('a@b.co') < 0, 'the key only');
-              assert.strictEqual((fs.statSync(f).mode & 0o777).toString(8), '640');
+              if (process.platform !== 'win32') assert.strictEqual((fs.statSync(f).mode & 0o777).toString(8), '640');   // NTFS keeps no Unix modes
               resolve();
             });
           });
@@ -884,6 +890,26 @@ Promise.resolve()
       var s = new Store({host: '127.0.0.1', port: 1, key: pem, noShell: function () { return 'reinicia la tele'; }});
       var e = await s.connect().then(function () { return null; }, function (x) { return x; });
       assert.ok(e && /reinicia la tele/.test(e.message), 'the plain message, not ECONNREFUSED: ' + (e && e.message));
+    });
+  })
+  .then(function () {
+    console.log('BusyBox old and new');
+    return ok('`timeout` works with BusyBox before 1.36 (`-t SECONDS`) and from 1.36 (`SECONDS`): the Store picks it on the TV', function () {
+      if (process.platform === 'win32') return;
+      var js = fs.readFileSync(path.join(root, 'store-service', 'store.js'), 'utf8') + fs.readFileSync(path.join(root, 'store-service', 'service.js'), 'utf8') +
+        fs.readFileSync(path.join(root, 'tools', 'root_install.sh'), 'utf8');
+      assert.ok(!/timeout -t \d\d/.test(js), 'no fixed `timeout -t N` left');
+      var pick = /var TMO = '(.*)';/.exec(fs.readFileSync(path.join(root, 'store-service', 'store.js'), 'utf8'))[1];
+      var cp = require('child_process'), os = require('os');
+      [['old', 'case "$1" in -t) shift; shift; exec "$@";; *) echo "timeout: can\'t execute \'$1\'" >&2; exit 127;; esac', 'timeout -t'],
+       ['new', 'case "$1" in -t) echo "timeout: invalid option -- \'t\'" >&2; exit 1;; *) shift; exec "$@";; esac', 'timeout']].forEach(function (c) {
+        var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freetv-bb-'));
+        fs.writeFileSync(path.join(dir, 'timeout'), '#!/bin/sh\n' + c[1] + '\n', {mode: 0o755});
+        var out = cp.execFileSync('/bin/sh', ['-c', 'echo "' + pick.trim().replace(/"/g, '\\"') + '"; ' + pick + ' 5 echo ran'],
+          {env: {PATH: dir + ':/usr/bin:/bin'}}).toString().trim().split('\n');
+        fs.rmSync(dir, {recursive: true, force: true});
+        assert.strictEqual(out[out.length - 1], 'ran', c[0] + ' BusyBox runs the command');
+      });
     });
   })
   .then(function () {

@@ -110,9 +110,23 @@ def files(config, tizen=False, android=False):
     return out
 
 
+def remove_tree(folder):
+    """shutil.rmtree, trying again for a few seconds: on Windows, OneDrive or an antivirus can hold a folder just made
+    (PermissionError, WinError 5), and it lets go soon after."""
+    import time
+    for attempt in range(10):
+        try:
+            shutil.rmtree(folder)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(1)
+
+
 def write(app, out_dir):
     if os.path.isdir(out_dir):
-        shutil.rmtree(out_dir)
+        remove_tree(out_dir)
     for path, content in sorted(app.items()):
         target = os.path.join(out_dir, path)
         os.makedirs(os.path.dirname(target), exist_ok=True)

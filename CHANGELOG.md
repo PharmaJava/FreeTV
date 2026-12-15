@@ -3,6 +3,23 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.6 (2026-12-15)
+
+### Fixed
+- **The Store installed nothing on TVs with BusyBox 1.36 or later** (newer webOS). The Store ran `timeout -t SECONDS`, which only
+  older BusyBox understands: the new one says `invalid option -- 't'` and the install never started, and the Store said only "sin
+  respuesta". The TV's shell now picks the form it understands (`store-service/store.js` TMO, `service.js`, `tools/root_install.sh`),
+  and a failed install says what the TV answered.
+- **Windows:** `tools/ares_key.js` (the Store's key, Stremio Claude, the self-test, Diagnostics) also looks for LG's TV profiles in
+  `%APPDATA%\.webos\tv`, where `@webos-tools/cli` keeps them on Windows. `install.sh` stops with a clear message inside a OneDrive
+  folder (OneDrive locks the folders the build makes; `FREETV_ALLOW_ONEDRIVE=1` tries anyway), git never asks "try again? (y/n)",
+  Python prints in UTF-8 (the Custom tab's channel titles with emoji), and `build_home.py` tries again for a few seconds when Windows
+  holds a folder. Git Bash works (`bash -l install.sh <IP>`). `tests/run.js` runs on Windows too.
+- `install.sh` ends with a summary (FreeTV, the Store, Stremio Claude) and exits with code 2 when the Store or Stremio Claude failed,
+  instead of "Done".
+
+Found and fixed first on a real TV (webOS with BusyBox 1.36.1, from Windows 11 with Git Bash).
+
 ## 2.21.5 (2026-12-15)
 
 ### Fixed

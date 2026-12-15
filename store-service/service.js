@@ -254,8 +254,10 @@ service.register('appDataProbe', function (message) {
   if (!/^[a-z0-9][a-z0-9.\-]{2,60}$/.test(id)) { message.respond({returnValue: false, error: 'id no válido'}); return; }
   if (!s) { message.respond({returnValue: false, error: 'sin permiso'}); return; }
   // Folders only (the app's own install folder left out: its files are not data), then anything named like web storage, with the path whole.
-  var cmd = '(timeout -t 25 find / -maxdepth 9 -type d -path "*' + id + '*" 2>/dev/null; ' +
-    'timeout -t 25 find / -maxdepth 8 \\( -iname "*localstorage*" -o -iname "*leveldb*" -o -iname "*IndexedDB*" -o -iname "*Local Storage*" \\) 2>/dev/null) | ' +
+  // `timeout -t SECONDS` on older BusyBox, `timeout SECONDS` on 1.36 and later (store.js, TMO)
+  var tmo = '$(timeout -t 1 true 2>/dev/null && echo "timeout -t" || echo timeout) ';
+  var cmd = '(' + tmo + '25 find / -maxdepth 9 -type d -path "*' + id + '*" 2>/dev/null; ' +
+    tmo + '25 find / -maxdepth 8 \\( -iname "*localstorage*" -o -iname "*leveldb*" -o -iname "*IndexedDB*" -o -iname "*Local Storage*" \\) 2>/dev/null) | ' +
     'while read f; do case "$f" in /media/developer/apps/usr/palm/applications/' + id + '*) continue;; esac; if [ -r "$f" ]; then r=R; else r=-; fi; echo "$r $f"; done | head -60; ' +
     'echo "--"; ls -ld /var/palm/jail /var/palm/data /home/root/.config 2>&1 | cut -c1-60';
   s.connect().then(function (conn) {

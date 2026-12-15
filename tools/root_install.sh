@@ -31,7 +31,7 @@ if unzip -p "$IPK" data.tar.gz 2>/dev/null | tar -xzO 2>/dev/null | grep -q 'key
 
 echo '== Installing on the TV as root'
 tv 'cat > /tmp/freetv.ipk' < "$IPK"
-tv 'timeout -t 300 luna-send -i luna://com.webos.appInstallService/dev/install "{\"id\":\"com.gathin.tvhome\",\"ipkUrl\":\"/tmp/freetv.ipk\",\"subscribe\":true}" 2>&1 | while read -r l; do
+tv 'T=$(timeout -t 1 true 2>/dev/null && echo "timeout -t" || echo timeout); $T 300 luna-send -i luna://com.webos.appInstallService/dev/install "{\"id\":\"com.gathin.tvhome\",\"ipkUrl\":\"/tmp/freetv.ipk\",\"subscribe\":true}" 2>&1 | while read -r l; do
       case "$l" in *installed*) echo installed; break ;; *FAILED*|*\"returnValue\":false*) echo "failed: $l"; break ;; esac; done; rm -f /tmp/freetv.ipk' | tee "$WORK/result"
 grep -q '^installed' "$WORK/result" || { echo 'The TV did not install it.' >&2; exit 1; }
 

@@ -139,6 +139,9 @@ var GH_CACHE = {};
 // or Let's Encrypt's roots), it tries once more with Mozilla's list FreeTV carries (cacert.pem). Plain curl if the script is not there.
 var CURL_SH = '/media/developer/apps/usr/palm/services/com.gathin.tvhome.store/curl.sh';
 var CURL = '$([ -f ' + CURL_SH + ' ] && echo "sh ' + CURL_SH + '" || echo curl)';
+// `timeout` takes `-t SECONDS` on older BusyBox (webOS 3-5) and plain `SECONDS` on BusyBox 1.36 and later (it then says "invalid
+// option -- 't'" and the command never runs): the TV's shell picks the one it understands, every time.
+var TMO = '$(timeout -t 1 true 2>/dev/null && echo "timeout -t" || echo timeout) ';
 
 var PAGES_FEEDS = {'PharmaJava/webos': 'https://pharmajava.github.io/webos/apps.json'};
 
@@ -348,7 +351,7 @@ Store.prototype.installedIds = async function (conn) {
 
 /** The apps installed through Developer Mode: [{id, title, version, icon (a file:// address), color}], without FreeTV's own pieces. */
 Store.prototype.devApps = async function (conn) {
-  var r = await this.exec(conn, "timeout -t 20 luna-send-pub -n 1 luna://com.webos.applicationManager/dev/listApps '{}'");
+  var r = await this.exec(conn, TMO + "20 luna-send-pub -n 1 luna://com.webos.applicationManager/dev/listApps '{}'");
   var apps;
   try { apps = JSON.parse(r.out.trim().split('\n')[0]).apps; } catch (e) { return null; }
   return apps.filter(function (a) { return a.id && !/^com\.gathin\.tvhome/.test(a.id) && a.id !== 'com.local.nativehome'; }).map(function (a) {
@@ -406,8 +409,7 @@ Store.prototype.run = async function (appId, flag, opts) {
 
     this.set({phase: 'installing'});
     var payload = JSON.stringify({id: realId, ipkUrl: file, subscribe: true}), state = '', bad = '', lines = '';
-    // (the TV's BusyBox is old: `timeout -t SECONDS command`)
-    await this.exec(conn, 'timeout -t 600 luna-send-pub -i luna://com.webos.appInstallService/dev/install ' + q(payload), function (text) {
+    var ran = await this.exec(conn, TMO + '600 luna-send-pub -i luna://com.webos.appInstallService/dev/install ' + q(payload), function (text) {
       lines += text;
       var parts = lines.split('\n');
       lines = parts.pop();
@@ -423,7 +425,8 @@ Store.prototype.run = async function (appId, flag, opts) {
     });
     await this.exec(conn, '/bin/rm -f ' + q(file));
     file = '';
-    if (!state) throw fail('La tele no pudo instalarla: ' + (bad || 'sin respuesta') + (/space/i.test(bad) ? ' Libera espacio borrando apps que no uses en la tele.' : ''));
+    var said = ran && !bad ? String(ran.err || '').trim().split('\n').pop().slice(0, 160) : '';
+    if (!state) throw fail('La tele no pudo instalarla: ' + (bad || said || 'sin respuesta') + (/space/i.test(bad) ? ' Libera espacio borrando apps que no uses en la tele.' : ''));
     await this.exec(conn, '/usr/sbin/ls-control scan-services');
 
     // «Success» has been said for installs that did not happen (YouTube AdFree over the official one): look for the app.
@@ -478,7 +481,7 @@ Store.prototype.selfUpdate = async function (info) {
     // Apart from this session and this service (the package replaces both): install, scan the services, open FreeTV, clean up. The
     // script goes over as base64 (it has quotes of its own) and runs with nohup.
     var ilog = TEMP + '/freetv-self-update.install.log';
-    var script = 'timeout -t 600 luna-send-pub -i luna://com.webos.appInstallService/dev/install \'' + payload + '\' > ' + ilog + ' 2>&1 &\nPID=$!\ni=0\n' +
+    var script = TMO + '600 luna-send-pub -i luna://com.webos.appInstallService/dev/install \'' + payload + '\' > ' + ilog + ' 2>&1 &\nPID=$!\ni=0\n' +
       'while [ $i -lt 240 ]; do grep -q -E \'"state":"installed"|FAILED\' ' + ilog + ' && break; sleep 2; i=$((i+1)); done\nkill $PID 2>/dev/null\n' +
       '/usr/sbin/ls-control scan-services\nsleep 3\nluna-send-pub -n 1 luna://com.webos.applicationManager/launch \'{"id":"com.gathin.tvhome"}\'\n' +
       '/bin/rm -f \'' + file + '\' \'' + ilog + '\' \'' + TEMP + '/freetv-self-update.sh\'\n';
@@ -595,7 +598,7 @@ Store.prototype.remove = async function (appId) {
   try {
     conn = await this.connect();
     var payload = JSON.stringify({id: appId, subscribe: true}), state = '', bad = '', lines = '';
-    await this.exec(conn, 'timeout -t 120 luna-send-pub -i luna://com.webos.appInstallService/dev/remove ' + q(payload), function (text) {
+    await this.exec(conn, TMO + '120 luna-send-pub -i luna://com.webos.appInstallService/dev/remove ' + q(payload), function (text) {
       lines += text;
       var parts = lines.split('\n');
       lines = parts.pop();

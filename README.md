@@ -365,7 +365,8 @@ about. No rooting: it installs like any app through LG's **Developer Mode**, and
 - A **free LG developer account** (webostv.developer.lge.com) made **with email and password** (if you sign in with Apple
   or Google the TV cannot log in: use "forgot password" to set one).
 - A **computer** on the same Wi-Fi as the TV, with **Linux, macOS or Windows with WSL**, and `git`, `python3` (3.9+) and
-  `node` (20+) with `npm`.
+  `node` (20+) with `npm`. Git Bash on Windows also works: run `bash -l install.sh <IP>` (the `-l` finds `python3`), from a
+  folder **outside OneDrive** (OneDrive locks the folders the build makes; `install.sh` stops if it is inside one).
 - Optional: a **free TMDB key** (themoviedb.org → Settings → API) for the picks (and the picks' photos in the screensaver).
   It is yours and secret. The landscape screensaver and the store do not need it.
 
@@ -939,7 +940,9 @@ Solo en **Windows**: instala WSL con Ubuntu (una vez) y trabaja **dentro de Ubun
 wsl --install -d Ubuntu
 ```
 
-Reinicia, abre *Ubuntu* y sigue ahí. En Linux, macOS y Ubuntu/WSL:
+Reinicia, abre *Ubuntu* y sigue ahí. (También vale **Git Bash** sin WSL: ejecuta `bash -l install.sh <IP>`, con `-l` para que
+encuentre `python3`, y pon FreeTV en una carpeta **fuera de OneDrive**, por ejemplo `C:\Users\<tú>\FreeTV`: OneDrive bloquea las
+carpetas que crea la instalación y `install.sh` se para si está dentro.) En Linux, macOS y Ubuntu/WSL:
 
 ```bash
 sudo apt update && sudo apt install -y git python3 python3-venv python3-pip curl xz-utils   # en macOS: brew install git python node
