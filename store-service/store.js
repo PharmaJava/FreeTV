@@ -6,7 +6,7 @@
  * answers "Denied method call" for /dev/install and for install). A Developer Mode SSH session is: that is what the
  * computer's `ares-install` uses. The TV's own Developer Mode SSH server is reachable from the TV itself (127.0.0.1:9922),
  * so this opens a session to it, the same way `ares-install` does, and runs the same commands there:
- *   1. the TV's own curl reads the catalogue and downloads the package (the TV's certificates, no TLS in this old Node),
+ *   1. the TV's own curl reads the catalogue and downloads the package (the TV's certificates, then FreeTV's own list: curl.sh),
  *   2. sha256sum checks the package against the hash the catalogue publishes (no hash, or a different one: nothing is installed),
  *   3. luna-send-pub calls /dev/install, then the app list is read to see that it really is there.
  * The key for that SSH session is put here once, when FreeTV is installed from the computer (tools/provision_store.py).
@@ -129,6 +129,11 @@ var OWN_IDS = ['tv.stremioorigin.app'];
 var REPO_RE = /^[A-Za-z0-9_.-]{1,39}\/[A-Za-z0-9_.-]{1,100}$/;
 var GH_CACHE = {};
 // Our own projects' GitHub Pages feeds (apps.json with each package's SHA-256), read when api.github.com cannot be (older TVs).
+// The TV's curl, through store-service/curl.sh: when the TV's own certificates cannot check a site (an older TV does not know GitHub's
+// or Let's Encrypt's roots), it tries once more with Mozilla's list FreeTV carries (cacert.pem). Plain curl if the script is not there.
+var CURL_SH = '/media/developer/apps/usr/palm/services/com.gathin.tvhome.store/curl.sh';
+var CURL = '$([ -f ' + CURL_SH + ' ] && echo "sh ' + CURL_SH + '" || echo curl)';
+
 var PAGES_FEEDS = {'PharmaJava/webos': 'https://pharmajava.github.io/webos/apps.json'};
 
 /** A GitHub release package's copy on the project's own Pages site: https://github.com/o/r/releases/download/v/f.ipk -> https://o.github.io/r/f.ipk ('' otherwise). */
@@ -156,7 +161,7 @@ Store.prototype.githubPackage = async function (conn, repo) {
   var head = ' -H ' + q('Accept: application/vnd.github+json') + ' -H ' + q('User-Agent: FreeTV') + ' ';
   // The newest release that has a webOS package: a project can publish other ones in between (PharmaJava/webos publishes its
   // Android TV APK as android-tv-v*), and "latest" may be one of those.
-  var r = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 40' + head + q('https://api.github.com/repos/' + repo + '/releases?per_page=15'));
+  var r = await this.exec(conn, CURL + ' -fsSL --connect-timeout 20 --max-time 40' + head + q('https://api.github.com/repos/' + repo + '/releases?per_page=15'));
   if (r.code !== 0 && PAGES_FEEDS[repo]) {
     // An older TV may not trust api.github.com's certificate (the same Sectigo ECC as github.com's): our own project's Pages feed instead.
     this.log('github ' + repo + ': api.github.com failed (' + (r.err.trim().split('\n').pop() || 'no answer') + '), trying its Pages feed');
@@ -181,7 +186,7 @@ Store.prototype.githubPackage = async function (conn, repo) {
   if (!URL_RE.test(ipk.browser_download_url)) throw fail('La dirección del paquete no es válida.');
   var sums = assets.filter(function (a) { return /sha-?256/i.test(a.name) && !/\.ipk$/i.test(a.name); }), hash = '', i;
   for (i = 0; i < sums.length && !hash; i++) {
-    var t = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 40 ' + q(sums[i].browser_download_url));
+    var t = await this.exec(conn, CURL + ' -fsSL --connect-timeout 20 --max-time 40 ' + q(sums[i].browser_download_url));
     if (t.code !== 0) continue;
     var lines = t.out.split('\n'), k;
     for (k = 0; k < lines.length && !hash; k++) {
@@ -209,7 +214,7 @@ Store.prototype.githubPackage = async function (conn, repo) {
  */
 Store.prototype.pagesPackage = async function (conn, repo) {
   var url = PAGES_FEEDS[repo], site = url.replace(/[^\/]*$/, '');
-  var r = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 40 ' + q(url));
+  var r = await this.exec(conn, CURL + ' -fsSL --connect-timeout 20 --max-time 40 ' + q(url));
   if (r.code !== 0) throw fail('No pude leer la última versión de ' + repo + ' ni en GitHub ni en su web (' + (r.err.trim().split('\n').pop() || 'sin respuesta') + ').');
   var list;
   try { list = JSON.parse(r.out).packages; } catch (e) { throw fail('La web de ' + repo + ' no respondió con el formato esperado.'); }
@@ -252,7 +257,7 @@ Store.prototype.catalogue = async function (conn) {
   var key = (this.github || []).join(',');
   var hit = this.catCache;
   if (hit && hit.key === key && Date.now() - hit.at < 5 * 60000) return hit.apps.slice();
-  var self = this, curl = function (u) { return function () { return self.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 60 ' + q(u)); }; };
+  var self = this, curl = function (u) { return function () { return self.exec(conn, CURL + ' -fsSL --connect-timeout 20 --max-time 60 ' + q(u)); }; };
   // 2.19: every source at the same time (three at most), the GitHub projects too, instead of one after another
   var asked = await Promise.all([pool([curl(CATALOGUE)].concat(EXTRA.map(function (x) { return curl(x.url); })), 3), this.githubPackages(conn)]);
   var r = asked[0][0], extraAnswers = asked[0].slice(1), gh = asked[1];
@@ -381,7 +386,7 @@ Store.prototype.run = async function (appId, flag, opts) {
 
     this.set({phase: 'downloading'});
     var limit = Math.min(MAX_PACKAGE, Math.max(8 * 1048576, Math.round((m.ipkSize || 0) * 1.25) || MAX_PACKAGE));
-    var get = function (url) { return self.exec(conn, '/bin/rm -f ' + q(file) + '; curl -fsSL --connect-timeout 20 --max-time 1800 --max-filesize ' + limit + ' -o ' + q(file) + ' ' + q(url)); };
+    var get = function (url) { return self.exec(conn, '/bin/rm -f ' + q(file) + '; ' + CURL + ' -fsSL --connect-timeout 20 --max-time 1800 --max-filesize ' + limit + ' -o ' + q(file) + ' ' + q(url)); };
     var d = await get(m.ipkUrl), mirror = githubMirror(m.ipkUrl);
     // An older TV may not trust github.com's certificate (Sectigo ECC) while it trusts github.io's (Let's Encrypt): the same file from the
     // project's own GitHub Pages site, when it publishes one there (Stremio Claude does). The hash below decides either way.
@@ -449,9 +454,9 @@ Store.prototype.selfUpdate = async function (info) {
     if (free !== null && sizeMb && free < sizeMb * 2.5) throw fail('Ocupa unos ' + Math.round(sizeMb) + ' MB y solo quedan ' + free + ' MB libres: borra apps que no uses.');
     await this.exec(conn, '/bin/mkdir -p ' + TEMP + ' && /bin/chmod 777 ' + TEMP);
     this.set({phase: 'downloading'});
-    var d = await this.exec(conn, '/bin/rm -f ' + q(file) + '; curl -fsSL --connect-timeout 20 --max-time 900 --max-filesize ' + (60 * 1048576) + ' -o ' + q(file) + ' ' + q(info.ipkUrl));
+    var d = await this.exec(conn, '/bin/rm -f ' + q(file) + '; ' + CURL + ' -fsSL --connect-timeout 20 --max-time 900 --max-filesize ' + (60 * 1048576) + ' -o ' + q(file) + ' ' + q(info.ipkUrl));
     if (d.code !== 0) throw fail('No pude descargar la actualización (' + (d.err.trim().split('\n').pop() || 'código ' + d.code) + ').');
-    var sums = await this.exec(conn, 'curl -fsSL --connect-timeout 20 --max-time 60 --max-filesize 65536 ' + q(info.sumsUrl));
+    var sums = await this.exec(conn, CURL + ' -fsSL --connect-timeout 20 --max-time 60 --max-filesize 65536 ' + q(info.sumsUrl));
     if (sums.code !== 0) throw fail('No pude leer las sumas de comprobación de la versión.');
     var want = '';
     sums.out.split('\n').forEach(function (line) {
@@ -503,7 +508,7 @@ var DEVMODE_URL = 'https://developer.lge.com/secure/';
  * masked, and it is never logged. Resolves {ok, hours} or {ok:false, error}.
  */
 Store.prototype.devmodeLeft = async function (conn, operation) {
-  var cmd = 'T=$(tr -d "\\r\\n " < ' + DEVMODE_TOKEN + ') && [ -n "$T" ] && curl -sS -m 30 "' + DEVMODE_URL +
+  var cmd = 'T=$(tr -d "\\r\\n " < ' + DEVMODE_TOKEN + ') && [ -n "$T" ] && ' + CURL + ' -sS -m 30 "' + DEVMODE_URL +
     (operation === 'extend' ? 'Reset' : 'Check') + 'DevModeSession.dev?sessionToken=$T" 2>&1 | sed "s/$T/<hidden>/g"';
   var r = await this.exec(conn, cmd), answer;
   try { answer = JSON.parse(r.out.trim()); } catch (e) { return {ok: false, error: 'LG no contestó como se esperaba.'}; }

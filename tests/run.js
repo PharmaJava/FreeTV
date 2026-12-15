@@ -659,7 +659,7 @@ Promise.resolve()
       s.freeMb = function () { return Promise.resolve(250); };
       s.exec = function (conn, cmd) {
         ran.push(cmd);
-        if (/^curl .*65536/.test(cmd)) return Promise.resolve({code: 0, out: sumsText, err: ''});
+        if (/curl(\.sh)?\S* .*65536/.test(cmd)) return Promise.resolve({code: 0, out: sumsText, err: ''});
         if (/^sha256sum/.test(cmd)) return Promise.resolve({code: 0, out: hashOut + '  /media/developer/temp/freetv-self-update.ipk\n', err: ''});
         return Promise.resolve({code: 0, out: '', err: ''});
       };
@@ -840,6 +840,24 @@ Promise.resolve()
       assert.ok(/if \(rootOn\(\)\) cats\.push\(\{id: 'root'/.test(js), 'the Root section only with root');
       assert.ok(/com\.local\.nativehome \] && exit 0/.test(sh), 'the watcher steps aside for the Home helper');
       assert.ok(!/p(grep|kill) -f "[^"[]*"/.test(svcjs + sh), 'pgrep/pkill patterns cannot match their own shell');
+    });
+  })
+  .then(function () {
+    console.log('older TVs and today\'s certificates');
+    return ok('every download of the Store goes through curl.sh, which tries Mozilla\'s list when the TV\'s own certificates cannot check a site', function () {
+      var js = fs.readFileSync(path.join(root, 'store-service', 'store.js'), 'utf8');
+      var calls = js.split('\n').filter(function (l) { return /curl -|curl'/.test(l) && !/^\s*(\*|\/\/)/.test(l) && !/echo curl/.test(l); });
+      assert.deepStrictEqual(calls, [], 'a plain curl in store.js: ' + calls.join(' | '));
+      var sh = fs.readFileSync(path.join(root, 'store-service', 'curl.sh'), 'utf8');
+      assert.ok(/case "\$c" in\n\s+35\|51\|53\|54\|58\|59\|60\|66\|77\|80\|82\|83\|90\|91\)/.test(sh), 'retries only on certificate and TLS errors');
+      assert.ok(/exec curl --cacert "\$D\/cacert\.pem" "\$@"/.test(sh), 'the second try uses FreeTV\'s list and the same arguments');
+      var pem = fs.readFileSync(path.join(root, 'store-service', 'cacert.pem'), 'utf8');
+      var n = (pem.match(/-----BEGIN CERTIFICATE-----/g) || []).length;
+      assert.ok(n >= 100, 'cacert.pem holds Mozilla\'s list (' + n + ')');
+      var made = /, (\d{4}-\d\d-\d\d), /.exec(pem);
+      assert.ok(made && Date.now() - Date.parse(made[1]) < 400 * 86400000, 'cacert.pem is less than a year old: run node tools/make_cacert.js');
+      var helper = fs.readFileSync(path.join(root, 'tools', 'patch_helper.py'), 'utf8');
+      assert.ok(/store-service/.test(helper), 'the whole store-service folder goes in FreeTV\'s package');
     });
   })
   .then(function () {

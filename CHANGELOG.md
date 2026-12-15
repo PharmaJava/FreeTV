@@ -3,6 +3,15 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.3 (2026-12-15)
+
+### Fixed
+- **The Store on older TVs.** The Store downloads its catalogue, GitHub's releases and the apps with the TV's own `curl`, and older
+  TVs carry an old list of trusted certificates: they cannot check GitHub's or Let's Encrypt's certificates, so the Store showed
+  apps but never installed one. Every download now goes through `store-service/curl.sh`: when the TV's `curl` fails on a
+  certificate, it tries once more with FreeTV's own up-to-date list (`store-service/cacert.pem`, Mozilla's roots, made by
+  `tools/make_cacert.js`). A real check of the site is still made; nothing skips it.
+
 ## 2.21.2 (2026-12-15)
 
 ### Changed
