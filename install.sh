@@ -9,7 +9,7 @@
 # Run it again with the same IP to update. Nothing leaves your computer except what goes to your TV.
 # On a TV rooted with Homebrew Channel, after bash tools/root_secure.sh <IP>, step 4 goes as root: no Developer Mode, no passphrase.
 # (FREETV_PREPARE_ONLY=1 bash install.sh <IP> does steps 1 to 3 and stops, to check everything without touching the TV.
-#  FREETV_STORE=1 or 0 answers the question about installing apps from the TV itself in advance.)
+#  The Store's key and Stremio Claude always go with FreeTV.)
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
@@ -73,36 +73,17 @@ chmod +x install.sh
 ./install.sh "$TV_IP"
 
 echo
-echo '== Installing apps from the TV itself (optional)'
-# FreeTV's "Community apps" screen can install apps without this computer. For that the TV's store service needs the key
-# of this TV's Developer Mode (the one this computer already uses): it is copied once, over the encrypted SSH session, to a
-# folder only that service reads, and it can be taken back any time with:  node tools/provision_store.js <TV IP> --forget
-if [[ -z "${FREETV_STORE:-}" ]]; then
-  if [[ -t 0 ]]; then
-    cat <<'MSG'
-FreeTV can install community apps from the TV's own screen, with no computer. For that, the TV keeps the Developer Mode key
-of THIS TV (the one this computer already uses) in a folder that only FreeTV's store service can read. It lets that service do
-what this computer's installer does, and nothing else: only catalogue apps that need no root, with their hash checked.
-You can take it back at any time:  node tools/provision_store.js <TV IP> --forget
-MSG
-    read -r -p 'Turn it on? [y/N] ' answer
-    case "$answer" in [yYsS]*) FREETV_STORE=1 ;; *) FREETV_STORE=0 ;; esac
-  else
-    FREETV_STORE=0
-    echo '(No terminal to ask: not turned on. Run again with FREETV_STORE=1 to turn it on.)'
-  fi
-fi
-if [[ "$FREETV_STORE" == 1 ]]; then
-  (cd "$ROOT" && node tools/provision_store.js "$TV_IP") || echo 'The store could not be turned on (everything else is installed). See docs/COMUNIDAD.md.'
-fi
+echo '== The Store on the TV (always: it is part of FreeTV)'
+# FreeTV's Store installs and updates apps from the TV itself. For that the TV's store service needs the key of this TV's
+# Developer Mode (the one this computer already uses): it is copied, over the encrypted SSH session, to a folder only that
+# service reads. Without it the Store shows the apps but can never install one, so it always goes (the web installer does the same).
+# It can be taken back any time with:  node tools/provision_store.js <TV IP> --forget
+(cd "$ROOT" && node tools/provision_store.js "$TV_IP") || echo '!! The Store could not get its key (everything else is installed): run this again. See docs/COMUNIDAD.md.'
 
 echo
 echo '== Stremio Claude, our Stremio, comes with FreeTV'
 # The newest release of github.com/PharmaJava/webos, checked against its SHA-256, installed with the same Developer Mode session.
-# FREETV_STREMIO=0 leaves it out (the Store on the TV still offers it).
-if [[ "${FREETV_STREMIO:-1}" == 1 ]]; then
-  (cd "$ROOT" && node tools/install_stremio.js "$TV_IP") || true
-fi
+(cd "$ROOT" && node tools/install_stremio.js "$TV_IP") || echo '!! Stremio Claude could not be installed (FreeTV is): run this again, or install it from the Store on the TV.'
 
 cat <<'EOF'
 

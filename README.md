@@ -29,7 +29,7 @@
 ### FreeTV 2.20: Stremio Claude comes with FreeTV
 
 - **Installing FreeTV on an LG now installs Stremio Claude too** (our fixed Stremio, github.com/PharmaJava/webos): `install.sh` puts its
-  newest release on the TV right after FreeTV, checked against its SHA-256 (`FREETV_STREMIO=0` leaves it out). If that step could not run, a
+  newest release on the TV right after FreeTV, checked against its SHA-256. If that step could not run, a
   fresh FreeTV installs it once by itself through the TV's own store. A FreeTV that was already on the TV never installs it again (whoever
   removed it keeps it removed). On Samsung it was already inside FreeTV; on Android TV its icon is on the shelf and installs it.
 - Measured on an LG OLED B1: FreeTV's home uses 9.5 MB of JavaScript memory, 250 page elements and nine small pictures, and is ready in
@@ -401,10 +401,9 @@ bash install.sh 192.168.1.140
 (with **your** TV's IP). It builds the home screen, downloads the Home button helper, patches it and installs it. It asks
 for the **passphrase** (you type it) and the TV shows a **pairing prompt** you accept with the remote.
 
-At the end it asks **one question**: *"Turn it on? [y/N]"*, about installing apps from the TV itself, with no computer. If you
-say yes, the TV keeps this TV's Developer Mode key in a folder only the store service reads, so it can install by itself. The
-default is **no**, and the store still works through the computer. You can take the key back any time:
-`node tools/provision_store.js <IP> --forget`. To answer in advance: `FREETV_STORE=1 bash install.sh <IP>` (yes) or `FREETV_STORE=0` (no).
+Then it turns on the **Store** and installs **Stremio Claude**, always, with no question: the TV keeps this TV's Developer Mode key
+in a folder only the store service reads, so the Store can install and update apps by itself (without it, it could never install
+one). You can take the key back any time: `node tools/provision_store.js <IP> --forget`.
 
 ## Using it, updating, uninstalling
 
@@ -561,7 +560,7 @@ affiliated with LG.
 ### FreeTV 2.20: Stremio Claude viene con FreeTV
 
 - **Instalar FreeTV en una LG ahora instala también Stremio Claude** (nuestro Stremio corregido, github.com/PharmaJava/webos): `install.sh`
-  pone su última versión en la tele justo después de FreeTV, comprobada con su SHA-256 (`FREETV_STREMIO=0` lo deja fuera). Si ese paso no
+  pone su última versión en la tele justo después de FreeTV, comprobada con su SHA-256. Si ese paso no
   pudo hacerse, un FreeTV recién instalado lo instala él solo una vez, con la tienda de la propia tele. Un FreeTV que ya estaba en la tele
   nunca lo vuelve a instalar (quien lo quitó lo tiene quitado). En Samsung ya venía dentro de FreeTV; en Android TV su icono está en la
   estantería y lo instala.
@@ -968,10 +967,9 @@ bash install.sh 192.168.1.140
 instala. Te pedirá la **passphrase**, que escribes tú, y la tele te enseñará un **aviso de emparejamiento** que aceptas
 con el mando. Tarda unos minutos la primera vez.
 
-Al final te hace **una pregunta** (en inglés, `Turn it on? [y/N]`) sobre instalar apps desde la propia tele, sin ordenador. Si dices que sí (`y`), la tele guarda
-la clave del Modo Desarrollador de **esa** tele en una carpeta que solo lee el servicio de la tienda, para poder instalar por sí
-misma. Por defecto es **no**, y la tienda funciona igual a través del ordenador. Puedes retirar la clave cuando quieras:
-`node tools/provision_store.js <IP> --forget`. Para contestar de antemano: `FREETV_STORE=1 bash install.sh <IP>` (sí) o `FREETV_STORE=0` (no).
+Después activa la **Tienda** e instala **Stremio Claude**, siempre y sin preguntar: la tele guarda la clave del Modo Desarrollador
+de **esa** tele en una carpeta que solo lee el servicio de la tienda, para que la Tienda instale y actualice apps por sí misma (sin
+ella no podría instalar ninguna). Puedes retirar la clave cuando quieras: `node tools/provision_store.js <IP> --forget`.
 
 Cuando acabe: abre cualquier app y pulsa **Home**, o apaga y enciende la tele.
 

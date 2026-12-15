@@ -3,6 +3,16 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.2 (2026-12-15)
+
+### Changed
+- **The Store and Stremio Claude always come with FreeTV.** The web installer (Windows, Mac, Linux and the Android app) had the Store
+  as an option left off by default: the Store then showed the apps but could never install one, and Stremio Claude was never
+  installed (FreeTV's own fallback needs the Store too). Now the installers always give the Store its key and install Stremio Claude
+  (carried inside them, its SHA-256 checked); `install.sh` does the same, with no question. On Samsung, TizenBrew always goes too.
+- On a TV whose Store has no permission yet, FreeTV says to install it again from the web (pharmajava.github.io/FREETVAPPWEB, the
+  settings are kept) instead of `bash install.sh`.
+
 ## 2.21.1 (2026-12-09)
 
 ### Added (LG with root)

@@ -53,7 +53,7 @@ service.register('status', function (message) {
 
 service.register('install', function (message) {
   var s = current(), p = message.payload || {};
-  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a ejecutar bash install.sh en el ordenador.'}); return; }
+  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (la tienda viene siempre activada).'}); return; }
   var r = s.start(String(p.id || ''), String(p.flag || ''), p.update === true);
   message.respond(r.ok ? {returnValue: true} : {returnValue: false, error: r.error});
 });
@@ -107,7 +107,7 @@ service.register('updates', function (message) {
 /** Updates every installed app that has a newer version (not the ones that need a confirmation). Progress: `job`, field batch. */
 service.register('updateAll', function (message) {
   var s = current();
-  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a ejecutar bash install.sh en el ordenador.'}); return; }
+  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (la tienda viene siempre activada).'}); return; }
   var r = s.startUpdateAll();
   message.respond(r.ok ? {returnValue: true} : {returnValue: false, error: r.error});
 });
@@ -125,7 +125,7 @@ service.register('apps', function (message) {
 /** Uninstalls an app (Developer Mode can only remove what it installed: for the others the answer says so, code 'not-removable'). */
 service.register('remove', function (message) {
   var s = current(), p = message.payload || {};
-  if (!s) { message.respond({returnValue: false, code: 'no-key', error: 'FreeTV todavía no tiene permiso para borrar desde la tele: vuelve a ejecutar bash install.sh en el ordenador.'}); return; }
+  if (!s) { message.respond({returnValue: false, code: 'no-key', error: 'FreeTV todavía no tiene permiso para borrar desde la tele: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (la tienda viene siempre activada).'}); return; }
   s.remove(String(p.id || '')).then(function (r) {
     message.respond(r.ok ? {returnValue: true} : {returnValue: false, code: r.code || 'failed', error: r.error});
   }).catch(function (e) { message.respond({returnValue: false, code: 'failed', error: String(e && e.message || e)}); });
@@ -364,7 +364,7 @@ service.register('updateCheck', function (message) {
 /** Installs the release updateCheck found (and only that one), once the person said yes (or chose automatic) on the TV. */
 service.register('updateInstall', function (message) {
   var s = current(), u = require('./update'), want = String((message.payload || {}).version || '');
-  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a ejecutar bash install.sh en el ordenador.'}); return; }
+  if (!s) { message.respond({returnValue: false, error: 'FreeTV todavía no tiene permiso para instalar desde la tele: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (la tienda viene siempre activada).'}); return; }
   // Asked again here: this service exits when idle, so what updateCheck found is gone by the time the person says yes.
   u.latest(u.repo(dir), function (err, d) {
     if (err || !d || d.version !== want) { message.respond({returnValue: false, error: 'La versión ha cambiado: busca de nuevo.'}); return; }

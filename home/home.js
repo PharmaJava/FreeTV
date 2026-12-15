@@ -1324,7 +1324,7 @@
             svcCheck();
             setTimeout(function () {
               if (store.svc === 'ok') { toast(tr('Uma vez por dia, a TV atualiza as apps que você já instalou.', 'Once a day the TV updates the apps you already installed.', 'Una vez al día la tele actualiza las apps que ya instalaste.')); autoUpdate(); }
-              else toast(tr('Precisa da permissão da loja: bash install.sh no computador.', 'It needs the store permission: bash install.sh on the computer.', 'Necesita el permiso de la tienda: bash install.sh en el ordenador.'));
+              else toast(tr('Precisa da permissão da loja: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB.', 'It needs the store permission: install FreeTV again from pharmajava.github.io/FREETVAPPWEB.', 'Necesita el permiso de la tienda: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB.'));
             }, 4000);
           }
         }});
@@ -2093,7 +2093,7 @@
     if (TV.name !== 'webos') { if (done) done(); return; }
     svcCall('privacy', {}, function (r) {
       privacy = r && r.returnValue && r.privacy ? r.privacy : {ok: false, error: r && r.error === 'sin permiso'
-          ? tr('Falta o acesso da loja: bash install.sh no computador.', 'The store permission is missing: bash install.sh on the computer.', 'Falta el permiso de la tienda: bash install.sh en el ordenador.')
+          ? tr('Falta o acesso da loja: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB (as suas definições ficam).', 'The store permission is missing: install FreeTV again from pharmajava.github.io/FREETVAPPWEB (your settings are kept).', 'Falta el permiso de la tienda: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (tus ajustes se conservan).')
           : tr('A TV não respondeu.', 'The TV did not answer.', 'La tele no respondió.')};
       if (done) done();
     });
@@ -2386,7 +2386,7 @@
       {sym: 'apps', name: tr('Atualizações', 'Updates', 'Actualizaciones'), sub: store.svc !== 'ok' ? tr('A verificar…', 'Checking…', 'Comprobando…') : n ? (n === 1 ? tr('1 app com versão nova', '1 app has a new version', '1 app con versión nueva') : tr(n + ' apps com versão nova', n + ' apps have a new version', n + ' apps con versión nueva')) : tr('Tudo em dia', 'Everything is up to date', 'Todo al día'), dot: store.svc !== 'ok' ? '' : n ? 'warn' : 'ok', run: function () { closeSheets(); openCommunity(true); }},
       {sym: 'tv', name: tr('Espaço livre', 'Free space', 'Espacio libre'), sub: free ? free + ' MB' : tr('A verificar…', 'Checking…', 'Comprobando…'), dot: !free ? '' : free < 60 ? 'bad' : free < 150 ? 'warn' : 'ok', run: function () { closeSheets(); openCommunity(true); }},
       {sym: 'lock', name: tr('Privacidade da LG', 'LG privacy', 'Privacidad de LG'), sub: !privacy ? tr('A verificar…', 'Checking…', 'Comprobando…') : !privacy.ok ? '?' : privacy.acr || privacy.send ? tr('O ACR está ligado', 'ACR is on', 'El ACR está activo') : tr('O ACR está desligado', 'ACR is off', 'El ACR está apagado'), dot: !privacy || !privacy.ok ? '' : privacy.acr || privacy.send ? 'warn' : 'ok', run: function () { closeSheets(); openPrivacy(); }},
-      {sym: 'check', name: tr('Loja na TV', 'Store on the TV', 'Tienda en la tele'), sub: store.svc === 'ok' ? tr('Pronta', 'Ready', 'Lista') + newAppsText() : store.svc === 'checking' ? tr('A verificar…', 'Checking…', 'Comprobando…') : tr('Sem permissão: bash install.sh', 'No permission: bash install.sh', 'Sin permiso: bash install.sh'), dot: store.svc === 'ok' ? 'ok' : store.svc === 'checking' ? '' : 'warn'},
+      {sym: 'check', name: tr('Loja na TV', 'Store on the TV', 'Tienda en la tele'), sub: store.svc === 'ok' ? tr('Pronta', 'Ready', 'Lista') + newAppsText() : store.svc === 'checking' ? tr('A verificar…', 'Checking…', 'Comprobando…') : tr('Sem permissão: instale de novo pela web', 'No permission: install again from the web', 'Sin permiso: reinstala desde la web'), dot: store.svc === 'ok' ? 'ok' : store.svc === 'checking' ? '' : 'warn'},
       {sym: 'home', name: 'FreeTV', sub: (ver ? 'v' + ver : '') + (newer ? tr(' · há a v' + latestVer, ' · v' + latestVer + ' is out', ' · ya está la v' + latestVer) : latestVer ? tr(' · em dia', ' · up to date', ' · al día') : ''), dot: newer ? 'warn' : ver ? 'ok' : ''}
     ];
   }
@@ -2605,7 +2605,7 @@
         dev.history = r.history || dev.history;
       } else {
         dev.ok = false;
-        dev.error = r && r.error === 'sin permiso' ? tr('Falta o acesso da loja: bash install.sh no computador.', 'The store permission is missing: bash install.sh on the computer.', 'Falta el permiso de la tienda: bash install.sh en el ordenador.')
+        dev.error = r && r.error === 'sin permiso' ? tr('Falta o acesso da loja: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB (as suas definições ficam).', 'The store permission is missing: install FreeTV again from pharmajava.github.io/FREETVAPPWEB (your settings are kept).', 'Falta el permiso de la tienda: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB (tus ajustes se conservan).')
             : (r && r.error) || tr('A TV não respondeu.', 'The TV did not answer.', 'La tele no respondió.');
       }
       if (done) done(dev);
@@ -2788,9 +2788,9 @@
         });
       } else if (store.svc === 'checking' || store.conn === 'checking') line(box, '', tr('Preparando a instalação…', 'Getting the install ready…', 'Preparando la instalación…'));
       else {
-        line(box, '', store.svc === 'off' ? tr('A loja da TV está instalada, mas não consegue abrir o Modo Desenvolvedor. Ele está ligado? Se a chave mudou, no computador execute:', 'The TV store is installed but cannot open Developer Mode. Is it on? If the key changed, on the computer run:', 'La tienda de la tele está instalada pero no consigue abrir el Modo Desarrollador. ¿Está activado? Si la clave cambió, en el ordenador ejecuta:')
-            : tr('Para instalar daqui, sem o computador, execute uma vez no computador (e diga que sim à loja):', 'To install from here with no computer, run once on the computer (and say yes to the store):', 'Para instalar desde aquí, sin ordenador, ejecuta una vez en el ordenador (y di que sí a la tienda):'));
-        line(box, 'code', 'bash install.sh <IP>');
+        line(box, '', store.svc === 'off' ? tr('A loja da TV está instalada, mas não consegue abrir o Modo Desenvolvedor. Ele está ligado? Se a chave mudou, instale o FreeTV de novo pela web (as suas definições ficam):', 'The TV store is installed but cannot open Developer Mode. Is it on? If the key changed, install FreeTV again from the web (your settings are kept):', 'La tienda de la tele está instalada pero no consigue abrir el Modo Desarrollador. ¿Está activado? Si la clave cambió, vuelve a instalar FreeTV desde la web (tus ajustes se conservan):')
+            : tr('A loja ainda não tem o seu acesso. Instale o FreeTV de novo pela web, no computador ou no telemóvel: agora a loja vem sempre ativada (as suas definições ficam).', 'The store does not have its permission yet. Install FreeTV again from the web, on a computer or a phone: the store now always comes turned on (your settings are kept).', 'La tienda todavía no tiene su permiso. Vuelve a instalar FreeTV desde la web, en el ordenador o el móvil: ahora la tienda viene siempre activada (tus ajustes se conservan).'));
+        line(box, 'code', 'pharmajava.github.io/FREETVAPPWEB');
         line(box, '', tr('Ou, com o computador ligado, execute:', 'Or, with the computer on, run:', 'O, con el ordenador encendido, ejecuta:'));
         line(box, 'code', cmd);
         action(box, tr('Verificar de novo', 'Check again', 'Comprobar de nuevo'), function () { svcCheck(); storeCheck(); renderCommunity(); });
@@ -3524,8 +3524,8 @@
         return;
       }
       var why = r && r.error ? r.error : '';
-      var text = !r ? tr('FreeTV precisa do acesso da Loja para apagar apps (o install.sh pergunta por ele).',
-              'FreeTV needs the Store permission to delete apps (install.sh asks about it).', 'FreeTV necesita el permiso de la Tienda para borrar apps (install.sh lo pregunta).')
+      var text = !r ? tr('FreeTV precisa do acesso da Loja para apagar apps: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB.',
+              'FreeTV needs the Store permission to delete apps: install FreeTV again from pharmajava.github.io/FREETVAPPWEB.', 'FreeTV necesita el permiso de la Tienda para borrar apps: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB.')
           : r.code === 'not-removable' ? tr('A LG não deixa apagar esta app por aqui (só as instaladas pelo Modo Desenvolvedor, como as da Loja). Na tela inicial da LG, segure OK sobre ela e escolha Remover.',
               'LG does not let this app be deleted from here (only those installed through Developer Mode, like the Store ones). On LG\'s home, hold OK on it and choose Delete.',
               'LG no deja borrar esta app desde aquí (solo las instaladas con el Modo Desarrollador, como las de la Tienda). En el inicio de LG, mantén OK sobre ella y elige Eliminar.')
@@ -4120,8 +4120,8 @@
     svcCall('updateInstall', {version: upd.version}, function (r) {
       if (!r || !r.returnValue) {
         upd.busy = false; upd.phase = '';
-        var why = r && r.error ? r.error : tr('A loja da TV não respondeu (precisa do acesso da Loja: bash install.sh no computador).', 'The TV\'s store did not answer (it needs the Store permission: bash install.sh on the computer).',
-          'La tienda de la tele no respondió (necesita el permiso de la Tienda: bash install.sh en el ordenador).');
+        var why = r && r.error ? r.error : tr('A loja da TV não respondeu (precisa do acesso da Loja: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB).', 'The TV\'s store did not answer (it needs the Store permission: install FreeTV again from pharmajava.github.io/FREETVAPPWEB).',
+          'La tienda de la tele no respondió (necesita el permiso de la Tienda: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB).');
         if (quiet) return;
         say(why, true);
         return;
@@ -4389,7 +4389,7 @@
         el('div', 'sub', head, comp.url.replace(/\?t=.*$/, '')).style.textAlign = 'center';
         if (comp.sent) el('div', 'sub', head, tr('Recebidos: ', 'Received: ', 'Recibidos: ') + comp.sent).style.textAlign = 'center';
       } else if (comp.phase === 'error') {
-        el('div', 'sub', head, tr('Não consegui abrir o Companion. A loja da TV precisa estar ativa (bash install.sh).', 'Could not start Companion. The TV\'s store service must be allowed (bash install.sh).', 'No pude abrir Companion. El servicio de la tienda de la tele tiene que tener permiso (bash install.sh).'));
+        el('div', 'sub', head, tr('Não consegui abrir o Companion. A loja da TV precisa do seu acesso: instale o FreeTV de novo em pharmajava.github.io/FREETVAPPWEB.', 'Could not start Companion. The TV\'s store needs its permission: install FreeTV again from pharmajava.github.io/FREETVAPPWEB.', 'No pude abrir Companion. La tienda de la tele necesita su permiso: vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB.'));
       } else {
         el('div', 'sub', head, tr('Preparando… pode levar até 40 segundos.', 'Getting ready… this can take up to 40 seconds.', 'Preparando… puede tardar hasta 40 segundos.'));
       }
