@@ -35,10 +35,16 @@ function current() {
   }
   var key = readKey();
   if (!key) { store = null; return null; }
+  var noShell = function () {
+    return root.lost()
+      ? 'Homebrew Channel ha perdido el root (pasa cuando se actualiza solo). Reinicia la tele de verdad: desenchúfala 30 segundos y vuelve a enchufarla.'
+      : 'El Modo Desarrollador de la tele está apagado o ha caducado: actívalo en la app Developer Mode, o vuelve a instalar FreeTV desde pharmajava.github.io/FREETVAPPWEB.';
+  };
   if (!store || store.key !== key) {
     store = Store({key: key, log: function (m) { console.log(m); }});
     store.hardenState();   // key.pem back to 640 (a reinstall makes it readable by every app)
   }
+  store.noShell = noShell;
   store.github = readJson(path.join(dir, 'github-repos.json'), []).filter(function (x) { return typeof x === 'string'; });
   return store;
 }

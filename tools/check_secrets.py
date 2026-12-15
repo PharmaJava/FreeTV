@@ -49,7 +49,9 @@ def main(everything):
     problems = []
     names = git('ls-files').split('\n') if everything else git('diff', '--cached', '--name-only').split('\n')
     for name in [n for n in names if n]:
-        if FORBIDDEN_FILES.search(name) and name != 'config.example.properties':
+        # store-service/cacert.pem is Mozilla's public list of root certificates (tools/make_cacert.js), not a key: its text is still
+        # read below, so a private key put into it would be caught
+        if FORBIDDEN_FILES.search(name) and name not in ('config.example.properties', 'store-service/cacert.pem'):
             problems.append('%s: this file must stay on your computer' % name)
             continue
         if SKIP.search(name) or BINARY.search(name):

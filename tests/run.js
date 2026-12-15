@@ -861,5 +861,20 @@ Promise.resolve()
     });
   })
   .then(function () {
+    return ok('when nobody answers on 127.0.0.1:9922 the Store says why in plain words, and Homebrew Channel without root is told apart', async function () {
+      var Root = require(path.join(root, 'store-service', 'root.js')).Root;
+      var lost = new Root({call: function (u, p, cb) { cb({payload: {returnValue: true, root: false}}); }});
+      await new Promise(function (done) { lost.config(done); });
+      assert.ok(!lost.on() && lost.lost(), 'installed, no root: lost');
+      var none = new Root({call: function (u, p, cb) { cb({payload: {returnValue: false, errorText: 'Unknown service'}}); }});
+      await new Promise(function (done) { none.config(done); });
+      assert.ok(!none.on() && !none.lost(), 'not installed: neither');
+      var pem = require('crypto').generateKeyPairSync('rsa', {modulusLength: 1024, publicKeyEncoding: {type: 'pkcs1', format: 'pem'}, privateKeyEncoding: {type: 'pkcs1', format: 'pem'}}).privateKey;
+      var s = new Store({host: '127.0.0.1', port: 1, key: pem, noShell: function () { return 'reinicia la tele'; }});
+      var e = await s.connect().then(function () { return null; }, function (x) { return x; });
+      assert.ok(e && /reinicia la tele/.test(e.message), 'the plain message, not ECONNREFUSED: ' + (e && e.message));
+    });
+  })
+  .then(function () {
     console.log('\n' + passed + ' checks passed' + (process.exitCode ? ', some FAILED' : ''));
   });

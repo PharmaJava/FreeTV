@@ -33,12 +33,16 @@ Root.prototype.config = function (done) {
   try {
     self.service.call(HB + 'getConfiguration', {}, function (m) {
       var p = m && m.payload || {};
-      finish(p.returnValue && p.root === true ? p : {root: false});
+      // installed but not root: it lost its root (it happens after Homebrew Channel updates itself, until the TV restarts)
+      finish(p.returnValue && p.root === true ? p : {root: false, homebrew: !!p.returnValue});
     });
   } catch (e) { finish({root: false}); }
 };
 
 Root.prototype.on = function () { return !!(this.info && this.info.root); };
+
+/** Homebrew Channel is installed but has no root right now (a restart of the TV gives it back). */
+Root.prototype.lost = function () { return !!(this.info && !this.info.root && this.info.homebrew); };
 
 /** Runs a shell command as root. onData(text, all) sees stdout as it comes; returning true ends the wait early. */
 Root.prototype.exec = function (command, onData) {

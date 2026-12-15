@@ -68,6 +68,7 @@ function Store(options) {
   this.key = options.key;             // the private key (PEM text) of the Developer Mode SSH session
   this.passphrase = options.passphrase || undefined;
   this.root = options.root || null;   // a rooted TV: root.js (Homebrew Channel) in place of the Developer Mode SSH session
+  this.noShell = options.noShell || null;   // what to say when the TV's shell does not answer (see service.js)
   this.log = options.log || function () {};
   this.job = {phase: 'idle', id: '', title: '', message: '', note: '', at: 0};
   this.busy = false;
@@ -84,7 +85,12 @@ Store.prototype.connect = function () {
   return new Promise(function (resolve, reject) {
     var conn = new Client(), settled = false;
     conn.on('ready', function () { settled = true; resolve(conn); });
-    conn.on('error', function (e) { if (!settled) { settled = true; reject(e); } });
+    conn.on('error', function (e) {
+      if (settled) return;
+      settled = true;
+      // nobody on 127.0.0.1:9922: Developer Mode's SSH is off (it ran out, or the TV is rooted and its root is not working)
+      reject(e && e.code === 'ECONNREFUSED' && self.noShell ? new Error(self.noShell()) : e);
+    });
     try {
       conn.connect({host: self.host, port: self.port, username: self.user, privateKey: self.key, passphrase: self.passphrase, readyTimeout: 15000});
     } catch (e) { settled = true; reject(e); }

@@ -3,6 +3,17 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.4 (2026-12-15)
+
+### Fixed
+- **2.21.3 reaches LG TVs.** Its release stopped before publishing: `tools/check_secrets.py` took `store-service/cacert.pem` (Mozilla's
+  public root certificates, for the Store's downloads on older TVs) for a private key. That one file is let through now; its text is
+  still scanned, so a private key put into it would still stop the commit.
+- **The Store on a rooted TV whose Homebrew Channel lost its root.** When Homebrew Channel updates itself it has no root until the TV
+  restarts; FreeTV then fell back to Developer Mode's SSH, which a rooted TV does not have, and the Store only said
+  `connect ECONNREFUSED 127.0.0.1:9922`. It now says what to do: restart the TV for real (unplug it 30 s). Without Homebrew Channel,
+  the same error says that Developer Mode is off or ran out.
+
 ## 2.21.3 (2026-12-15)
 
 ### Fixed
