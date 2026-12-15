@@ -3,6 +3,14 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.5 (2026-12-15)
+
+### Fixed
+- **FreeTV updates even when GitHub says "403".** GitHub's API answers 60 questions an hour per home connection, and the Store's
+  other apps spend them too; when they ran out the update check only said `GitHub answered 403`. It now reads the newest version
+  from the release page itself (github.com/<repo>/releases/latest, which has no such limit) and installs that release's
+  `FreeTV-webos-<version>.ipk`, checked against its `SHA256SUMS` as always.
+
 ## 2.21.4 (2026-12-15)
 
 ### Fixed

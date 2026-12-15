@@ -13,6 +13,7 @@
 
 ### FreeTV 2.21.4: the Store updates again
 
+- FreeTV updates itself even when GitHub has answered too many questions from your home that hour (2.21.5).
 - The Store installs and updates on older LG TVs (their old certificate list; this fix, 2.21.3, now really reaches the TVs), and on a
   rooted TV whose Homebrew Channel lost its root after updating itself it says to restart the TV (unplugged 30 s) instead of an error.
 
@@ -548,6 +549,7 @@ affiliated with LG.
 
 ### FreeTV 2.21.4: la Tienda vuelve a actualizar
 
+- FreeTV se actualiza aunque GitHub ya haya contestado demasiadas preguntas desde tu casa esa hora (2.21.5).
 - La Tienda instala y actualiza en las LG más antiguas (su lista de certificados vieja; este arreglo, el 2.21.3, ahora sí llega a las
   teles), y en una tele con root cuyo Homebrew Channel perdió el root al actualizarse dice que reinicies la tele (desenchufada 30 s) en
   vez de dar un error.

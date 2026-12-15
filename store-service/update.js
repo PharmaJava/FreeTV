@@ -4,6 +4,11 @@
  *
  *   latest(repo, done)  -> done(err, {version, tag, notes, ipkUrl, sumsUrl, size, at})   the newest release that has a FreeTV package
  *
+ * GitHub's API answers 60 questions an hour per home connection, and the Store's other GitHub apps spend them too: when it says
+ * no (403, 429) or does not answer, the release page itself (github.com/<repo>/releases/latest, which only redirects to the newest
+ * tag and has no such limit) gives the version; the package is then FreeTV-webos-<version>.ipk, checked against that release's
+ * SHA256SUMS by store.js as always.
+ *
  * Whose releases: state/update-repo.txt ("owner/name"), else PharmaJava/FreeTV. A fork that wants its own TVs to follow it writes its
  * name there. What it accepts: a release of that repository, whose package (FreeTV-webos*.ipk) and SHA256SUMS are on
  * github.com/<owner>/<name>/releases/download/. The download and the SHA-256 check are done in store.js (selfUpdate).
@@ -57,12 +62,45 @@ function describe(rel, repoName) {
     sumsUrl: sums.browser_download_url, size: ipk.size || 0, at: rel.published_at || ''};
 }
 
+/** The newest release's tag from github.com's own page (a redirect to /releases/tag/<tag>), without the API. */
+function latestTag(repoName, done) {
+  var options = require('url').parse('https://github.com/' + repoName + '/releases/latest');
+  options.method = 'HEAD';
+  options.headers = {'User-Agent': 'FreeTV-updater'};
+  var over = false;
+  function finish(err, tag) { if (!over) { over = true; done(err, tag); } }
+  var req = https.request(options, function (res) {
+    res.resume();
+    var m = /\/releases\/tag\/([A-Za-z0-9._-]{1,40})$/.exec(String(res.headers.location || ''));
+    if (res.statusCode >= 300 && res.statusCode < 400 && m) finish(null, decodeURIComponent(m[1]));
+    else finish(new Error('github.com answered ' + res.statusCode));
+  });
+  req.on('error', function (e) { finish(e); });
+  req.setTimeout(20000, function () { req.abort(); finish(new Error('github.com did not answer')); });
+  req.end();
+}
+
+/** The same as describe() for a tag known without the API: the package by the name make_release.sh gives it. */
+function fromTag(tag, repoName) {
+  var version = String(tag).replace(/^v/i, '');
+  if (!/^\d+(\.\d+){1,3}$/.test(version)) return null;
+  var base = 'https://github.com/' + repoName + '/releases/download/' + tag + '/', name = 'FreeTV-webos-' + version + '.ipk';
+  return {version: version, tag: tag, notes: '', ipkName: name, ipkUrl: base + name, sumsUrl: base + 'SHA256SUMS', size: 0, at: ''};
+}
+
 function latest(repoName, done) {
   getJson('https://api.github.com/repos/' + repoName + '/releases/latest', function (err, rel) {
-    if (err) { done(err); return; }
-    var d = describe(rel, repoName);
-    if (!d) { done(new Error('The latest release has no FreeTV package for LG.')); return; }
-    done(null, d);
+    if (!err) {
+      var d = describe(rel, repoName);
+      if (!d) { done(new Error('The latest release has no FreeTV package for LG.')); return; }
+      done(null, d);
+      return;
+    }
+    latestTag(repoName, function (err2, tag) {   // the API said no (its hourly limit) or did not answer: the release page
+      var t = !err2 && fromTag(tag, repoName);
+      if (t) done(null, t);
+      else done(err);
+    });
   });
 }
 
@@ -76,4 +114,4 @@ function isNewer(a, b) {
   return false;
 }
 
-module.exports = {repo: repo, latest: latest, describe: describe, isNewer: isNewer, DEFAULT_REPO: DEFAULT_REPO};
+module.exports = {repo: repo, latest: latest, describe: describe, fromTag: fromTag, isNewer: isNewer, DEFAULT_REPO: DEFAULT_REPO};

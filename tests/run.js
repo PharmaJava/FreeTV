@@ -645,6 +645,17 @@ Promise.resolve()
   })
   .then(function () {
     var update = require(path.join(root, 'store-service', 'update.js'));
+    return ok('when GitHub\'s API says no (its hourly limit), the tag from the release page gives the same package and sums', function () {
+      var t = update.fromTag('v9.9.0', 'PharmaJava/FreeTV');
+      assert.strictEqual(t.version, '9.9.0');
+      assert.strictEqual(t.ipkUrl, 'https://github.com/PharmaJava/FreeTV/releases/download/v9.9.0/FreeTV-webos-9.9.0.ipk');
+      assert.strictEqual(t.sumsUrl, 'https://github.com/PharmaJava/FreeTV/releases/download/v9.9.0/SHA256SUMS');
+      assert.strictEqual(update.fromTag('nightly', 'PharmaJava/FreeTV'), null);
+      assert.strictEqual(update.fromTag('v1.0/../x', 'PharmaJava/FreeTV'), null);
+    });
+  })
+  .then(function () {
+    var update = require(path.join(root, 'store-service', 'update.js'));
     return ok('versions: 2.10 is newer than 2.9, equal is not newer', function () {
       assert.ok(update.isNewer('2.10.0', '2.9.5'));
       assert.ok(update.isNewer('2.2.1', '2.2'));
