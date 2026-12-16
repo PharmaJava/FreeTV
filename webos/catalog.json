@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 726,
+   "stars": 729,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -33,13 +33,13 @@
    "stars": 312,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.143",
+    "version": "0.9.144",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.127/com.couchsubs.tv_0.9.143_all.ipk",
-    "ipkSize": 233022,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.128/com.couchsubs.tv_0.9.144_all.ipk",
+    "ipkSize": 233016,
     "ipkHash": {
-     "sha256": "bbd00e074466c564166a0f02535411eebeea7f5d6e9528b7f8bef4f2de5999cb"
+     "sha256": "1f0cd5a1563b5ca5601b0623e28aae9b394b96a8b77be21b444b69bf0efdc9e2"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -74,7 +74,7 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 124,
+   "stars": 125,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "2.2.0",
@@ -140,7 +140,7 @@
    "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
    "github": true,
    "repo": "github.com/torsher-app/torsher",
-   "stars": 105,
+   "stars": 107,
    "manifest": {
     "id": "app.torsher.webos",
     "version": "1.11.0",
@@ -162,7 +162,7 @@
    "shortDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper.",
    "github": true,
    "repo": "github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
-   "stars": 101,
+   "stars": 102,
    "manifest": {
     "id": "com.mbs.communityhome",
     "version": "0.7.0",
@@ -184,7 +184,7 @@
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 100,
+   "stars": 99,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.7.2",
@@ -206,19 +206,41 @@
    "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
    "github": true,
    "repo": "github.com/spacesarmat/omp",
-   "stars": 93,
+   "stars": 91,
    "manifest": {
     "id": "com.spacesarmat.torrplayer",
-    "version": "0.30.4",
+    "version": "0.30.5",
     "title": "OMP",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.4/OMP-0.30.4-webOS.ipk",
-    "ipkSize": 1257308,
+    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.5/OMP-0.30.5-webOS.ipk",
+    "ipkSize": 1260012,
     "ipkHash": {
-     "sha256": "c21f4429edc2228f507c3dd79e449d254089c34fbc0c0fc9d30895a9e7242fab"
+     "sha256": "6e25892898ea5898d0e705700be34500ea9c727bc4cc09cd04e3eb93ff0db95b"
     },
     "sourceUrl": "https://github.com/spacesarmat/omp",
     "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
+   }
+  },
+  {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 87,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.235",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.235/io.github.sarahahzub.webosatl_0.2.235_arm.ipk",
+    "ipkSize": 114034618,
+    "ipkHash": {
+     "sha256": "24965463a586836e2456f02ba175953c13b73acaa143d814abd74ef905251a32"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -241,28 +263,6 @@
     },
     "sourceUrl": "https://github.com/silirim/VodMax",
     "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
-   }
-  },
-  {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 86,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.231",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.231/io.github.sarahahzub.webosatl_0.2.231_arm.ipk",
-    "ipkSize": 114034146,
-    "ipkHash": {
-     "sha256": "7b50479d69fdcf856d38a14d05df1044effb91c5c10ab186eff40bf63f7846b0"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -404,7 +404,7 @@
    "shortDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)",
    "github": true,
    "repo": "github.com/andreswhr/octane-twitch",
-   "stars": 18,
+   "stars": 19,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
     "version": "0.5.0",
@@ -451,13 +451,13 @@
    "stars": 16,
    "manifest": {
     "id": "com.israeltv.plus",
-    "version": "4.9.1",
+    "version": "4.9.8",
     "title": "ישראל TV פלוס",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.1/com.israeltv.plus_4.9.1_all.ipk",
-    "ipkSize": 32456846,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
+    "ipkSize": 32431906,
     "ipkHash": {
-     "sha256": "e4fdb1d54f81390112ef9c9afcaad5f77a8633da34664df20c2c2a9efaa24193"
+     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
     },
     "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
     "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
