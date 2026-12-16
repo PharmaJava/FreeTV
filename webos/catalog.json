@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 729,
+   "stars": 734,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,7 +30,7 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 312,
+   "stars": 314,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.144",
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 125,
+   "stars": 127,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.2.0/apl-tv-lg-webos.ipk",
-    "ipkSize": 1718812,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.3.0/apl-tv-lg-webos.ipk",
+    "ipkSize": 1848392,
     "ipkHash": {
-     "sha256": "66e16b0c12f85deb34b11f8e115d6e12bb6f572a668e175affcd31bc54903817"
+     "sha256": "f057ae7dc2e1a0b3db63210b2df8443da4372cab9a172384d6674a35eabef3d7"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -206,16 +206,16 @@
    "shortDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач ",
    "github": true,
    "repo": "github.com/spacesarmat/omp",
-   "stars": 91,
+   "stars": 90,
    "manifest": {
     "id": "com.spacesarmat.torrplayer",
-    "version": "0.30.5",
+    "version": "0.30.7",
     "title": "OMP",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.5/OMP-0.30.5-webOS.ipk",
-    "ipkSize": 1260012,
+    "ipkUrl": "https://github.com/spacesarmat/omp/releases/download/v0.30.7/OMP-0.30.7-webOS.ipk",
+    "ipkSize": 1264962,
     "ipkHash": {
-     "sha256": "6e25892898ea5898d0e705700be34500ea9c727bc4cc09cd04e3eb93ff0db95b"
+     "sha256": "e4dc63eb0e7f6fd72489bee7389af3055a5ef0df0c21108f979f48912b1eb57a"
     },
     "sourceUrl": "https://github.com/spacesarmat/omp",
     "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
@@ -228,7 +228,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 87,
+   "stars": 90,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.235",
@@ -253,13 +253,13 @@
    "stars": 87,
    "manifest": {
     "id": "app.vodmax.client",
-    "version": "0.6.19",
+    "version": "0.6.21",
     "title": "VodMax",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.19/app.vodmax.client_0.6.19_all.ipk",
-    "ipkSize": 18990,
+    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.21/app.vodmax.client_0.6.21_all.ipk",
+    "ipkSize": 19130,
     "ipkHash": {
-     "sha256": "66d013988335065fc495014f6885f278d705e160f5c27064a21fabfcc98e2f73"
+     "sha256": "fbb64088d1ee7bc2b51eddaebf22e618ba6e448a12d98c5f21314afe509ad9a6"
     },
     "sourceUrl": "https://github.com/silirim/VodMax",
     "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
@@ -319,13 +319,13 @@
    "stars": 81,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
-    "version": "4.8.0",
+    "version": "4.8.1",
     "title": "StremCompat",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.8.0/StremCompat-v4.8.0-1080p.ipk",
-    "ipkSize": 6736164,
+    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.8.1/StremCompat-v4.8.1-1080p.ipk",
+    "ipkSize": 6739942,
     "ipkHash": {
-     "sha256": "8cb8223dbb02a4dc013d1d0e97ba6517042f7ceb5ee4b23d41a90a0161a6652f"
+     "sha256": "b5007d2071c68bbdf7a9fc65fdfb96bab51ec317f1c24dfa9257f7d391e944ce"
     },
     "sourceUrl": "https://github.com/StremCompat/webos",
     "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
@@ -420,6 +420,28 @@
    }
   },
   {
+   "id": "com.israeltv.plus",
+   "title": "ישראל TV פלוס",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.israeltv.plus.png",
+   "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
+   "github": true,
+   "repo": "github.com/dor2500/israel-tv-plus",
+   "stars": 18,
+   "manifest": {
+    "id": "com.israeltv.plus",
+    "version": "4.9.8",
+    "title": "ישראל TV פלוס",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
+    "ipkSize": 32431906,
+    "ipkHash": {
+     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
+    },
+    "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
+    "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
+   }
+  },
+  {
    "id": "com.lennylxx.devmodeforever",
    "title": "Dev Mode Forever",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.lennylxx.devmodeforever.png",
@@ -439,28 +461,6 @@
     },
     "sourceUrl": "https://github.com/lennylxx/lg-devmode-forever",
     "appDescription": "Keep LG webOS TV Dev Mode always on"
-   }
-  },
-  {
-   "id": "com.israeltv.plus",
-   "title": "ישראל TV פלוס",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.israeltv.plus.png",
-   "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
-   "github": true,
-   "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 16,
-   "manifest": {
-    "id": "com.israeltv.plus",
-    "version": "4.9.8",
-    "title": "ישראל TV פלוס",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
-    "ipkSize": 32431906,
-    "ipkHash": {
-     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
-    },
-    "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
-    "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
    }
   }
  ]
