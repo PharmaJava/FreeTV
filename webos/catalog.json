@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 734,
+   "stars": 738,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -36,10 +36,10 @@
     "version": "0.9.144",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.128/com.couchsubs.tv_0.9.144_all.ipk",
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.129/com.couchsubs.tv_0.9.144_all.ipk",
     "ipkSize": 233016,
     "ipkHash": {
-     "sha256": "1f0cd5a1563b5ca5601b0623e28aae9b394b96a8b77be21b444b69bf0efdc9e2"
+     "sha256": "b9f0aa7fedb26ce35c15c7524b7ba416fe2d371ce52a303ba9bdf87111f5586b"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -77,16 +77,38 @@
    "stars": 127,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.3.0",
+    "version": "2.3.3",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.3.0/apl-tv-lg-webos.ipk",
-    "ipkSize": 1848392,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.3.3/apl-tv-lg-webos.ipk",
+    "ipkSize": 1895038,
     "ipkHash": {
-     "sha256": "f057ae7dc2e1a0b3db63210b2df8443da4372cab9a172384d6674a35eabef3d7"
+     "sha256": "56bf12536a55148d777a90455bf5561d174f2f7ed64ffd91aadc7411b959c116"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
+   }
+  },
+  {
+   "id": "com.denisefremov.luma.player",
+   "title": "Luma Player",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
+   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
+   "github": true,
+   "repo": "github.com/funnymataleao/luma-webos-launcher",
+   "stars": 110,
+   "manifest": {
+    "id": "com.denisefremov.luma.player",
+    "version": "0.0.11",
+    "title": "Luma Player",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
+    "ipkSize": 222926,
+    "ipkHash": {
+     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
+    },
+    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
+    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
    }
   },
   {
@@ -109,28 +131,6 @@
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
-   }
-  },
-  {
-   "id": "com.denisefremov.luma.player",
-   "title": "Luma Player",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
-   "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
-   "github": true,
-   "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 108,
-   "manifest": {
-    "id": "com.denisefremov.luma.player",
-    "version": "0.0.11",
-    "title": "Luma Player",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/funnymataleao/luma-webos-launcher/releases/download/v2.2.160/com.denisefremov.luma.player_0.0.11_all.ipk",
-    "ipkSize": 222926,
-    "ipkHash": {
-     "sha256": "8697db57abe8e97d67afb71ebaae06ada1868cb9de3ba29a1a8e6bd138c156be"
-    },
-    "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
-    "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
    }
   },
   {
@@ -200,6 +200,28 @@
    }
   },
   {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 91,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.237",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.237/io.github.sarahahzub.webosatl_0.2.237_arm.ipk",
+    "ipkSize": 114035454,
+    "ipkHash": {
+     "sha256": "b2e5b593820c9766edb7ac535d63a13406f6fca204b9ffaf8218ad00fc3c22b5"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
+   }
+  },
+  {
    "id": "com.spacesarmat.torrplayer",
    "title": "OMP",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
@@ -222,28 +244,6 @@
    }
   },
   {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 90,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.235",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.235/io.github.sarahahzub.webosatl_0.2.235_arm.ipk",
-    "ipkSize": 114034618,
-    "ipkHash": {
-     "sha256": "24965463a586836e2456f02ba175953c13b73acaa143d814abd74ef905251a32"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
-   }
-  },
-  {
    "id": "app.vodmax.client",
    "title": "VodMax",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.vodmax.client.png",
@@ -253,13 +253,13 @@
    "stars": 87,
    "manifest": {
     "id": "app.vodmax.client",
-    "version": "0.6.21",
+    "version": "0.6.24",
     "title": "VodMax",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.21/app.vodmax.client_0.6.21_all.ipk",
+    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.24/app.vodmax.client_0.6.24_all.ipk",
     "ipkSize": 19130,
     "ipkHash": {
-     "sha256": "fbb64088d1ee7bc2b51eddaebf22e618ba6e448a12d98c5f21314afe509ad9a6"
+     "sha256": "32950ff763f9911e30c049adfe6de8fccca0c0470f3cfa5b1b55e0cad46d93be"
     },
     "sourceUrl": "https://github.com/silirim/VodMax",
     "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
@@ -382,7 +382,7 @@
    "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
    "github": true,
    "repo": "github.com/TheoGal/lg-homehelper",
-   "stars": 19,
+   "stars": 20,
    "manifest": {
     "id": "io.github.theogal.homehelper.settings",
     "version": "1.2.2",
@@ -395,6 +395,28 @@
     },
     "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
     "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
+   }
+  },
+  {
+   "id": "com.lennylxx.devmodeforever",
+   "title": "Dev Mode Forever",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.lennylxx.devmodeforever.png",
+   "shortDescription": "Keep LG webOS TV Dev Mode always on",
+   "github": true,
+   "repo": "github.com/lennylxx/lg-devmode-forever",
+   "stars": 19,
+   "manifest": {
+    "id": "com.lennylxx.devmodeforever",
+    "version": "1.0.2",
+    "title": "Dev Mode Forever",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/lennylxx/lg-devmode-forever/releases/download/v1.0.2/com.lennylxx.devmodeforever_1.0.2_all.ipk",
+    "ipkSize": 17624,
+    "ipkHash": {
+     "sha256": "5325a7f79a3a8a959dd7041ec7c9bce4a695d3b9dbc5726e8101ec658aeb2d30"
+    },
+    "sourceUrl": "https://github.com/lennylxx/lg-devmode-forever",
+    "appDescription": "Keep LG webOS TV Dev Mode always on"
    }
   },
   {
@@ -439,28 +461,6 @@
     },
     "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
     "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
-   }
-  },
-  {
-   "id": "com.lennylxx.devmodeforever",
-   "title": "Dev Mode Forever",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.lennylxx.devmodeforever.png",
-   "shortDescription": "Keep LG webOS TV Dev Mode always on",
-   "github": true,
-   "repo": "github.com/lennylxx/lg-devmode-forever",
-   "stars": 17,
-   "manifest": {
-    "id": "com.lennylxx.devmodeforever",
-    "version": "1.0.2",
-    "title": "Dev Mode Forever",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/lennylxx/lg-devmode-forever/releases/download/v1.0.2/com.lennylxx.devmodeforever_1.0.2_all.ipk",
-    "ipkSize": 17624,
-    "ipkHash": {
-     "sha256": "5325a7f79a3a8a959dd7041ec7c9bce4a695d3b9dbc5726e8101ec658aeb2d30"
-    },
-    "sourceUrl": "https://github.com/lennylxx/lg-devmode-forever",
-    "appDescription": "Keep LG webOS TV Dev Mode always on"
    }
   }
  ]
