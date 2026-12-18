@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 738,
+   "stars": 740,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 314,
+   "stars": 315,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.144",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.129/com.couchsubs.tv_0.9.144_all.ipk",
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.130/com.couchsubs.tv_0.9.144_all.ipk",
     "ipkSize": 233016,
     "ipkHash": {
-     "sha256": "b9f0aa7fedb26ce35c15c7524b7ba416fe2d371ce52a303ba9bdf87111f5586b"
+     "sha256": "5c5983d3fe83278bd6f31c83bcefd28d4b82510d62733fde005cc55c43a28e70"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -184,7 +184,7 @@
    "shortDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip T",
    "github": true,
    "repo": "github.com/yunusdemirbag/nino-game-translator",
-   "stars": 99,
+   "stars": 100,
    "manifest": {
     "id": "com.ninotranslator.tv",
     "version": "4.7.2",
@@ -206,7 +206,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 91,
+   "stars": 93,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.237",
@@ -253,13 +253,13 @@
    "stars": 87,
    "manifest": {
     "id": "app.vodmax.client",
-    "version": "0.6.24",
+    "version": "0.6.25",
     "title": "VodMax",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.24/app.vodmax.client_0.6.24_all.ipk",
+    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.25/app.vodmax.client_0.6.25_all.ipk",
     "ipkSize": 19130,
     "ipkHash": {
-     "sha256": "32950ff763f9911e30c049adfe6de8fccca0c0470f3cfa5b1b55e0cad46d93be"
+     "sha256": "c7aaf3a6cb26cea9c5332cd8836978997ae53f29232d3f0a72c8abc0ddd4d7e4"
     },
     "sourceUrl": "https://github.com/silirim/VodMax",
     "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
@@ -404,7 +404,7 @@
    "shortDescription": "Keep LG webOS TV Dev Mode always on",
    "github": true,
    "repo": "github.com/lennylxx/lg-devmode-forever",
-   "stars": 19,
+   "stars": 20,
    "manifest": {
     "id": "com.lennylxx.devmodeforever",
     "version": "1.0.2",
@@ -448,7 +448,7 @@
    "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
    "github": true,
    "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 18,
+   "stars": 19,
    "manifest": {
     "id": "com.israeltv.plus",
     "version": "4.9.8",
