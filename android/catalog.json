@@ -10,13 +10,13 @@
    "id": "tv.stremioorigin.app",
    "minSdk": 24,
    "repo": "PharmaJava/webos",
-   "sha256": "920b80c6104c6d181c33faa942be5e1646ad8cc1f062e18fabc3210aa50cf147",
-   "size": 17792815,
-   "tag": "android-tv-v1.6.7",
+   "sha256": "05388d3526b47e1227a1d987d7c0cc8b99ea82236db0054a0bd1633bc78a7827",
+   "size": 17808204,
+   "tag": "android-tv-v1.7.1",
    "title": "Stremio Claude",
-   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.6.7/StremioClaude-AndroidTV-1.6.7.apk",
-   "version": "1.6.7",
-   "versionCode": 10607
+   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.7.1/StremioClaude-AndroidTV-1.7.1.apk",
+   "version": "1.7.1",
+   "versionCode": 10701
   },
   {
    "desc": [
@@ -27,13 +27,13 @@
    "id": "org.smarttube.stable",
    "minSdk": 17,
    "repo": "yuliskov/SmartTube",
-   "sha256": "fd5da3b3c83818431bcd994a44ecc3f5a4a8d8605d16ba40ab8fabf5f83d1f9f",
-   "size": 25680390,
-   "tag": "32.97s",
+   "sha256": "56b88d0f5c572687259b939cc94fdf1043eafce1611a6fde538d175adf87dd14",
+   "size": 25681348,
+   "tag": "32.99s",
    "title": "SmartTube",
-   "url": "https://github.com/yuliskov/SmartTube/releases/download/32.97s/SmartTube_stable_32.97_armeabi-v7a.apk",
-   "version": "32.97",
-   "versionCode": 2487
+   "url": "https://github.com/yuliskov/SmartTube/releases/download/32.99s/SmartTube_stable_32.99_armeabi-v7a.apk",
+   "version": "32.99",
+   "versionCode": 2489
   },
   {
    "desc": [
