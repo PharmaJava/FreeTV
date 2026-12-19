@@ -78,13 +78,13 @@
    "id": "org.courville.nova",
    "minSdk": 23,
    "repo": "nova-video-player/aos-AVP",
-   "sha256": "dd32cd99b57d645a7d9de028186b365759cc75f290ba24a23c42f1bacd297115",
-   "size": 30685572,
-   "tag": "v6.6.15",
+   "sha256": "c274abb452fb34de0b65044d0d9e25c4fb50f7ba29b3977111f4b53db9458890",
+   "size": 30686461,
+   "tag": "v6.6.16",
    "title": "Nova Video Player",
-   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.15/org.courville.nova-2677959-6.6.15-20261216.1554-armeabi-v7a-release.apk",
-   "version": "6.6.15-20261216.1554",
-   "versionCode": 2677959
+   "url": "https://github.com/nova-video-player/aos-AVP/releases/download/v6.6.16/org.courville.nova-2678156-6.6.16-20261218.2236-armeabi-v7a-release.apk",
+   "version": "6.6.16-20261218.2236",
+   "versionCode": 2678156
   },
   {
    "desc": [
