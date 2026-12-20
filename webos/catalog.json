@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 744,
+   "stars": 749,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -33,13 +33,13 @@
    "stars": 315,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.144",
+    "version": "0.9.146",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.130/com.couchsubs.tv_0.9.144_all.ipk",
-    "ipkSize": 233016,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.131/com.couchsubs.tv_0.9.146_all.ipk",
+    "ipkSize": 233644,
     "ipkHash": {
-     "sha256": "5c5983d3fe83278bd6f31c83bcefd28d4b82510d62733fde005cc55c43a28e70"
+     "sha256": "e7c50999482feb4ce9f704d4ad145d97bbdd83fc23c135aeb4cb0fd8b63adfcc"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -74,7 +74,7 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 128,
+   "stars": 130,
    "manifest": {
     "id": "com.knikt.apltv",
     "version": "2.3.3",
@@ -206,16 +206,16 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 94,
+   "stars": 97,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.237",
+    "version": "0.2.245",
     "title": "ATL WebOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.237/io.github.sarahahzub.webosatl_0.2.237_arm.ipk",
-    "ipkSize": 114035454,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.245/io.github.sarahahzub.webosatl_0.2.245_arm.ipk",
+    "ipkSize": 113979322,
     "ipkHash": {
-     "sha256": "b2e5b593820c9766edb7ac535d63a13406f6fca204b9ffaf8218ad00fc3c22b5"
+     "sha256": "1cebd0112d125193fa837b3c069e9ed952bf1ef390f8dae3bb757c6fa7d3f324"
     },
     "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
     "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
@@ -316,7 +316,7 @@
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 81,
+   "stars": 82,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.8.3",
@@ -329,6 +329,28 @@
     },
     "sourceUrl": "https://github.com/StremCompat/webos",
     "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
+   }
+  },
+  {
+   "id": "io.github.foxi69.foxtended",
+   "title": "YouTube Foxtended",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.foxi69.foxtended.png",
+   "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a",
+   "github": true,
+   "repo": "github.com/foxi69/youtube-webos",
+   "stars": 66,
+   "manifest": {
+    "id": "io.github.foxi69.foxtended",
+    "version": "1.0.0",
+    "title": "YouTube Foxtended",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/foxi69/youtube-webos/releases/download/v1.0.0/io.github.foxi69.foxtended_1.0.0_all.ipk",
+    "ipkSize": 313686,
+    "ipkHash": {
+     "sha256": "5ddda3d88c32b2a3dc43f8860572ba905b8cc48605bd4cdfeaa9c633a409b48e"
+    },
+    "sourceUrl": "https://github.com/foxi69/youtube-webos",
+    "appDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a programmable remote."
    }
   },
   {
@@ -404,7 +426,7 @@
    "shortDescription": "Make the LG webOS remote's Home button open an app of your choice, without root",
    "github": true,
    "repo": "github.com/TheoGal/lg-homehelper",
-   "stars": 20,
+   "stars": 21,
    "manifest": {
     "id": "io.github.theogal.homehelper.settings",
     "version": "1.2.2",
@@ -426,7 +448,7 @@
    "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
    "github": true,
    "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 20,
+   "stars": 21,
    "manifest": {
     "id": "com.israeltv.plus",
     "version": "4.9.8",
