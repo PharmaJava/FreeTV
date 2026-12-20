@@ -3171,6 +3171,30 @@
     TizenBrew.launch(null, function (ok) { if (!ok) toast(tr('Não deu para abrir o TizenBrew', "Couldn't open TizenBrew", 'No se pudo abrir TizenBrew')); });
   }
 
+  /** Stremio Claude's own Samsung app (native, PharmaJava/webos): a Samsung app cannot install another one and every Samsung takes
+      only a package signed for it, so FreeTV says how: FreeTV's installer (it signs it for this TV), or Apps2Samsung. */
+  var STREMIO_SAMSUNG_URL = 'https://pharmajava.github.io/FREETVAPPWEB/';
+  function openStremioSamsung() {
+    var title = tr('Stremio Claude (app da Samsung)', 'Stremio Claude (Samsung app)', 'Stremio Claude (app de Samsung)');
+    showDialog(title, [
+      {text: tr('A versão completa do Stremio Claude para Samsung: mais rápida, com torrents sem o TizenBrew, rato e trackpad. A TV só instala apps assinadas para ela, por isso instala-se de fora:',
+        'The full Stremio Claude for Samsung: faster, torrents without TizenBrew, mouse and trackpad. The TV only installs apps signed for it, so it is installed from outside:',
+        'La versión completa de Stremio Claude para Samsung: más rápida, con torrents sin TizenBrew, ratón y trackpad. La tele solo instala apps firmadas para ella, así que se instala desde fuera:')},
+      {text: tr('1. Escaneie o código com o celular (Android) ou abra a página num computador: o instalador do FreeTV instala-a nesta TV, assinada para ela.',
+        '1. Scan the code with your phone (Android) or open the page on a computer: FreeTV\'s installer puts it on this TV, signed for it.',
+        '1. Escanea el código con el móvil (Android) o abre la página en un ordenador: el instalador de FreeTV la pone en esta tele, firmada para ella.')},
+      {text: tr('2. Ou com o Apps2Samsung: o ficheiro .tpk está em github.com/PharmaJava/webos/releases (samsung).',
+        '2. Or with Apps2Samsung: the .tpk file is at github.com/PharmaJava/webos/releases (samsung).',
+        '2. O con Apps2Samsung: el archivo .tpk está en github.com/PharmaJava/webos/releases (samsung).')}
+    ], [{label: 'OK'}], 0);
+    var box = $('dialog').firstChild, c = document.createElement('canvas');
+    c.style.cssText = 'display:block;margin:14px auto 6px;width:240px;height:240px;image-rendering:pixelated;border-radius:12px';
+    box.insertBefore(c, box.querySelector('.row'));
+    if (!(window.QR && QR.draw(c, STREMIO_SAMSUNG_URL, 8))) c.style.display = 'none';
+    var u = document.createElement('div'); u.className = 'sub'; u.style.textAlign = 'center'; u.textContent = STREMIO_SAMSUNG_URL.replace(/^https:\/\//, '');
+    box.insertBefore(u, box.querySelector('.row'));
+  }
+
   /** The Store on Samsung: TizenBrew's modules (the recommended ones, a search on npm, or any name). */
   function openModules() {
     var title = commTitle();
@@ -3182,7 +3206,7 @@
         {text: tr('Instale-o uma vez com o TizenBrew Installer, no computador ou num celular Android: github.com/reisxd/TizenBrewInstaller. Depois, YouTube AdFree e Twitch AdFree aparecem aqui sozinhos.',
           'Install it once with TizenBrew Installer, on a computer or an Android phone: github.com/reisxd/TizenBrewInstaller. Then YouTube AdFree and Twitch AdFree show up here by themselves.',
           'Instálalo una vez con TizenBrew Installer, desde un ordenador o un móvil Android: github.com/reisxd/TizenBrewInstaller. Después, YouTube AdFree y Twitch AdFree aparecen aquí solos.')}
-      ], [{label: 'OK'}], 0);
+      ], [{label: 'Stremio Claude', run: openStremioSamsung}, {label: 'OK'}], 0);
       return;
     }
     var token = showDialog(title, [{text: tr('Perguntando ao TizenBrew…', 'Asking TizenBrew…', 'Preguntando a TizenBrew…')}], [], 0);
@@ -3195,6 +3219,7 @@
         var on = have && have.indexOf(m.full) >= 0;
         return {label: (on ? '✓ ' : '') + m.title, run: function () { openModule(m, have); }};
       });
+      buttons.unshift({label: 'Stremio Claude', run: openStremioSamsung});   // our own Samsung app first (how to install it)
       buttons.push({label: tr('Procurar mais…', 'Search for more…', 'Buscar más…'), run: function () { askModuleText('search', have); }});
       buttons.push({label: tr('Adicionar pelo nome…', 'Add by name…', 'Añadir por nombre…'), run: function () { askModuleText('name', have); }});
       buttons.push({label: tr('Abrir o TizenBrew', 'Open TizenBrew', 'Abrir TizenBrew'), run: openBrew});
