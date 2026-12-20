@@ -3,6 +3,14 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.21.7 (2026-12-20)
+
+### New
+- **Samsung: Stremio Claude in the Store.** The Store's list starts with Stremio Claude's own Samsung app (faster, torrents
+  without TizenBrew, mouse and trackpad): a Samsung app cannot install another and every Samsung takes only packages signed
+  for it, so it says how, with a QR to FreeTV's installer (which now signs it for the TV and installs it with FreeTV) and the
+  `.tpk` for Apps2Samsung (`openStremioSamsung` in home.js).
+
 ## 2.21.6 (2026-12-15)
 
 ### Fixed
