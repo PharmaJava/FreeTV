@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 749,
+   "stars": 755,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,7 +30,7 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 315,
+   "stars": 317,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.146",
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 130,
+   "stars": 131,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.3.3",
+    "version": "2.4.1",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.3.3/apl-tv-lg-webos.ipk",
-    "ipkSize": 1895038,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.4.1/apl-tv-lg-webos.ipk",
+    "ipkSize": 2127788,
     "ipkHash": {
-     "sha256": "56bf12536a55148d777a90455bf5561d174f2f7ed64ffd91aadc7411b959c116"
+     "sha256": "98af38f5821ccd0c483f70dacaa2faaa03fa65b47922a59cb291499572b1f9c6"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -96,7 +96,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 110,
+   "stars": 114,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -112,35 +112,13 @@
    }
   },
   {
-   "id": "io.github.chiotas.lightkeeper",
-   "title": "Lightkeeper",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
-   "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
-   "github": true,
-   "repo": "github.com/chiotas/lightkeeper",
-   "stars": 109,
-   "manifest": {
-    "id": "io.github.chiotas.lightkeeper",
-    "version": "1.1.1",
-    "title": "Lightkeeper",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.1/io.github.chiotas.lightkeeper_1.1.1_all.ipk",
-    "ipkSize": 5936250,
-    "ipkHash": {
-     "sha256": "6d70f91f31ced10182d3e7ddd6b6591d3577608f338236e68cce74cd2b12e3e7"
-    },
-    "sourceUrl": "https://github.com/chiotas/lightkeeper",
-    "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
-   }
-  },
-  {
    "id": "app.torsher.webos",
    "title": "Torsher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
    "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
    "github": true,
    "repo": "github.com/torsher-app/torsher",
-   "stars": 108,
+   "stars": 110,
    "manifest": {
     "id": "app.torsher.webos",
     "version": "1.11.0",
@@ -156,13 +134,35 @@
    }
   },
   {
+   "id": "io.github.chiotas.lightkeeper",
+   "title": "Lightkeeper",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
+   "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
+   "github": true,
+   "repo": "github.com/chiotas/lightkeeper",
+   "stars": 110,
+   "manifest": {
+    "id": "io.github.chiotas.lightkeeper",
+    "version": "1.1.2",
+    "title": "Lightkeeper",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.2/io.github.chiotas.lightkeeper_1.1.2_all.ipk",
+    "ipkSize": 5941284,
+    "ipkHash": {
+     "sha256": "a4a7b25d807a5a38b1915e1b30d856ac883cf28ea3aa89baa1b05519e508c785"
+    },
+    "sourceUrl": "https://github.com/chiotas/lightkeeper",
+    "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
+   }
+  },
+  {
    "id": "com.mbs.communityhome",
    "title": "Lg Tv Ha Home Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
    "shortDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper.",
    "github": true,
    "repo": "github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
-   "stars": 102,
+   "stars": 103,
    "manifest": {
     "id": "com.mbs.communityhome",
     "version": "0.7.0",
@@ -175,6 +175,28 @@
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
+   }
+  },
+  {
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
+   "github": true,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 102,
+   "manifest": {
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.246",
+    "title": "ATL WebOS",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.246/io.github.sarahahzub.webosatl_0.2.246_arm.ipk",
+    "ipkSize": 113986010,
+    "ipkHash": {
+     "sha256": "e12f5ccff65a07de11bd23d4eba0fd27ff041f350ad9489e567aaffb86d84cd6"
+    },
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -197,28 +219,6 @@
     },
     "sourceUrl": "https://github.com/yunusdemirbag/nino-game-translator",
     "appDescription": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde gösterir. Mac, Windows, Linux, iPhone, Android, Android TV, LG, Samsung. Ücretsiz, açık kaynak (AGPL-3.0)."
-   }
-  },
-  {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 97,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.245",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.245/io.github.sarahahzub.webosatl_0.2.245_arm.ipk",
-    "ipkSize": 113979322,
-    "ipkHash": {
-     "sha256": "1cebd0112d125193fa837b3c069e9ed952bf1ef390f8dae3bb757c6fa7d3f324"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -338,7 +338,7 @@
    "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a",
    "github": true,
    "repo": "github.com/foxi69/youtube-webos",
-   "stars": 66,
+   "stars": 68,
    "manifest": {
     "id": "io.github.foxi69.foxtended",
     "version": "1.0.0",
@@ -360,7 +360,7 @@
    "shortDescription": "Minimalist home-screen launcher for LG webOS TVs (webOS 6 / Chrome 79). No root required.",
    "github": true,
    "repo": "github.com/partridgeworks/webos-launcher",
-   "stars": 60,
+   "stars": 61,
    "manifest": {
     "id": "works.partridge.webos-launcher",
     "version": "1.0.0",
