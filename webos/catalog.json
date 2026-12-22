@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 755,
+   "stars": 756,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 131,
+   "stars": 133,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.4.1",
+    "version": "2.4.7",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.4.1/apl-tv-lg-webos.ipk",
-    "ipkSize": 2127788,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.4.7/apl-tv-lg-webos.ipk",
+    "ipkSize": 2146030,
     "ipkHash": {
-     "sha256": "98af38f5821ccd0c483f70dacaa2faaa03fa65b47922a59cb291499572b1f9c6"
+     "sha256": "af37230a09e3f1f2e0251e3409b9ec4a549b2bb692a68eed8f09479cde98ce09"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -112,6 +112,28 @@
    }
   },
   {
+   "id": "io.github.chiotas.lightkeeper",
+   "title": "Lightkeeper",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
+   "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
+   "github": true,
+   "repo": "github.com/chiotas/lightkeeper",
+   "stars": 111,
+   "manifest": {
+    "id": "io.github.chiotas.lightkeeper",
+    "version": "1.1.3",
+    "title": "Lightkeeper",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.3/io.github.chiotas.lightkeeper_1.1.3_all.ipk",
+    "ipkSize": 7486416,
+    "ipkHash": {
+     "sha256": "333619da3b85947c2fae728ecba1c38a4e00b9914f692c47cda54a793993becd"
+    },
+    "sourceUrl": "https://github.com/chiotas/lightkeeper",
+    "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
+   }
+  },
+  {
    "id": "app.torsher.webos",
    "title": "Torsher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
@@ -134,25 +156,25 @@
    }
   },
   {
-   "id": "io.github.chiotas.lightkeeper",
-   "title": "Lightkeeper",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
-   "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
+   "id": "io.github.sarahahzub.webosatl",
+   "title": "ATL WebOS",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
+   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
-   "repo": "github.com/chiotas/lightkeeper",
-   "stars": 110,
+   "repo": "github.com/sarahahzub/WebOS-ATL",
+   "stars": 104,
    "manifest": {
-    "id": "io.github.chiotas.lightkeeper",
-    "version": "1.1.2",
-    "title": "Lightkeeper",
+    "id": "io.github.sarahahzub.webosatl",
+    "version": "0.2.247",
+    "title": "ATL WebOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.2/io.github.chiotas.lightkeeper_1.1.2_all.ipk",
-    "ipkSize": 5941284,
+    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.247/io.github.sarahahzub.webosatl_0.2.247_arm.ipk",
+    "ipkSize": 113988344,
     "ipkHash": {
-     "sha256": "a4a7b25d807a5a38b1915e1b30d856ac883cf28ea3aa89baa1b05519e508c785"
+     "sha256": "a9201f645d5c1821a2086a780f50cf08c079ef8b80bb3b90d9d96853260bb52c"
     },
-    "sourceUrl": "https://github.com/chiotas/lightkeeper",
-    "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
+    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
+    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -175,28 +197,6 @@
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
-   }
-  },
-  {
-   "id": "io.github.sarahahzub.webosatl",
-   "title": "ATL WebOS",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.sarahahzub.webosatl.png",
-   "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
-   "github": true,
-   "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 102,
-   "manifest": {
-    "id": "io.github.sarahahzub.webosatl",
-    "version": "0.2.246",
-    "title": "ATL WebOS",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/sarahahzub/WebOS-ATL/releases/download/v0.2.246/io.github.sarahahzub.webosatl_0.2.246_arm.ipk",
-    "ipkSize": 113986010,
-    "ipkHash": {
-     "sha256": "e12f5ccff65a07de11bd23d4eba0fd27ff041f350ad9489e567aaffb86d84cd6"
-    },
-    "sourceUrl": "https://github.com/sarahahzub/WebOS-ATL",
-    "appDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web engine."
    }
   },
   {
@@ -250,7 +250,7 @@
    "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
    "github": true,
    "repo": "github.com/silirim/VodMax",
-   "stars": 87,
+   "stars": 89,
    "manifest": {
     "id": "app.vodmax.client",
     "version": "0.6.25",
@@ -288,28 +288,6 @@
    }
   },
   {
-   "id": "com.mkcinema.app",
-   "title": "MKCinema",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
-   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
-   "github": true,
-   "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 82,
-   "manifest": {
-    "id": "com.mkcinema.app",
-    "version": "1.1.0",
-    "title": "MKCinema",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.51/com.mkcinema.app_1.1.0_all.ipk",
-    "ipkSize": 147874,
-    "ipkHash": {
-     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
-    },
-    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
-    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
-   }
-  },
-  {
    "id": "io.github.alexesmm.legacytv",
    "title": "StremCompat",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.alexesmm.legacytv.png",
@@ -332,22 +310,44 @@
    }
   },
   {
+   "id": "com.mkcinema.app",
+   "title": "MKCinema",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mkcinema.app.png",
+   "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
+   "github": true,
+   "repo": "github.com/itbelikethatbruh/MKCinema",
+   "stars": 81,
+   "manifest": {
+    "id": "com.mkcinema.app",
+    "version": "1.1.0",
+    "title": "MKCinema",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/itbelikethatbruh/MKCinema/releases/download/v1.51/com.mkcinema.app_1.1.0_all.ipk",
+    "ipkSize": 147874,
+    "ipkHash": {
+     "sha256": "7433fbaf6aa2247489fc3cca2e3bc466887787d2c609cf652f8ff4b5d32f1108"
+    },
+    "sourceUrl": "https://github.com/itbelikethatbruh/MKCinema",
+    "appDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen."
+   }
+  },
+  {
    "id": "io.github.foxi69.foxtended",
    "title": "YouTube Foxtended",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.foxi69.foxtended.png",
    "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a",
    "github": true,
    "repo": "github.com/foxi69/youtube-webos",
-   "stars": 68,
+   "stars": 69,
    "manifest": {
     "id": "io.github.foxi69.foxtended",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": "YouTube Foxtended",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/foxi69/youtube-webos/releases/download/v1.0.0/io.github.foxi69.foxtended_1.0.0_all.ipk",
-    "ipkSize": 313686,
+    "ipkUrl": "https://github.com/foxi69/youtube-webos/releases/download/v1.0.1/io.github.foxi69.foxtended_1.0.1_all.ipk",
+    "ipkSize": 321526,
     "ipkHash": {
-     "sha256": "5ddda3d88c32b2a3dc43f8860572ba905b8cc48605bd4cdfeaa9c633a409b48e"
+     "sha256": "f03e50e0668cbe887f4162b77bd3ab80e3e7f657b8cb5caddc355c81d02da335"
     },
     "sourceUrl": "https://github.com/foxi69/youtube-webos",
     "appDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a programmable remote."
