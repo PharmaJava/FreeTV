@@ -21,8 +21,9 @@ what its 2.1 had and FreeTV lacked, on the three platforms, and keeps everything
 - **OK on the screensaver opens the title it shows** (off at first).
 - **Back to FreeTV when an app closes** (LG; the TV asks for permission once) and **the Home button comes back** (Samsung, builds with
   `samsung_home_button`).
-- **Inputs:** choose which ones the drawer shows, their order, and which one the TV button opens (your set-top box's HDMI).
-- **Look:** background blur, a dimmer picture (or only from 22:00 to 7:00), a thick frame on what has the focus. FreeTV can open on the drawer.
+- *Back* in a sheet opened from the settings returns to the same row, and a list that goes on below shows an arrow.
+- **Inputs:** choose which ones the bottom panel shows, their order, and which one the TV button opens (your set-top box's HDMI).
+- **Look:** background blur, a dimmer picture (or only from 22:00 to 7:00), the selection highlighted more. FreeTV can start with the bottom panel open.
 - *Maintenance → About this TV*: model, firmware, system, address.
 - `config.properties`: `kids_picks`, `watchmode_key`, `rpdb_key`, `trakt_client_id`, `hide_apps`, `shelf_apps`, `theme`, `samsung_home_button`,
   `samsung_hbbtv`, `samsung_hub_shortcut`.
@@ -39,7 +40,8 @@ what its 2.1 had and FreeTV lacked, on the three platforms, and keeps everything
 - Weather on old Samsungs whose certificates have expired. Spanish titles from TMDB in Spain's Spanish when the TV is in Spain. Bulgaria uses the euro.
 - An app whose icon does not load shows our logo before its bare name; a shelf saved with an app twice shows it once.
 
-Tested: the checks (52), the Android build on GitHub, and the screens in a browser. **Not yet on a real Android TV or Samsung.**
+Tested on a real LG OLED (start, picks, city, service), with the checks (52), the Android build on GitHub and the screens in a browser.
+**Not yet on a real Android TV or Samsung.**
 
 ## 2.21.7 (2026-12-20)
 
