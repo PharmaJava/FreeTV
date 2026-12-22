@@ -18,6 +18,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
+      - name: Tests (the parts that need no TV)
+        run: |
+          cd android && export PATH="$PATH:$ANDROID_HOME/platform-tools"
+          for t in tools/test-*.sh; do case "$t" in */test-playback.sh) continue ;; esac; echo "== $t"; bash "$t"; done
+          python3 tools/translate.py --check
       - name: The signing key, when the repository has it
         env:
           KEYSTORE: ${{ secrets.FREETV_ANDROID_KEYSTORE }}
@@ -27,7 +32,7 @@ jobs:
       - name: Build
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          cd android && bash build.sh
+          cd android && FREETV_RELEASE="${signed:-0}" bash build.sh --generic
           version=$(python3 -c 'import json; print(json.load(open("../home/appinfo.json"))["version"])')
           mkdir -p ../dist && cp FreeMyTV.apk "../dist/FreeTV-AndroidTV-$version.apk"
           unzip -l FreeMyTV.apk | grep -q 'assets/freetv/index.html'

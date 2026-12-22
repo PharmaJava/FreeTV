@@ -1,11 +1,14 @@
 package io.freemytv;
 
 import android.content.Context;
+import android.os.Build;
+import android.os.SystemClock;
 import android.util.Base64;
 
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.DataInputStream;
+import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -31,7 +34,8 @@ import java.security.spec.X509EncodedKeySpec;
 import javax.crypto.Cipher;
 
 /**
- * ADB client that talks to the TV itself (127.0.0.1:5555, open while debugging is on). It's what lets the app switch
+ * ADB client that talks to the TV itself (127.0.0.1:5555, or the port service.adb.tcp.port names; open while debugging
+ * is on). It's what lets the app switch
  * the home screen and the screensaver, and turn off apps, without a computer. The first time, the TV asks
  * "Allow USB debugging?" and you accept with "Always allow". Only HomeMode uses it, and only with its own fixed
  * commands (nothing from outside).
@@ -64,16 +68,93 @@ final class Adb implements Closeable {
         out = socket.getOutputStream();
     }
 
+    /** The port the last connection was made on; 0 until one was, and again after one failed. */
+    private static volatile int port;
+
+    /**
+     * The port the TV's adbd listens on: 5555, or what service.adb.tcp.port says (a Wanbo T6 Max projector, Amlogic,
+     * Android 9, sets 3333 at every start). Read again until a connection is made on it: a start-up script may set it
+     * after our first try.
+     */
+    static int port() {
+        int known = port;
+        if (known != 0) return known;
+        try {
+            Process pr = Runtime.getRuntime().exec(new String[] {"getprop", "service.adb.tcp.port"});
+            byte[] b = new byte[16];
+            int n = pr.getInputStream().read(b);
+            pr.destroy();
+            return parsePort(n > 0 ? new String(b, 0, n, StandardCharsets.US_ASCII) : "");
+        } catch (Exception ignored) {
+            return 5555;
+        }
+    }
+
+    /** getprop's answer as a port: 5555 for an empty one (unset, or not ours to read), -1, 0 or anything else. */
+    static int parsePort(String answer) {
+        try {
+            int v = Integer.parseInt(answer.trim());
+            return v > 0 && v < 65536 ? v : 5555;
+        } catch (NumberFormatException e) {
+            return 5555;
+        }
+    }
+
+    private static Socket dial(int p) throws IOException {
+        Socket s = new Socket();
+        try {
+            s.connect(new InetSocketAddress("127.0.0.1", p), 3000);
+            return s;
+        } catch (IOException | RuntimeException e) {
+            s.close();
+            throw e;
+        }
+    }
+
+    /**
+     * A socket to the TV's adbd: on the property's port, then on 5555 where nothing listens on that one (a property
+     * set after adbd started), so a TV that answered on 5555 before still does.
+     */
+    private static Socket open() throws IOException {
+        int p = port();
+        try {
+            Socket s = dial(p);
+            port = p;
+            return s;
+        } catch (IOException e) {
+            port = 0;
+            if (p != 5555) {
+                try {
+                    return dial(5555);
+                } catch (IOException ignored) {
+                }
+            }
+            throw new IOException(Ui.tr("debugging is off on the TV (port 5555 closed)").replace("5555", String.valueOf(p)));
+        }
+    }
+
+    /**
+     * Whether anything listens on the TV's ADB port (port(), and 5555 where that one is closed, as open() tries): a
+     * bare connection, no handshake (so nothing shows on the TV). Not on the UI thread: port() may run getprop.
+     */
+    static boolean listening() {
+        int p = port();
+        return knocks(p) || p != 5555 && knocks(5555);
+    }
+
+    private static boolean knocks(int p) {
+        try (Socket s = new Socket()) {
+            s.connect(new InetSocketAddress("127.0.0.1", p), 1000);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
     /** Connects and authenticates. If the TV doesn't know our key yet, waits up to `approvalMs` for you to accept. */
     static Adb connect(Context c, int approvalMs, Approval approval) throws IOException {
         KeyPair keys = keys(c);
-        Socket s = new Socket();
-        try {
-            s.connect(new InetSocketAddress("127.0.0.1", 5555), 3000);
-        } catch (IOException e) {
-            s.close();
-            throw new IOException(Ui.tr("debugging is off on the TV (port 5555 closed)"));
-        }
+        Socket s = open();
         Adb adb;
         try {
             s.setSoTimeout(10_000);
@@ -89,7 +170,7 @@ final class Adb implements Closeable {
                 Message m;
                 try {
                     m = adb.read();
-                } catch (SocketTimeoutException e) {
+                } catch (EOFException | SocketTimeoutException e) {
                     throw new IOException(offeredKey ? Ui.tr("debugging permission wasn't accepted on the TV") : Ui.tr("the TV's ADB didn't respond"));
                 }
                 if (m.command == CNXN) {
@@ -106,7 +187,25 @@ final class Adb implements Closeable {
                     adb.send(AUTH, AUTH_RSAPUBLICKEY, 0, publicKeyBlob(keys.getPublic()));
                     offeredKey = true;
                     if (approval != null) approval.waiting();
-                    s.setSoTimeout(approvalMs);
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        s.setSoTimeout(approvalMs);
+                    } else {
+                        // Android 8 to 10 hand the answer to the first connection that offered a key (on 10, or signed
+                        // in) while it stays open, often the computer's adb (#221). "Always allow" saves our key, so a
+                        // new connection that only signs gets in.
+                        long until = SystemClock.elapsedRealtime() + approvalMs;
+                        while (adb.in.available() == 0) {
+                            if (SystemClock.elapsedRealtime() > until) {
+                                throw new IOException(Ui.tr("debugging permission wasn't accepted on the TV"));
+                            }
+                            SystemClock.sleep(2000);
+                            Adb fresh = signedIn(keys);
+                            if (fresh != null) {
+                                adb.close();
+                                return fresh;
+                            }
+                        }
+                    }
                 } else {
                     throw new IOException(Ui.tr("the TV rejected the app's key"));
                 }
@@ -115,6 +214,33 @@ final class Adb implements Closeable {
             adb.close();
             throw e;
         }
+    }
+
+    /** A new connection that only signs (it never offers the key, so no second prompt); null while the TV doesn't know it. */
+    private static Adb signedIn(KeyPair keys) {
+        Socket s;
+        try {
+            s = open();
+        } catch (IOException e) {
+            return null;
+        }
+        try {
+            s.setSoTimeout(5000);
+            Adb adb = new Adb(s);
+            adb.send(CNXN, VERSION, MAX_DATA, "host::\0".getBytes(StandardCharsets.US_ASCII));
+            Message m = adb.read();
+            if (m.command == AUTH && m.arg0 == AUTH_TOKEN) {
+                adb.send(AUTH, AUTH_SIGNATURE, 0, sign(keys.getPrivate(), m.data));
+                m = adb.read();
+            }
+            if (m.command == CNXN) {
+                s.setSoTimeout(20_000);
+                return adb;
+            }
+        } catch (IOException | RuntimeException ignored) {
+        }
+        try { s.close(); } catch (IOException ignored) {}
+        return null;
     }
 
     /** Runs a command in the TV's shell and returns its output (stdout and stderr together). */

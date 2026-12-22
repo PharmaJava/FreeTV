@@ -99,6 +99,7 @@ final class WebHome {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 String u = req.getUrl().toString();
                 if (u.equals("file:///android_asset/freetv/config.js")) return config();
+                if (u.startsWith(WATCH_HOST)) return picture(u.substring(WATCH_HOST.length()));
                 if (!u.startsWith(ICON_HOST)) return null;
                 byte[] png = icon(Uri.decode(u.substring(ICON_HOST.length())));
                 if (png == null) return new WebResourceResponse("image/png", null, 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
@@ -106,6 +107,10 @@ final class WebHome {
                 h.put("Cache-Control", "max-age=86400");
                 h.put("Access-Control-Allow-Origin", "*");
                 return new WebResourceResponse("image/png", null, 200, "OK", h, new ByteArrayInputStream(png));
+            }
+            @Override public void onPageFinished(WebView view, String url) {
+                loaded = true;
+                if (pending != null) { event(pending); pending = null; }
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return !req.getUrl().toString().startsWith("file:///android_asset/");   // the home never leaves itself
@@ -117,6 +122,66 @@ final class WebHome {
     }
 
     View view() { return web; }
+
+    private boolean loaded;
+    private String pending;   // what the page has to open once it has loaded (whenReady)
+
+    /** 'allapps' (the remote's Apps key), 'inputs' (its Input key), 'watching' (Continue Watching was read again)… for the page. */
+    void event(String kind) { js("window.FreeTVHostEvent && FreeTVHostEvent('" + kind + "')"); }
+
+    void whenReady(String kind) { if (loaded) event(kind); else pending = kind; }
+
+    // MARK: - Continue Watching: what was left halfway in the TV's own apps (WatchNext), for the page's tab
+
+    private static final String WATCH_HOST = "https://freetv.local/watch/";
+    private volatile java.util.List<WatchNext.Item> watching = new java.util.ArrayList<>();
+    private volatile boolean watchLoading;
+
+    /** Reads it again in the background (content provider queries); the page hears 'watching' when the list changed. */
+    private void loadWatching() {
+        if (watchLoading) return;
+        watchLoading = true;
+        new Thread(() -> {
+            try {
+                java.util.List<WatchNext.Item> l = WatchNext.load(activity);
+                boolean same = l.size() == watching.size();
+                for (int i = 0; same && i < l.size(); i++) {
+                    WatchNext.Item a = l.get(i), b = watching.get(i);
+                    same = WatchNext.hideKey(a).equals(WatchNext.hideKey(b)) && a.position == b.position && a.engaged == b.engaged;
+                }
+                watching = l;
+                if (!same) event("watching");
+            } catch (RuntimeException e) {
+                AppLog.w("continue watching: " + e);
+            } finally {
+                watchLoading = false;
+            }
+        }, "freetv-watching").start();
+    }
+
+    private WatchNext.Item watched(String key) {
+        for (WatchNext.Item it : watching) if (WatchNext.hideKey(it).equals(key)) return it;
+        return null;
+    }
+
+    /** An item's own picture, read from the app that offers it (content:); 404 leaves the page the app's icon. */
+    private WebResourceResponse picture(String key) {
+        WatchNext.Item it = watched(Uri.decode(key));
+        byte[] data = null;
+        if (it != null && it.pictureUri != null && !"https".equalsIgnoreCase(it.pictureUri.getScheme())) {
+            try (InputStream in = activity.getContentResolver().openInputStream(it.pictureUri)) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                int n;
+                while (in != null && (n = in.read(buf)) > 0 && out.size() < 4 << 20) out.write(buf, 0, n);
+                data = out.toByteArray();
+            } catch (Exception e) {
+                AppLog.w("continue watching picture: " + e.getMessage());
+            }
+        }
+        if (data == null || data.length == 0) return new WebResourceResponse("image/png", null, 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
+        return new WebResourceResponse("image/*", null, new ByteArrayInputStream(data));
+    }
 
     static final String PLAY = "com.android.vending";
 
@@ -575,6 +640,60 @@ final class WebHome {
         @JavascriptInterface public boolean uninstall(String pkg) { return WebHome.this.uninstall(pkg); }
 
         @JavascriptInterface public void install(String pkg) { WebHome.this.install(pkg); }
+
+        /** Asks for Continue Watching to be read again (the 'watching' event says when it changed). */
+        @JavascriptInterface public void refreshWatching() { loadWatching(); }
+
+        /** [{key, id: package, app, title, ep, pct: 0-100, left: minutes, at: ms, pic}], newest first; [] until it is read or allowed. */
+        @JavascriptInterface public String watching() {
+            JSONArray out = new JSONArray();
+            for (WatchNext.Item it : watching) {
+                try {
+                    JSONObject o = new JSONObject();
+                    float p = it.progress();
+                    String key = WatchNext.hideKey(it);
+                    o.put("key", key).put("id", it.pkg).put("app", it.app).put("title", it.title).put("ep", it.episode);
+                    o.put("pct", p < 0 ? 0 : Math.round(p * 100));
+                    o.put("left", p < 0 ? 0 : Math.max(1, (it.duration - it.position) / 60000));
+                    o.put("at", it.engaged);
+                    o.put("pic", it.pictureUri == null ? "" : "https".equalsIgnoreCase(it.pictureUri.getScheme()) ? it.pictureUri.toString() : WATCH_HOST + Uri.encode(key));
+                    out.put(o);
+                } catch (JSONException ignored) {}
+            }
+            return out.toString();
+        }
+
+        /** Resumes one where it was left: the link its app gave (only ever that app: HomeView.linkIntent), else the app. */
+        @JavascriptInterface public boolean openWatching(String key) {
+            WatchNext.Item it = watched(key);
+            if (it == null) return false;
+            Intent i = it.intent == null ? null : HomeView.linkIntent(it.intent, it.pkg);
+            PackageManager pm = activity.getPackageManager();
+            if (i == null || i.resolveActivity(pm) == null) i = HomeApps.launchIntent(pm, it.pkg);
+            if (i == null) return false;
+            try {
+                activity.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return true;
+            } catch (RuntimeException e) {
+                AppLog.w("continue watching: " + e.getMessage());
+                return false;
+            }
+        }
+
+        /** Android's side of FreeTV: the home switch, Remote Buttons, Sleep Timer, photos, power-on, backup… (SettingsActivity). */
+        @JavascriptInterface public boolean openOptions() {
+            try {
+                activity.startActivity(new Intent(activity, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_SETTINGS, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return true;
+            } catch (RuntimeException e) {
+                return false;
+            }
+        }
+
+        /** The classic native home instead of this page (Settings > Home look brings FreeTV's back). */
+        @JavascriptInterface public void classicLook() {
+            ui.post(() -> { Prefs.setFreetvHome(false); activity.recreate(); });
+        }
 
         /** "", "busy:download", "busy:install", "permission", "asked", "error:<why>". */
         @JavascriptInterface public String installState() { return installState; }
