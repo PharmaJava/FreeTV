@@ -259,6 +259,7 @@
     var pitch = +holder.getAttribute('data-pitch') || 78, visible = +holder.getAttribute('data-visible') || 7;
     var first = Math.max(0, Math.min(rows.length - visible, index - Math.floor(visible / 2)));
     holder.style.webkitTransform = holder.style.transform = 'translateY(' + (-first * pitch) + 'px)';
+    setClass(holder.parentNode, 'more', first + visible < rows.length);   // the arrow at the bottom: there is more below
   }
 
   function nearest(nodes, x) {
@@ -1232,7 +1233,7 @@
       rows.push({label: tr('Prateleira', 'Shelf', 'Estante'), value: '›', step: function (d) { if (d >= 0) openShelfEdit(); }});
       if (TV.name === 'webos') rows.push({label: tr('Voltar ao FreeTV ao fechar uma app', 'Back to FreeTV when an app closes', 'Volver a FreeTV al cerrar una app'), toggle: returnOn(), step: returnStep});
       if (TV.canReturnHome) rows.push({label: tr('O botão Home volta ao FreeTV', 'The Home button comes back to FreeTV', 'El botón Home vuelve a FreeTV'), toggle: homeReturns(), step: function () { Prefs.set('homeReturns', !homeReturns()); TV.returnHome(homeReturns()); }});
-      rows.push({label: tr('Abrir com a gaveta', 'Open on the drawer', 'Abrir con el cajón'), toggle: Prefs.opt('drawerFirst', false) === true, step: function () { Prefs.set('drawerFirst', Prefs.opt('drawerFirst', false) !== true); }});
+      rows.push({label: tr('Começar com o painel de baixo aberto', 'Start with the bottom panel open', 'Empezar con el panel de abajo abierto'), toggle: Prefs.opt('drawerFirst', false) === true, step: function () { Prefs.set('drawerFirst', Prefs.opt('drawerFirst', false) !== true); }});
       if (TV.name === 'webos') rows.push({label: tr('Atualizar a lista de apps', 'Refresh the list of apps', 'Actualizar la lista de apps'), value: '›', step: function (d) { if (d >= 0) refreshApps(); }});
       rows.push({label: tr('Abas', 'Tabs', 'Pestañas'), value: '›', step: function (d) { if (d >= 0) openInfo('tabs'); }});
       rows.push({label: tr('Perfis', 'Profiles', 'Perfiles'), value: profileName(profileNow()), step: function (d) { if (d >= 0) openInfo('profiles'); }});
@@ -1288,7 +1289,7 @@
       rows.push({label: tr('Desfoque do fundo', 'Background blur', 'Desenfoque del fondo'), value: [tr('Pouco', 'Low', 'Poco'), tr('Médio', 'Medium', 'Medio'), tr('Muito', 'High', 'Mucho'), tr('Nenhum', 'None', 'Ninguno')][Prefs.blur()],
         step: function (d) { Prefs.set('blur', (Prefs.blur() + (d || 1) + 4) % 4); refreshBackdrop(); }});
       rows.push({label: tr('Escurecer a tela', 'Dim the picture', 'Atenuar la pantalla'), value: dimName(), step: function (d) { cycle('dim', ['off', 'low', 'medium', 'high', 'auto'], Prefs.opt('dim', 'off'), d); applyDim(); }});
-      rows.push({label: tr('Moldura grossa no foco', 'Thick frame on the focus', 'Marco grueso en el foco'), toggle: Prefs.opt('thickFocus', false) === true, step: function () { Prefs.set('thickFocus', Prefs.opt('thickFocus', false) !== true); applyLook(); }});
+      rows.push({label: tr('Destacar mais o selecionado', 'Highlight the selection more', 'Resaltar más lo seleccionado'), toggle: Prefs.opt('thickFocus', false) === true, step: function () { Prefs.set('thickFocus', Prefs.opt('thickFocus', false) !== true); applyLook(); }});
       var pf = Prefs.opt('perf', 'auto');
       rows.push({label: tr('Fluidez', 'Smoothness', 'Fluidez'), value: pf === 'smooth' ? tr('Máxima (sem vidro)', 'Smooth (no glass)', 'Máxima (sin cristal)') : pf === 'pretty' ? tr('Bonita (todo o vidro)', 'Pretty (all the glass)', 'Bonita (todo el cristal)')
         : pf === 'balanced' ? tr('Equilibrada', 'Balanced', 'Equilibrada') : tr('Automática', 'Automatic', 'Automática') + (Prefs.opt('perfAuto', 'balanced') === 'smooth' ? ' · ' + tr('fluida', 'smooth', 'fluida') : ''),
@@ -1375,7 +1376,7 @@
       rows.push({label: tr('Entradas HDMI', 'HDMI inputs', 'Entradas HDMI'), value: '›', step: function (d) { if (d >= 0) openInfo('inputs'); }});
       if (inputs.length > 1) {
         var bi = inputKeys().indexOf(Prefs.opt('boxInput', 'live')) >= 0 ? Prefs.opt('boxInput', 'live') : 'live', bt = boxTV();
-        rows.push({label: tr('O botão de TV abre', 'The TV button opens', 'El botón de tele abre'), value: bt ? inputLabel(bt) : '›', step: function (d) { cycle('boxInput', inputKeys(), bi, d); renderTop(); }});
+        rows.push({label: tr('O ícone de TV no alto abre', 'The TV icon at the top opens', 'El icono de TV de arriba abre'), value: bt ? inputLabel(bt) : '›', step: function (d) { cycle('boxInput', inputKeys(), bi, d); renderTop(); }});
       }
       if (TV.name === 'android') {
         rows.push({label: tr('Opções do Android TV (botões, energia, cópias…)', 'Android TV options (buttons, power, backups…)', 'Opciones de Android TV (botones, encendido, copias…)'), value: '›', step: function (d) { if (d >= 0 && !TV.openOptions()) toast(tr('Só na app instalada', 'Only in the installed app', 'Solo en la app instalada')); }});
@@ -1486,7 +1487,7 @@
       }
       hover(row, Z.SETTINGS, i);
     }
-    el('div', 'hint', box, settingsCat ? tr('OK ou as setas mudam o valor · Voltar sobe', 'OK or the arrows change the value · Back goes up', 'OK o las flechas cambian el valor · Atrás sube') : tr('OK abre uma seção', 'OK opens a section', 'OK abre una sección') + ((window.CONFIG && CONFIG.version) ? '  ·  FreeTV v' + CONFIG.version : ''));
+    el('div', 'hint', box, settingsCat ? tr('OK ou as setas mudam o valor · Voltar: voltar', 'OK or the arrows change the value · Back: go back', 'OK o las flechas cambian el valor · Atrás: volver') : tr('OK abre uma seção', 'OK opens a section', 'OK abre una sección') + ((window.CONFIG && CONFIG.version) ? '  ·  FreeTV v' + CONFIG.version : ''));
     updateFocus();
   }
 
@@ -2963,16 +2964,16 @@
       step: function () { Data.setAnimation(!Data.animation()); }});
     rows.push({label: tr('Só para crianças', 'Only for children', 'Solo aptas para niños'), toggle: Prefs.kidsPicks(), step: function () { Data.setKidsPicks(!Prefs.kidsPicks()); }});
     rows.push({label: tr('Chave do TMDB', 'TMDB key', 'Clave de TMDB'), value: keyText('tmdb'), plain: true, step: function (d) { if (d >= 0) askKey('tmdb'); }});
-    if (!Data.hasKey()) rows.push({label: tr('Séries sem chave (TVmaze)', 'Shows without a key (TVmaze)', 'Series sin clave (TVmaze)'), toggle: Prefs.keylessPicks(), step: function () { setKeyless(!Prefs.keylessPicks()); }});
+    if (!Data.hasKey()) rows.push({label: tr('Séries com episódios novos', 'Shows with new episodes', 'Series con episodios nuevos'), toggle: Prefs.keylessPicks(), step: function () { setKeyless(!Prefs.keylessPicks()); }});
     if (openChoices().length > 1) rows.push({label: tr('Abrir em', 'Open them in', 'Abrirlas en'), value: openChoiceName(openChoice()), step: function (d) { cycle('openPicks', openChoices(), openChoice(), d); Data.keyChanged(); }});
     rows.push({label: tr('Notas nos cartazes (IMDb…)', 'Ratings on the posters (IMDb…)', 'Notas en los carteles (IMDb…)'), value: ratingName(Prefs.rpdbStyle()), step: function (d) {
       var styles = ['off', 'bar', 'blocks', 'rounded', 'boxes'].concat(Prefs.rpdbKey() ? ['custom'] : []);
       cycle('rpdbStyle', styles, Prefs.rpdbStyle(), d);
       Data.rpdbChanged();
     }});
-    rows.push({label: tr('   sua chave do RPDB (opcional)', '   your RPDB key (optional)', '   tu clave de RPDB (opcional)'), value: keyText('rpdb'), plain: true, step: function (d) { if (d >= 0) askKey('rpdb'); }});
-    rows.push({label: 'Trakt', value: traktText(), plain: true, step: function (d) { if (d >= 0) openInfo('trakt'); }});
-    if (Data.services().some(function (s) { return TV.takesTitle(s.key); })) rows.push({label: tr('Watchmode: abrir na página do título', 'Watchmode: open on the title\'s page', 'Watchmode: abrir en la ficha del título'), value: keyText('watchmode'), plain: true, step: function (d) { if (d >= 0) askKey('watchmode'); }});
+    rows.push({label: tr('   chave própria (opcional)', '   your own key (optional)', '   clave propia (opcional)'), value: keyText('rpdb'), plain: true, step: function (d) { if (d >= 0) askKey('rpdb'); }});
+    rows.push({label: tr('Conta do Trakt (guarda o que você vê)', 'Trakt account (keeps what you watch)', 'Cuenta de Trakt (guarda lo que ves)'), value: traktText(), plain: true, step: function (d) { if (d >= 0) openInfo('trakt'); }});
+    if (Data.services().some(function (s) { return TV.takesTitle(s.key); })) rows.push({label: tr('Abrir na página do título (Watchmode)', 'Open on the title\'s page (Watchmode)', 'Abrir en la ficha del título (Watchmode)'), value: keyText('watchmode'), plain: true, step: function (d) { if (d >= 0) askKey('watchmode'); }});
     var counts = [6, 9, 12, 18], n = Data.pickCount();
     rows.push({label: tr('Quantas mostrar', 'How many to show', 'Cuántas mostrar'), value: String(n),
       step: function (d) { Data.setPickCount(counts[(counts.indexOf(n) + (d || 1) + counts.length * 2) % counts.length]); }});
@@ -3199,6 +3200,7 @@
     showDialog.icon = null;
     head.appendChild(document.createTextNode(title));
     for (var i = 0; i < lines.length; i++) line(box, lines[i].cls || '', lines[i].text);
+    setClass(box, 'typing', false);
     dlg.acts = [];
     dlg.token++;
     for (var b = 0; b < buttons.length; b++) {
@@ -3768,6 +3770,7 @@
         else if (commOpen >= 0 && dy) commAct = Math.max(0, Math.min(commActs.length - 1, commAct + dy));
         break;
       case Z.DLG:
+        if (dy < 0 && dlg.index === 0 && $('dialog').querySelector('.chaninput')) { $('dialog').querySelector('.chaninput').focus(); break; }
         if (dy) dlg.index = Math.max(0, Math.min(dlg.acts.length - 1, dlg.index + dy));
         break;
       case Z.INFO:
@@ -3784,7 +3787,18 @@
   function back() {
     if (grabbed >= 0) { drop(); return; }
     if (st.zone === Z.DLG) { closeDialog(); return; }
-    if (st.zone === Z.INFO) { if (info.back) info.back(); else closeSheets(); return; }
+    if (st.zone === Z.INFO) {
+      var f = info.from;
+      if (f && f.kind === info.kind) {   // back to the row it was opened from
+        info.from = null;
+        setClass($('infosheet'), 'open', false);
+        if (f.zone === Z.SUGG) { openSuggest(); st.sug = Math.min(f.row, suggestNow.length - 1); }
+        else { openSettings(); settingsCat = f.cat; settingsCatRow = f.catRow; renderSettings(); st.row = Math.min(f.row, rowsNow.length - 1); }
+        updateFocus();
+      } else if (info.back) info.back();
+      else closeSheets();
+      return;
+    }
     if (st.zone === Z.EDIT) {
       setClass($('shelfedit'), 'open', false);
       openSettings();
@@ -4721,8 +4735,8 @@
     var kind = TAB_KIND[st.tab];
     if (hasNoPicks()) return [{local: 'setup', id: 'setup', title: tr('Ligar as sugestões', 'Turn the picks on', 'Activar las sugerencias'), icon: 'sparkles',
       meta: tr('OK para escolher', 'OK to choose', 'OK para elegir')}];
-    if (!Data.hasKey() && kind === 'movie') return [{local: 'setup', id: 'setup-movies', title: tr('Só séries sem chave', 'Shows only, without a key', 'Sin clave, solo series'), icon: 'sparkles',
-      meta: tr('OK para pôr uma chave', 'OK to add a key', 'OK para poner una clave')}];
+    if (!Data.hasKey() && kind === 'movie') return [{local: 'setup', id: 'setup-movies', title: tr('Ligar os filmes', 'Turn films on', 'Activar las películas'), icon: 'sparkles',
+      meta: tr('Grátis, uma vez só · OK', 'Free, just once · OK', 'Gratis, una sola vez · OK')}];
     if (Data.busy()) return [{local: 'hint', id: 'wait', title: tr('Procurando sugestões…', 'Looking for picks…', 'Buscando sugerencias…'), icon: 'sync', meta: tr('Pode levar um minuto', 'This can take a minute', 'Puede tardar un minuto')}];
     if (Data.recsError()) return [{local: 'setup', id: 'failed', title: tr('Sem sugestões agora', 'No picks right now', 'Ahora no hay sugerencias'), icon: 'sync',
       meta: /rejected/.test(Data.recsError()) ? tr('O TMDB recusou a chave · OK', 'TMDB refused the key · OK', 'TMDB rechazó la clave · OK') : tr('Volta a tentar em 10 min', 'Trying again in 10 min', 'Se reintenta en 10 min')}];
@@ -4731,15 +4745,15 @@
 
   function askSetup() {
     var b = [];
-    if (!Prefs.keylessPicks()) b.push({label: tr('Séries populares, sem chave (TVmaze)', 'Popular shows, no key (TVmaze)', 'Series populares, sin clave (TVmaze)'), run: function () { setKeyless(true); }});
-    b.push({label: tr('Escrever uma chave do TMDB', 'Type a TMDB key', 'Escribir una clave de TMDB'), run: function () { askKey('tmdb'); }});
-    if (TV.name === 'webos') b.push({label: tr('Mandar a chave pelo celular', 'Send the key from your phone', 'Mandar la clave desde el móvil'), run: function () { openInfo('companion'); }});
+    if (!Prefs.keylessPicks()) b.push({label: tr('Só séries, agora mesmo', 'Shows only, right now', 'Solo series, ahora mismo'), run: function () { setKeyless(true); }});
+    b.push({label: tr('Filmes e séries: escrever a chave', 'Films and shows: type the key', 'Películas y series: escribir la clave'), run: function () { askKey('tmdb'); }});
+    if (TV.name === 'webos') b.push({label: tr('Filmes e séries: mandar a chave do celular', 'Films and shows: send the key from your phone', 'Películas y series: mandar la clave desde el móvil'), run: function () { openInfo('companion'); }});
     b.push({label: cancelText()});
     showDialog.icon = 'sparkles';
     showDialog(tr('Sugestões de filmes e séries', 'Film and series picks', 'Sugerencias de cine y series'), [{text: tr(
-      'Com uma chave gratuita do TMDB (themoviedb.org → Ajustes → API) aparecem filmes e séries dos seus serviços. Sem chave, só séries com episódios novos.',
-      'With a free TMDB key (themoviedb.org → Settings → API) you get films and series from your services. Without one, only shows with new episodes.',
-      'Con una clave gratuita de TMDB (themoviedb.org → Ajustes → API) salen películas y series de tus servicios. Sin clave, solo series con episodios nuevos.')}], b, 0);
+      'Os filmes vêm do TMDB, que dá uma chave grátis: crie uma conta em themoviedb.org e copie-a de Ajustes → API. É uma vez só. As séries funcionam sem chave.',
+      'Films come from TMDB, which gives you a free key: make an account at themoviedb.org and copy it from Settings → API. It is just once. Shows work without a key.',
+      'Las películas vienen de TMDB, que da una clave gratis: crea una cuenta en themoviedb.org y cópiala de Ajustes → API. Es una sola vez. Las series funcionan sin clave.')}], b, 0);
   }
 
   function setKeyless(on) {
@@ -4798,10 +4812,16 @@
 
   /** The weather's city, looked up by name; the person picks which one. */
   function askCity(text) {
-    if (!text) { askText(tr('Cidade', 'City', 'Ciudad'), tr('Para o clima, o nascer e o pôr do sol.', 'For the weather, the sunrise and the sunset.', 'Para el tiempo, el amanecer y el atardecer.'), '', function (v) { if (trim(v)) askCity(trim(v)); }, tr('Ex.: Recife', 'E.g. Boston', 'Ej.: Sevilla')); return; }
+    if (!text) { typeCity(''); return; }
+    findCity(text);
+  }
+  function typeCity(was) {
+    askText(tr('Cidade', 'City', 'Ciudad'), tr('Para o clima, o nascer e o pôr do sol.', 'For the weather, the sunrise and the sunset.', 'Para el tiempo, el amanecer y el atardecer.'), was, function (v) { if (trim(v)) askCity(trim(v)); }, tr('Ex.: Recife', 'E.g. Boston', 'Ej.: Sevilla'));
+  }
+  function findCity(text) {
     toast(tr('Procurando ', 'Looking for ', 'Buscando ') + text + '…');
     Data.findCity(text.slice(0, 60), function (err, list) {
-      if (err || !list.length) { toast(err ? tr('Sem conexão', 'No connection', 'Sin conexión') : tr('Nenhuma cidade com esse nome', 'No city by that name', 'Ninguna ciudad con ese nombre')); return; }
+      if (err || !list.length) { toast(err ? tr('Sem conexão', 'No connection', 'Sin conexión') : tr('Nenhuma cidade com esse nome', 'No city by that name', 'Ninguna ciudad con ese nombre')); typeCity(text); return; }
       showDialog(tr('Qual delas?', 'Which one?', '¿Cuál?'), [], list.slice(0, 6).map(function (c) {
         return {label: c.label, run: function () { Data.setPlace(c); checkNight(); renderPanels(); toast(tr('Clima de ', 'Weather for ', 'Tiempo de ') + c.city); if (st.zone === Z.SETTINGS) renderSettings(); }};
       }).concat([{label: cancelText()}]), 0);
@@ -4833,7 +4853,7 @@
         el('div', 'bigcode', head, Trakt.code);
       } else el('div', 'sub', head, Trakt.message() || (Trakt.available()
         ? tr('O FreeTV só lê: o que você está vendo e a sua lista vão primeiro nas sugestões, e o que já viu não aparece.', 'FreeTV only reads: what you are watching and your watchlist come first in the picks, and what you have seen stays out.', 'FreeTV solo lee: lo que estás viendo y tu lista salen primero en las sugerencias, y lo que ya viste no aparece.')
-        : tr('Precisa do seu próprio aplicativo no Trakt (gratuito, trakt.tv/oauth/applications): o FreeTV só pede o Client ID, nunca o segredo.', 'It needs your own Trakt app (free, trakt.tv/oauth/applications): FreeTV only asks for its Client ID, never the secret.', 'Necesita tu propia app de Trakt (gratis, trakt.tv/oauth/applications): FreeTV solo pide el Client ID, nunca el secreto.')));
+        : tr('Se você usa o Trakt, suas séries e sua lista vão primeiro. Uma vez só: em trakt.tv/oauth/applications crie um aplicativo com qualquer nome e copie aqui o código «Client ID» dele.', 'If you use Trakt, your shows and your list come first. Just once: at trakt.tv/oauth/applications make an app with any name and copy its "Client ID" code here.', 'Si usas Trakt, tus series y tu lista salen primero. Una sola vez: en trakt.tv/oauth/applications crea una aplicación con cualquier nombre y copia aquí su código «Client ID».')));
     }};
   };
   Trakt.onChange(function () {
@@ -4991,6 +5011,8 @@
 
   function openInfo(kind, arg) {
     if (kind === 'memory' && TV.name === 'webos') memRefresh();
+    var z = st.zone === Z.DLG ? dlg.from : st.zone;
+    if (z !== Z.INFO) info.from = z === Z.SETTINGS || z === Z.SUGG ? {kind: kind, zone: z, cat: settingsCat, row: z === Z.SUGG ? st.sug : st.row, catRow: settingsCatRow} : null;
     ['settings', 'suggest', 'tilesheet', 'community', 'dialog'].forEach(function (id) { setClass($(id), 'open', false); });
     setClass(body, 'drawer-open', false);
     info.kind = kind;
@@ -5082,6 +5104,8 @@
     input.value = value || '';
     if (placeholder) input.setAttribute('placeholder', placeholder);
     input.onEnter = function (v) { closeDialog(); done(v); };
+    input.onfocus = function () { setClass(box, 'typing', true); };   // one focus at a time: the button lights up when the field is left
+    input.onblur = function () { setClass(box, 'typing', false); };
     box.insertBefore(input, box.querySelector('.row'));
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 250);
   }
@@ -6132,25 +6156,25 @@
     var rows = [], on = Prefs.opt('inputShelf', []) || [];
     inputs.forEach(function (x) {
       if (x.key === 'live') {
-        rows.push({label: inputLabel(x) + tr(' na gaveta', ' in the drawer', ' en el cajón'), toggle: !inputHidden('live'), step: function () { hideInput('live', !inputHidden('live')); }});
+        rows.push({label: inputLabel(x) + tr(': mostrar no painel de baixo', ': show in the bottom panel', ': mostrar en el panel de abajo'), toggle: !inputHidden('live'), step: function () { hideInput('live', !inputHidden('live')); }});
         return;
       }
-      rows.push({label: (x.label || x.id) + ' →', value: inputKind(x.id)[1], step: function (d) {
+      rows.push({label: (x.label || x.id) + tr(': o que está ligado?', ': what is plugged in?', ': ¿qué hay conectado?'), value: inputKind(x.id)[1], step: function (d) {
         var names = Prefs.opt('inputNames', {}) || {}, i = 0;
         for (var j = 0; j < INPUT_KINDS.length; j++) if (INPUT_KINDS[j][0] === (names[x.id] || '')) i = j;
         names[x.id] = INPUT_KINDS[(i + (d || 1) + INPUT_KINDS.length) % INPUT_KINDS.length][0];
         Prefs.set('inputNames', names);
         reloadExtras();
       }});
-      rows.push({label: tr('   na gaveta', '   in the drawer', '   en el cajón'), toggle: !inputHidden(x.key), step: function () { hideInput(x.key, !inputHidden(x.key)); }});
-      rows.push({label: tr('   posição na gaveta', '   place in the drawer', '   posición en el cajón'), value: String(orderedInputs(true).indexOf(x) + 1), step: function (d) { moveInput(x.key, d || 1); }});
-      rows.push({label: tr('   na prateleira', '   on the shelf', '   en el estante'), toggle: on.indexOf(x.id) >= 0, step: function () {
+      rows.push({label: tr('   mostrar no painel de baixo', '   show in the bottom panel', '   mostrar en el panel de abajo'), toggle: !inputHidden(x.key), step: function () { hideInput(x.key, !inputHidden(x.key)); }});
+      rows.push({label: tr('   ordem', '   order', '   orden'), value: String(orderedInputs(true).indexOf(x) + 1), step: function (d) { moveInput(x.key, d || 1); }});
+      rows.push({label: tr('   mostrar junto às apps', '   show next to the apps', '   mostrar junto a las apps'), toggle: on.indexOf(x.id) >= 0, step: function () {
         toggleShelf(x.id, on.indexOf(x.id) < 0 ? 'add' : 'remove', 'inputShelf');
       }});
     });
     if (!rows.length) rows.push({label: tr('Nenhuma entrada', 'No inputs', 'Ninguna entrada'), value: '', plain: true});
     return {title: tr('Entradas HDMI', 'HDMI inputs', 'Entradas HDMI'), icon: 'hdmi', rows: rows, visible: 7,
-      hint: tr('◀ ▶ o que está ligado · OK na prateleira · Voltar fecha', '◀ ▶ what is plugged in · OK on the shelf · Back closes', '◀ ▶ lo que hay conectado · OK en el estante · Atrás cierra')};
+      hint: tr('OK ou ◀ ▶ mudam · Voltar: voltar', 'OK or ◀ ▶ change it · Back: go back', 'OK o ◀ ▶ lo cambian · Atrás: volver')};
   };
 
   function reloadExtras() {

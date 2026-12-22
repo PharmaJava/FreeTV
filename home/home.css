@@ -905,3 +905,11 @@ html.flat .tile.focus { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9); }
 html.flat #home, html.flat #drawer, html.flat #cards, html.flat .card, html.flat #tiles, html.flat .tile { will-change: transform; }
 html.flat #top { will-change: opacity; }
 .box .row.under { padding-left: 64px; font-weight: 500; color: rgba(255, 255, 255, 0.86); }
+body.thick .key.focus, body.thick .round.focus, body.thick .tab.focus { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.6), 0 0 0 8px #FFF, 0 0 0 11px rgba(0, 0, 0, 0.6) !important; }
+body.thick .box .row.focus { background: #FFF !important; color: #14161C !important; }
+body.thick .box .row.focus .value, body.thick .box .row.focus .ico, body.thick .box .row.focus .value .chev { color: #14161C !important; }
+#dialog .box.typing .row.focus { background: transparent !important; box-shadow: none !important; color: inherit !important; }
+/* A list that goes on below: a small arrow at the bottom edge. */
+.box .list.more::after { content: ''; position: absolute; left: 50%; bottom: 10px; width: 16px; height: 16px; margin-left: -10px; border: solid rgba(255, 255, 255, 0.9); border-width: 0 4px 4px 0; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+.box .list.more::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 46px; background: -webkit-linear-gradient(top, rgba(20, 22, 28, 0), rgba(20, 22, 28, 0.9)); background: linear-gradient(rgba(20, 22, 28, 0), rgba(20, 22, 28, 0.9)); pointer-events: none; }
+.box .list.more::after { z-index: 2; }
