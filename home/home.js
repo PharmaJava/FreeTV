@@ -119,7 +119,11 @@
       // LG's icons are squares with their own background: they fill the whole tile, as on the TV's own home.
       var img = el('img', 'ico', box);
       word.style.visibility = 'hidden';
-      img.onerror = function () { img.parentNode.removeChild(img); word.style.visibility = ''; };
+      img.onerror = function () {
+        if (app.logo && img.getAttribute('src') !== app.logo) { img.src = app.logo; return; }   // our own logo, before the bare name
+        if (img.parentNode) img.parentNode.removeChild(img);
+        word.style.visibility = '';
+      };
       img.src = app.icon;
     }
   }
@@ -293,7 +297,7 @@
       starts balanced and goes to smooth when the first moves run under 32 frames a second (it says so). */
   function perfNow() {
     var p = Prefs.opt('perf', 'auto');
-    if (p === 'auto') p = Prefs.opt('perfAuto', 'balanced');
+    if (p === 'auto') p = TV.lite ? 'smooth' : Prefs.opt('perfAuto', 'balanced');   // TVs with little memory start light (tv.js)
     return p === 'smooth' || p === 'pretty' ? p : 'balanced';
   }
 
@@ -339,6 +343,8 @@
     setClass(body, 'lite', perf === 'smooth');
     setClass(body, 'nosysmem', Prefs.opt('ramWidget', true) === false);
     setClass(body, 'calm', Prefs.calm());
+    setClass(body, 'thick', Prefs.opt('thickFocus', false) === true);
+    applyDim();
     setClass(body, 'kids', Prefs.kids());
     ACCENTS.forEach(function (a) { setClass(body, 'acc-' + a, Prefs.accent() === a); });
     setClass(body, 'lessmotion', Prefs.opt('motion', 'normal') === 'less');
@@ -544,6 +550,7 @@
     });
     // The same from the person's own Jellyfin and Plex (their servers' resume lists): the app is the one that plays it.
     var mApps = {};
+    watchingItems().forEach(function (w) { mApps[w.pkg] = true; out.push(w); times.push(w.at); });   // Android TV
     mediaItems().forEach(function (it) {
       var mapp = mediaApp(it.src);
       if (!mapp) return;
@@ -598,7 +605,7 @@
 
   /** The app that plays what came from that server (Jellyfin's, or whichever Plex the TV has). */
   function mediaApp(src) {
-    if (src === 'jellyfin') return findApp('org.jellyfin.webos');
+    if (src === 'jellyfin') return findApp('org.jellyfin.webos') || Data.litefin();
     for (var i = 0; i < apps.length; i++) if (/^(plex$|com\.plexapp\.|com\.beb\.plxnative)/i.test(apps[i].id) || /^plex/i.test(apps[i].title)) return apps[i];
     return null;
   }
@@ -782,23 +789,26 @@
   function tabItems() {
     if (st.tab === 0) return channelItems();
     if (st.tab === 1) { stremioRefresh(false); mediaRefresh(false); return recentItems(); }
-    return Data.picks(TAB_KIND[st.tab]);
+    var picked = Data.picks(TAB_KIND[st.tab]);
+    return picked.length ? picked : setupItems();
   }
 
-  function cardSig(p) { return [p.local || '', p.id, p.title, p.thumb || '', p.backdrop || '', p.meta || '', p.service || '', p.pct || ''].join('|'); }
+  var cardsDrawn = '';
+  function cardSig(p) { return [p.local || '', p.id, p.title, p.thumb || '', p.backdrop || '', p.meta || '', p.service || '', p.pct || '', p.local ? '' : Data.poster(p)].join('|'); }
 
   function cardBackdrop(p) {
     if (p.local) return p.thumb || '';
-    return Data.image(p.backdrop, 'w300');
+    return Data.image(p.backdrop, Prefs.blur() === 3 ? 'w1280' : 'w300');
   }
 
   function renderCards() {
     var list = tabItems();
     var holder = $('cards');
     setClass(body, 'no-picks', !list.length);
-    var same = list.length === cards.length;
-    for (var i = 0; same && i < list.length; i++) same = cardSig(list[i]) === cardSig(cards[i]);
-    if (same && holder.children.length === list.length) return;
+    // Compared with what was drawn, not with what the old list would say now (the ratings switched on change the same pick's poster).
+    var sigs = list.map(cardSig).join('\n');
+    if (sigs === cardsDrawn && holder.children.length === list.length && cards.length === list.length) return;
+    cardsDrawn = sigs;
     cards = list;
     holder.innerHTML = '';
     cardShift = 0;
@@ -814,7 +824,8 @@
         else {
           if (p.local === 'plus') setClass(img, 'plus', true);
           else img.style.backgroundColor = p.color || '#5B5F6B';
-          el('div', 'word', img, p.local === 'plus' ? '+' : p.title);
+          if (p.icon) sym(p.icon, img).className += ' cardsym';
+          else el('div', 'word', img, p.local === 'plus' ? '+' : p.title);
         }
         if (p.pct) el('div', 'bar', el('div', 'progress', card)).style.width = p.pct + '%';   // how far a title is (Stremio)
         el('div', 'name', card, p.title);
@@ -822,7 +833,10 @@
         hover(card, Z.CARDS, c);
         continue;
       }
-      img.style.backgroundImage = 'url(' + Data.image(p.backdrop, c === 0 ? 'w1280' : 'w780') + ')';
+      // The wide card has the photo; the tall ones the poster, which is their shape (the photo cropped, without one).
+      var art = c === 0 ? '' : Data.poster(p);
+      img.style.backgroundImage = 'url(' + (art || Data.image(p.backdrop, c === 0 ? 'w1280' : 'w780')) + ')';
+      if (Data.rated(art)) ratedPoster(img, p, art);
       el('div', 'name', card, p.title);
       // The wide card says everything; the others say what it is and where to watch it.
       var meta = c === 0 ? p.meta : (p.kind === 'tv' ? tr('Série', 'Series', 'Serie') : tr('Filme', 'Movie', 'Película')) + (p.service ? ' · ' + p.service : '');
@@ -834,6 +848,18 @@
     bgShown = list.length ? list[0] : null;
     backdrop(bgFor(list.length ? cardBackdrop(list[0]) : ''));
     updateFocus();
+  }
+
+  /** RPDB's poster, bottom-aligned so the strip with its scores is never cropped; where it doesn't load, TMDB's as before. */
+  function ratedPoster(node, p, art) {
+    node.style.backgroundPosition = '50% 100%';
+    var probeImg = new Image();
+    probeImg.onerror = function () {
+      Data.posterFailed(art);
+      node.style.backgroundPosition = '';
+      node.style.backgroundImage = 'url(' + (Data.poster(p) || Data.image(p.backdrop, 'w780')) + ')';
+    };
+    probeImg.src = art;
   }
 
   var bgUrl = null, bgFront = 'bgA', bgTimer = 0;
@@ -851,7 +877,10 @@
     var img = new Image();
     img.onload = function () {
       if (bgUrl !== url) return;
-      var canvas = $(next), ctx = canvas.getContext('2d');
+      var canvas = $(next), b = Prefs.blur();
+      canvas.width = b === 3 ? Math.min(1280, img.width) : 96 >> b;   // the smaller it is drawn, the softer it looks stretched
+      canvas.height = Math.round(canvas.width * 9 / 16);
+      var ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       setClass(canvas, 'on', true);
       setClass($(bgFront), 'on', false);
@@ -935,8 +964,9 @@
     var d = $('drawer');
     d.innerHTML = '';
     drawerItems = [];
-    for (var i = 0; i < inputs.length; i++) {
-      var x = inputs[i];
+    var shown = orderedInputs();
+    for (var i = 0; i < shown.length; i++) {
+      var x = shown[i];
       drawerItems.push({label: inputLabel(x), symbol: x.key === 'live' ? x.symbol : inputKind(x.id)[2] || x.symbol, off: !x.connected, run: launcher(x.id, inputLabel(x))});
     }
     drawerInputs = drawerItems.length;
@@ -953,7 +983,8 @@
     if (!Prefs.kids()) drawerItems.push({label: tr('Painel rápido', 'Quick panel', 'Panel rápido'), symbol: 'sparkles', run: function () { openTiles('quick'); }});
     drawerItems.push({label: tr('Todos os Apps', 'All Apps', 'Todas las apps'), symbol: 'apps', run: openApps});
     drawerItems.push({label: tr('Ajustes do Início', 'Home Settings', 'Ajustes de inicio'), symbol: 'settings', run: openSettings});
-    drawerItems.push({label: tr('Ajustes da TV', 'TV Settings', 'Ajustes del TV'), symbol: 'tv_settings', run: tvSettings});
+    if (TV.canOpenHub) drawerItems.push({label: 'Smart Hub', symbol: 'home', run: function () { TV.smartHub(function (ok) { if (!ok) toast(tr('Não deu para abrir ', "Couldn't open ", 'No se pudo abrir ') + 'Smart Hub'); }); }});
+    if (TV.canOpenSettings) drawerItems.push({label: tr('Ajustes da TV', 'TV Settings', 'Ajustes del TV'), symbol: 'tv_settings', run: tvSettings});
     var n = drawerItems.length, gap = 18, groupGap = 56, groups = drawerInputs > 0 && drawerInputs < n ? 2 : 1;
     var tw = Math.min(230, (1760 - Math.max(0, n - groups) * gap - (groups - 1) * groupGap) / Math.max(1, n));
     var xPos = 80;
@@ -1199,6 +1230,9 @@
       rows.push({label: tr('Aba inicial', 'Start tab', 'Pestaña de inicio'), value: Prefs.startTab() === 'last' ? tr('A última usada', 'The last used', 'La última usada') : tabNames()[Prefs.startTab()],
         step: function (d) { cycle('startTab', [0, 1, 2, 3, 4, 'last'], Prefs.startTab(), d); }});
       rows.push({label: tr('Prateleira', 'Shelf', 'Estante'), value: '›', step: function (d) { if (d >= 0) openShelfEdit(); }});
+      if (TV.name === 'webos') rows.push({label: tr('Voltar ao FreeTV ao fechar uma app', 'Back to FreeTV when an app closes', 'Volver a FreeTV al cerrar una app'), toggle: returnOn(), step: returnStep});
+      if (TV.canReturnHome) rows.push({label: tr('O botão Home volta ao FreeTV', 'The Home button comes back to FreeTV', 'El botón Home vuelve a FreeTV'), toggle: homeReturns(), step: function () { Prefs.set('homeReturns', !homeReturns()); TV.returnHome(homeReturns()); }});
+      rows.push({label: tr('Abrir com a gaveta', 'Open on the drawer', 'Abrir con el cajón'), toggle: Prefs.opt('drawerFirst', false) === true, step: function () { Prefs.set('drawerFirst', Prefs.opt('drawerFirst', false) !== true); }});
       if (TV.name === 'webos') rows.push({label: tr('Atualizar a lista de apps', 'Refresh the list of apps', 'Actualizar la lista de apps'), value: '›', step: function (d) { if (d >= 0) refreshApps(); }});
       rows.push({label: tr('Abas', 'Tabs', 'Pestañas'), value: '›', step: function (d) { if (d >= 0) openInfo('tabs'); }});
       rows.push({label: tr('Perfis', 'Profiles', 'Perfiles'), value: profileName(profileNow()), step: function (d) { if (d >= 0) openInfo('profiles'); }});
@@ -1221,6 +1255,8 @@
       rows.push({label: tr('Relógio no protetor de tela', 'Clock on the screensaver', 'Reloj en el salvapantallas'), toggle: Prefs.opt('saverClock', true) !== false,
         step: function () { Prefs.set('saverClock', Prefs.opt('saverClock', true) === false); }});
       if (Data.saver() === 'immich') rows.push({label: tr('Álbum do Immich', 'Immich album', 'Álbum de Immich'), value: Prefs.opt('immichUrl', '') ? '✓' : '›', step: function (d) { if (d >= 0) askImmich(); }});
+      rows.push({label: tr('OK no protetor de tela abre o título', 'OK on the screensaver opens the title', 'OK en el salvapantallas abre el título'), toggle: Prefs.opt('saverWatch', false) === true,
+        step: function () { Prefs.set('saverWatch', Prefs.opt('saverWatch', false) !== true); }});
       rows.push({label: tr('Clima no protetor de tela', 'Weather on the screensaver', 'Tiempo en el salvapantallas'), toggle: Prefs.opt('saverWeather', true) !== false,
         step: function () { Prefs.set('saverWeather', Prefs.opt('saverWeather', true) === false); }});
       rows.push({label: tr('Mais suave à noite', 'Dimmer at night', 'Más tenue de noche'), toggle: Prefs.opt('saverDim', true) !== false,
@@ -1249,6 +1285,10 @@
       if (Prefs.wallpaper() === 'url') rows.push({label: tr('   endereço da foto', '   picture address', '   dirección de la foto'), value: '›', step: function (d) { if (d >= 0) askWall(); }});
       if (Prefs.wallpaper() === 'places' || /^(both|places)$/.test(Data.saver())) rows.push({label: tr('Paisagens de', 'Landscapes of', 'Paisajes de'), value: regionName(Prefs.opt('placesRegion', 'all')),
         step: function (d) { cycle('placesRegion', ['all', 'andalucia', 'spain', 'lithuania'], Prefs.opt('placesRegion', 'all'), d); refreshBackdrop(); }});
+      rows.push({label: tr('Desfoque do fundo', 'Background blur', 'Desenfoque del fondo'), value: [tr('Pouco', 'Low', 'Poco'), tr('Médio', 'Medium', 'Medio'), tr('Muito', 'High', 'Mucho'), tr('Nenhum', 'None', 'Ninguno')][Prefs.blur()],
+        step: function (d) { Prefs.set('blur', (Prefs.blur() + (d || 1) + 4) % 4); refreshBackdrop(); }});
+      rows.push({label: tr('Escurecer a tela', 'Dim the picture', 'Atenuar la pantalla'), value: dimName(), step: function (d) { cycle('dim', ['off', 'low', 'medium', 'high', 'auto'], Prefs.opt('dim', 'off'), d); applyDim(); }});
+      rows.push({label: tr('Moldura grossa no foco', 'Thick frame on the focus', 'Marco grueso en el foco'), toggle: Prefs.opt('thickFocus', false) === true, step: function () { Prefs.set('thickFocus', Prefs.opt('thickFocus', false) !== true); applyLook(); }});
       var pf = Prefs.opt('perf', 'auto');
       rows.push({label: tr('Fluidez', 'Smoothness', 'Fluidez'), value: pf === 'smooth' ? tr('Máxima (sem vidro)', 'Smooth (no glass)', 'Máxima (sin cristal)') : pf === 'pretty' ? tr('Bonita (todo o vidro)', 'Pretty (all the glass)', 'Bonita (todo el cristal)')
         : pf === 'balanced' ? tr('Equilibrada', 'Balanced', 'Equilibrada') : tr('Automática', 'Automatic', 'Automática') + (Prefs.opt('perfAuto', 'balanced') === 'smooth' ? ' · ' + tr('fluida', 'smooth', 'fluida') : ''),
@@ -1298,12 +1338,13 @@
       rows.push({label: tr('Previsão completa', 'Full forecast', 'Previsión completa'), value: '›', step: function (d) { if (d >= 0) openInfo('weather'); }});
       rows.push({label: tr('Widget do clima', 'Weather widget', 'Widget del clima'), toggle: Prefs.weather(),
         step: function () { Prefs.set('weather', !Prefs.weather()); renderPanels(); }});
+      rows.push({label: tr('Cidade', 'City', 'Ciudad'), value: Data.city || '›', step: function (d) { if (d >= 0) askCity(); }});
       rows.push({label: tr('Temperatura', 'Temperature', 'Temperatura'), value: unit === 'C' ? '°C' : unit === 'F' ? '°F' : auto,
         step: function (d) { cycle('temperature', ['auto', 'C', 'F'], unit, d); renderPanels(); }});
       rows.push({label: tr('Widget de cotações', 'Quotes widget', 'Widget de cotizaciones'), toggle: Prefs.quotes(),
         step: function () { Prefs.set('quotes', !Prefs.quotes()); Data.settingsChanged(); }});
       var cnames = ['Bitcoin', 'Ethereum', 'Solana', tr('Dólar', 'Dollar', 'Dólar')];
-      var count = Data.currency === 'BRL' ? 4 : 3;
+      var count = Data.dollarRow() ? 4 : 3;
       var shown = [];
       for (var c = 0; c < count; c++) shown.push(c);
       shown.push(4, 5, 6);   // XRP, then the iShares S&P 500 and NASDAQ 100 (dollars)
@@ -1332,6 +1373,14 @@
         rows.push({label: tr('Repositórios extra', 'Extra repositories', 'Repositorios extra'), value: String((Prefs.opt('repos', []) || []).length), step: function (d) { if (d >= 0) openInfo('repos'); }});
       }
       rows.push({label: tr('Entradas HDMI', 'HDMI inputs', 'Entradas HDMI'), value: '›', step: function (d) { if (d >= 0) openInfo('inputs'); }});
+      if (inputs.length > 1) {
+        var bi = inputKeys().indexOf(Prefs.opt('boxInput', 'live')) >= 0 ? Prefs.opt('boxInput', 'live') : 'live', bt = boxTV();
+        rows.push({label: tr('O botão de TV abre', 'The TV button opens', 'El botón de tele abre'), value: bt ? inputLabel(bt) : '›', step: function (d) { cycle('boxInput', inputKeys(), bi, d); renderTop(); }});
+      }
+      if (TV.name === 'android') {
+        rows.push({label: tr('Opções do Android TV (botões, energia, cópias…)', 'Android TV options (buttons, power, backups…)', 'Opciones de Android TV (botones, encendido, copias…)'), value: '›', step: function (d) { if (d >= 0 && !TV.openOptions()) toast(tr('Só na app instalada', 'Only in the installed app', 'Solo en la app instalada')); }});
+        rows.push({label: tr('Usar o visual clássico', 'Use the classic look', 'Usar el aspecto clásico'), value: '›', step: function (d) { if (d >= 0) askClassic(); }});
+      }
       rows.push({label: tr('Apps recentes na gaveta', 'Recent apps in the drawer', 'Apps recientes en el cajón'), toggle: Prefs.opt('drawerRecent', true) !== false,
         step: function () { Prefs.set('drawerRecent', Prefs.opt('drawerRecent', true) === false); renderDrawer(); }});
     } else if (settingsCat === 'remote') {
@@ -1401,7 +1450,8 @@
         }});
       }
       if (window.HomeExtras) rows = rows.concat(window.HomeExtras.rows());   // Developer Mode renewal, Home button
-      rows.push({label: tr('Ajustes da TV', 'TV Settings', 'Ajustes del TV'), value: '›', step: function (d) { if (d >= 0) tvSettings(); }});
+      rows.push({label: tr('Sobre esta TV', 'About this TV', 'Acerca de esta tele'), value: '›', step: function (d) { if (d >= 0) openInfo('about', {}); }});
+      if (TV.canOpenSettings) rows.push({label: tr('Ajustes da TV', 'TV Settings', 'Ajustes del TV'), value: '›', step: function (d) { if (d >= 0) tvSettings(); }});
     }
     return rows;
   }
@@ -1413,6 +1463,9 @@
 
   var rowsNow = [];
 
+  /** A label that starts with three spaces belongs to the row above it: drawn further in. */
+  function under(r) { return /^ {3}/.test(r.label) ? ' under' : ''; }
+
   function renderSettings() {
     var box = $('settings').firstChild;
     box.innerHTML = '';
@@ -1423,7 +1476,7 @@
     rowsNow = settingRows();
     list.style.height = Math.min(rowsNow.length, 7) * 78 + 'px';
     for (var i = 0; i < rowsNow.length; i++) {
-      var r = rowsNow[i], row = el('div', 'row' + (r.dim ? ' dim' : '') + (r.icon ? ' hasico' : ''), holder, r.label);
+      var r = rowsNow[i], row = el('div', 'row' + under(r) + (r.dim ? ' dim' : '') + (r.icon ? ' hasico' : ''), holder, r.label);
       if (r.icon) sym(r.icon, row).className += ' ico';
       if (r.toggle !== undefined) setClass(el('div', 'toggle', row), 'on', r.toggle);
       else {
@@ -1529,7 +1582,7 @@
 
   /** One call to the store service on this TV (store-service/, packed with this app): it installs through the TV's own Developer Mode. */
   function svcCall(method, payload, done) {
-    var bridge = null, over = false, timer = setTimeout(function () { finish(null); }, method === 'status' || method === 'channels' || method === 'stremioList' || method === 'stremioLogin' || method === 'companionStart' || method === 'stremioOpen' || method === 'githubApps' || method === 'githubAdd' || method === 'rootRun' || method === 'updateCheck' || method === 'updateInstall' ? 70000 : method === 'remove' ? 130000 : 20000);
+    var bridge = null, over = false, timer = setTimeout(function () { finish(null); }, method === 'status' || method === 'channels' || method === 'stremioList' || method === 'stremioLogin' || method === 'companionStart' || method === 'stremioOpen' || method === 'githubApps' || method === 'githubAdd' || method === 'rootRun' || method === 'updateCheck' || method === 'updateInstall' || method === 'jellyfinLibrary' ? 70000 : method === 'returnWatch' ? 100000 : method === 'remove' ? 130000 : 20000);
     function finish(r) {
       if (over) return;
       over = true;
@@ -2908,10 +2961,27 @@
     });
     rows.push({label: tr('Animação e anime', 'Animation and anime', 'Animación y anime'), toggle: Data.animation(),
       step: function () { Data.setAnimation(!Data.animation()); }});
+    rows.push({label: tr('Só para crianças', 'Only for children', 'Solo aptas para niños'), toggle: Prefs.kidsPicks(), step: function () { Data.setKidsPicks(!Prefs.kidsPicks()); }});
+    rows.push({label: tr('Chave do TMDB', 'TMDB key', 'Clave de TMDB'), value: keyText('tmdb'), plain: true, step: function (d) { if (d >= 0) askKey('tmdb'); }});
+    if (!Data.hasKey()) rows.push({label: tr('Séries sem chave (TVmaze)', 'Shows without a key (TVmaze)', 'Series sin clave (TVmaze)'), toggle: Prefs.keylessPicks(), step: function () { setKeyless(!Prefs.keylessPicks()); }});
+    if (openChoices().length > 1) rows.push({label: tr('Abrir em', 'Open them in', 'Abrirlas en'), value: openChoiceName(openChoice()), step: function (d) { cycle('openPicks', openChoices(), openChoice(), d); Data.keyChanged(); }});
+    rows.push({label: tr('Notas nos cartazes (IMDb…)', 'Ratings on the posters (IMDb…)', 'Notas en los carteles (IMDb…)'), value: ratingName(Prefs.rpdbStyle()), step: function (d) {
+      var styles = ['off', 'bar', 'blocks', 'rounded', 'boxes'].concat(Prefs.rpdbKey() ? ['custom'] : []);
+      cycle('rpdbStyle', styles, Prefs.rpdbStyle(), d);
+      Data.rpdbChanged();
+    }});
+    rows.push({label: tr('   sua chave do RPDB (opcional)', '   your RPDB key (optional)', '   tu clave de RPDB (opcional)'), value: keyText('rpdb'), plain: true, step: function (d) { if (d >= 0) askKey('rpdb'); }});
+    rows.push({label: 'Trakt', value: traktText(), plain: true, step: function (d) { if (d >= 0) openInfo('trakt'); }});
+    if (Data.services().some(function (s) { return TV.takesTitle(s.key); })) rows.push({label: tr('Watchmode: abrir na página do título', 'Watchmode: open on the title\'s page', 'Watchmode: abrir en la ficha del título'), value: keyText('watchmode'), plain: true, step: function (d) { if (d >= 0) askKey('watchmode'); }});
     var counts = [6, 9, 12, 18], n = Data.pickCount();
     rows.push({label: tr('Quantas mostrar', 'How many to show', 'Cuántas mostrar'), value: String(n),
       step: function (d) { Data.setPickCount(counts[(counts.indexOf(n) + (d || 1) + counts.length * 2) % counts.length]); }});
     return rows;
+  }
+
+  function ratingName(s) {
+    return {off: tr('Sem notas', 'No ratings', 'Sin notas'), bar: tr('Faixa escura', 'Dark bar', 'Franja oscura'), blocks: tr('Blocos', 'Blocks', 'Bloques'), rounded: tr('Blocos redondos', 'Rounded blocks', 'Bloques redondeados'),
+      boxes: tr('Caixas', 'Boxes', 'Cajas'), custom: tr('Minha chave', 'My key', 'Mi clave')}[s];
   }
 
   var suggestNow = [];
@@ -2929,13 +2999,12 @@
     suggestNow = suggestRows();
     list.style.height = Math.min(suggestNow.length, 7) * 78 + 'px';
     for (var i = 0; i < suggestNow.length; i++) {
-      var r = suggestNow[i], row = el('div', 'row', holder, r.label);
+      var r = suggestNow[i], row = el('div', 'row' + under(r), holder, r.label);
       if (r.toggle !== undefined) setClass(el('div', 'toggle', row), 'on', r.toggle);
       else {
         var v = el('span', 'value', row);
-        el('span', 'chev', v, '‹');
-        v.appendChild(document.createTextNode(r.value));
-        el('span', 'chev', v, '›');
+        if (r.plain) v.textContent = r.value;
+        else { el('span', 'chev', v, '‹'); v.appendChild(document.createTextNode(r.value)); el('span', 'chev', v, '›'); }
       }
       hover(row, Z.SUGG, i);
     }
@@ -2945,6 +3014,7 @@
 
   function openSuggest() {
     setClass($('settings'), 'open', false);
+    setClass($('infosheet'), 'open', false);
     st.zone = Z.SUGG;
     st.sug = 0;
     renderSuggest();
@@ -3021,8 +3091,9 @@
 
   // MARK: - Opening things
 
-  function launcher(id, name) {
+  function launcher(id, name, params) {
     return function () {
+      lookingUp = '';
       if (kidsOver && Prefs.kids()) { checkKidsLimit(); toast(tr('Acabou o tempo de TV', 'TV time is over', 'Se acabó el tiempo de tele')); return; }
       if (id === 'freetv.store' && TV.name === 'android') { openInfo('astore'); return; }   // Android TV: its own Store (INFO.astore)
       if (id === 'freetv.store') { openCommunity(true); return; }
@@ -3037,7 +3108,8 @@
       if (id.indexOf('com.gathin.') !== 0 && id !== 'com.local.nativehome') remember('app:' + id, name || id);
       // Stremio Origin 1.0.0 does not keep LG's screensaver away from its videos (and dies when covered): a small guard does, while it plays.
       if (id === STREMIO_APP && TV.name === 'webos' && Prefs.opt('stremioAwake', true) !== false && TV.canHoldScreen()) svcCall('guardStart', {key: TV.screenKey()}, function () {});
-      TV.launch(id, null, function (ok) {
+      if (returnOn() && !/^com\.(webos|palm)\./.test(id)) svcCall('returnWatch', {appId: id, clientKey: Prefs.opt('returnKey', '')}, function () {});
+      TV.launch(id, params || null, function (ok) {
         if (!ok) toast(tr('Não deu para abrir ', "Couldn't open ", 'No se pudo abrir ') + (name || id));
       });
     };
@@ -3332,6 +3404,9 @@
     if (p.local === 'channel') openChannel(p.chan);
     else if (p.local === 'app') launcher(p.app.id, p.title)();
     else if (p.local === 'stremio' && /^tt\d{5,10}$/.test(p.sid || '')) stremioOpen(p.stype === 'series' ? 'series' : 'movie', p.sid, function () { launcher(p.app.id, p.app.title)(); });   // its own page in Stremio Claude
+    else if (p.local === 'setup') askSetup();
+    else if (p.local === 'watching') { if (!TV.openWatching(p.key)) toast(tr('Não deu para abrir ', "Couldn't open ", 'No se pudo abrir ') + p.title); }
+    else if (p.local === 'media' && /litefin/i.test(p.app.id + p.app.title)) launcher(p.app.id, p.app.title, {itemId: p.id.replace(/^\w+:/, ''), title: p.title, play: true})();
     else if (p.local === 'stremio' || p.local === 'media') launcher(p.app.id, p.app.title)();   // Stremio Origin has no address for one title: it opens, and it knows where you were
     else if (p.local === 'plus') openAddChannel();
   }
@@ -3574,7 +3649,7 @@
     switch (st.zone) {
       case Z.TOP:
         if (st.top < TABS) return;
-        if (st.top === TABS) { var live = liveTV(); if (live) launcher(live.id, tr('TV aberta', 'Live TV', 'TV en vivo'))(); }
+        if (st.top === TABS) { var live = boxTV(); if (live) launcher(live.id, inputLabel(live))(); }
         else if (st.top === TABS + 1) { st.zone = Z.SHELF; openDrawer(); st.drawer = 1 < drawerInputs ? 1 : 0; updateFocus(); }
         else if (st.top === TABS + 3) openInfo('memory');
         else openSettings();
@@ -3582,9 +3657,7 @@
       case Z.CARDS:
         var p = cards[st.card];
         if (p && p.local) { openLocal(p); return; }
-        if (p && pickStremio() && p.kind) { openInStremio(p); return; }
-        var app = p && Data.appFor(p.app);
-        if (app) launcher(app.id, app.title)();
+        openPick(p);
         return;
       case Z.SHELF:
         if (grabbed >= 0) { drop(); return; }
@@ -3848,7 +3921,7 @@
     if (night !== bootNight) { bootNight = night; try { localStorage.setItem('fmtv.boot', JSON.stringify({night: night, oled: Prefs.opt('look', '') === 'oled'})); } catch (e) {} }
   }
 
-  var saverOn = false, idleAt = Date.now(), saverIndex = 0, saverSeq = 0, saverTimer = 0, SAVER_AFTER = 2 * 60000;
+  var saverPick = null, saverOn = false, idleAt = Date.now(), saverIndex = 0, saverSeq = 0, saverTimer = 0, SAVER_AFTER = 2 * 60000;
 
   // Photos from the web for the screensaver: {web, title, credit}. Fetched once a day (Immich: every hour), kept between starts.
   function saverWeb(mode, done) {
@@ -3898,7 +3971,8 @@
   var screenOffTimer = 0, screenIsOff = false;
 
   function showSaver() {
-    var mode = Data.saver(), photos = /^(places|potd|apod|immich|clock)$/.test(mode) ? [] : Data.showcase().filter(function (p) { return p.backdrop && Data.appFor(p.app); });
+    var mode = Data.saver(), photos = /^(places|potd|apod|immich|clock)$/.test(mode) ? [] : Data.showcase().filter(function (p) { return p.backdrop && (p.source === 'jellyfin' || Data.appFor(p.app)); });
+    saverPick = null;
     if (/^(potd|apod|immich)$/.test(mode)) {
       saverWeb(mode, function (items) {
         for (var w = items.length - 1; w > 0; w--) { var r = Math.floor(Math.random() * (w + 1)), x = items[w]; items[w] = items[r]; items[r] = x; }
@@ -3933,7 +4007,7 @@
       sym(Data.symbol(wx.code, wx.isDay), wl);
       wl.appendChild(document.createTextNode(Data.degrees(wx.temp) + '  ' + Data.condition(wx.code, wx.isDay)));
     }
-    el('div', 'title', clock);
+    var titleLine = el('div', 'title', clock), okLine = el('div', 'okhint', clock);
     var credit = el('div', 'credit', s);
     tickSaverClock(clock);   // the clock is there at once, even while the first photo is still coming
     var front = a;
@@ -3951,7 +4025,9 @@
           if (!ok) { saverTimer = setTimeout(next, 1000); return; }
           back.style.backgroundImage = 'url(' + im.src + ')';
           back.style.webkitTransform = back.style.transform = 'scale(1.0)';
-          clock.lastChild.textContent = p.web ? p.title : p.place[1];
+          titleLine.textContent = p.web ? p.title : p.place[1];
+          okLine.textContent = '';
+          saverPick = null;
           credit.textContent = p.web ? p.credit : '© ' + p.place[2] + ' · ' + p.place[3] + ' · Wikimedia Commons';   // as CC BY asks
           setTimeout(function () {
             setClass(back, 'on', true);
@@ -3971,7 +4047,9 @@
         credit.textContent = '';
         back.style.backgroundImage = 'url(' + Data.image(p.backdrop, 'original') + ')';
         back.style.webkitTransform = back.style.transform = 'scale(1.0)';
-        clock.lastChild.textContent = p.title;
+        titleLine.textContent = p.title;
+        saverPick = Prefs.opt('saverWatch', false) === true && canOpenPick(p) ? p : null;
+        okLine.textContent = saverPick ? tr('OK para ver · outro botão fecha', 'OK to watch · any other button closes', 'OK para verlo · otro botón cierra') : '';
         setTimeout(function () {
           setClass(back, 'on', true);
           setClass(front, 'on', false);
@@ -4019,9 +4097,9 @@
     setClass($('saver'), 'on', false);
   }
 
-  function poke() {
+  function poke(ok) {
     idleAt = Date.now();
-    if (saverOn) { hideSaver(); return true; }
+    if (saverOn) { var watched = ok ? saverPick : null; hideSaver(); if (watched && !Prefs.kids()) openPick(watched); return true; }
     return false;
   }
 
@@ -4350,6 +4428,8 @@
     if (it.f === 'name') { saveName(v); toast(tr('Nome: ', 'Name: ', 'Nombre: ') + Prefs.opt('name', '')); }
     else if (it.f === 'note') { Prefs.set('notes', notes().concat([{t: v.slice(0, 140), at: null}]).slice(-12)); toast(tr('Nota guardada', 'Note saved', 'Nota guardada')); }
     else if (it.f === 'news' && /^https:\/\//.test(v)) { Prefs.set('newsUrl', v.slice(0, 300)); newsAt = 0; toast(tr('Notícias atualizadas', 'News feed set', 'Noticias actualizadas')); }
+    else if (it.f === 'city') askCity(trim(v).slice(0, 60));
+    else if (/^(tmdb|trakt|watchmode)$/.test(it.f)) keepKey(it.f, v);
     comp.sent++;
   }
 
@@ -4439,7 +4519,7 @@
 
   /** Does OK on a pick open Stremio Origin (the person's choice, and the app is on this TV)? */
   /** Explore, Films and Series open in Stremio Claude whenever it is on the TV (holding OK still offers the service that has the title). */
-  function pickStremio() { return !!findApp(STREMIO_APP); }
+  function pickStremio() { return openChoice() === 'apps' && !!findApp(STREMIO_APP); }
 
   /** Stremio Origin cannot be opened on one title (it reads no address), so it opens with the title in front of the person to look for. */
   function openInStremio(p) {
@@ -4473,7 +4553,7 @@
 
   /** FreeTV's own TMDB key (a personal build has one), given once to Stremio Claude on this TV: its titles and plots in the TV's language. */
   function stremioShareKey() {
-    var k = String((window.CONFIG && CONFIG.tmdbKey) || '').trim();
+    var k = Prefs.tmdbKey();
     if (TV.name !== 'webos' || !k || Prefs.opt('stremioKeyShared', false) === true || !findApp(STREMIO_APP)) return;
     svcCall('stremioKey', {key: k}, function (r) { if (r && r.returnValue) Prefs.set('stremioKeyShared', true); });
   }
@@ -4481,8 +4561,11 @@
   /** Hold OK on a pick. */
   function openPickMenu(p) {
     var app = p.app && Data.appFor(p.app), buttons = [], sa = findApp(STREMIO_APP);
-    if (app) buttons.push({label: tr('Abrir ', 'Open ', 'Abrir ') + app.title, run: launcher(app.id, app.title)});
-    if (sa) buttons.push({label: tr('Abrir no Stremio Claude', 'Open in Stremio Claude', 'Abrir en Stremio Claude'), run: function () { openInStremio(p); }});
+    if (app) buttons.push({label: tr('Abrir ', 'Open ', 'Abrir ') + app.title, run: function () { openInService(p); }});
+    var nv = p.source === 'tvmaze' ? null : nuvio(), lf = p.source === 'tvmaze' ? null : Data.litefin();
+    if (nv) buttons.push({label: tr('Abrir no Nuvio', 'Open in Nuvio', 'Abrir en Nuvio'), run: launcher(nv.id, nv.title, openerParams('nuvio', p))});
+    if (lf) buttons.push({label: tr('Abrir no Litefin', 'Open in Litefin', 'Abrir en Litefin'), run: launcher(lf.id, lf.title, openerParams('litefin', p))});
+    if (sa && p.source !== 'tvmaze') buttons.push({label: tr('Abrir no Stremio Claude', 'Open in Stremio Claude', 'Abrir en Stremio Claude'), run: function () { openInStremio(p); }});
     buttons.push({label: wlHas(p) ? tr('Tirar da minha lista', 'Take off my list', 'Quitar de mi lista') : tr('Pôr na minha lista', 'Put on my list', 'Añadir a mi lista'), run: function () { wlToggle(p); }});
     buttons.push({label: tr('Ver a minha lista', 'See my list', 'Ver mi lista'), run: function () { openInfo('watchlist'); }});
     buttons.push({label: cancelText()});
@@ -4626,11 +4709,279 @@
     });
   }
 
+  var info = {kind: '', arg: null, rows: [], index: 0, back: null};
+  var INFO = {};   // kind → function (arg): {title, icon, build(box), rows, hint, visible, back}
+
+  // MARK: - 2.22: the picks set up on the TV itself: a TMDB key, shows without one (TVmaze), Trakt, posters with ratings, where a pick opens
+
+  function hasNoPicks() { return !Data.hasKey() && !Prefs.keylessPicks(); }
+
+  /** What the three picks tabs show while there is nothing to pick from: a card that says why, and opens the way out. */
+  function setupItems() {
+    var kind = TAB_KIND[st.tab];
+    if (hasNoPicks()) return [{local: 'setup', id: 'setup', title: tr('Ligar as sugestões', 'Turn the picks on', 'Activar las sugerencias'), icon: 'sparkles',
+      meta: tr('OK para escolher', 'OK to choose', 'OK para elegir')}];
+    if (!Data.hasKey() && kind === 'movie') return [{local: 'setup', id: 'setup-movies', title: tr('Só séries sem chave', 'Shows only, without a key', 'Sin clave, solo series'), icon: 'sparkles',
+      meta: tr('OK para pôr uma chave', 'OK to add a key', 'OK para poner una clave')}];
+    if (Data.busy()) return [{local: 'hint', id: 'wait', title: tr('Procurando sugestões…', 'Looking for picks…', 'Buscando sugerencias…'), icon: 'sync', meta: tr('Pode levar um minuto', 'This can take a minute', 'Puede tardar un minuto')}];
+    if (Data.recsError()) return [{local: 'setup', id: 'failed', title: tr('Sem sugestões agora', 'No picks right now', 'Ahora no hay sugerencias'), icon: 'sync',
+      meta: /rejected/.test(Data.recsError()) ? tr('O TMDB recusou a chave · OK', 'TMDB refused the key · OK', 'TMDB rechazó la clave · OK') : tr('Volta a tentar em 10 min', 'Trying again in 10 min', 'Se reintenta en 10 min')}];
+    return [];
+  }
+
+  function askSetup() {
+    var b = [];
+    if (!Prefs.keylessPicks()) b.push({label: tr('Séries populares, sem chave (TVmaze)', 'Popular shows, no key (TVmaze)', 'Series populares, sin clave (TVmaze)'), run: function () { setKeyless(true); }});
+    b.push({label: tr('Escrever uma chave do TMDB', 'Type a TMDB key', 'Escribir una clave de TMDB'), run: function () { askKey('tmdb'); }});
+    if (TV.name === 'webos') b.push({label: tr('Mandar a chave pelo celular', 'Send the key from your phone', 'Mandar la clave desde el móvil'), run: function () { openInfo('companion'); }});
+    b.push({label: cancelText()});
+    showDialog.icon = 'sparkles';
+    showDialog(tr('Sugestões de filmes e séries', 'Film and series picks', 'Sugerencias de cine y series'), [{text: tr(
+      'Com uma chave gratuita do TMDB (themoviedb.org → Ajustes → API) aparecem filmes e séries dos seus serviços. Sem chave, só séries com episódios novos.',
+      'With a free TMDB key (themoviedb.org → Settings → API) you get films and series from your services. Without one, only shows with new episodes.',
+      'Con una clave gratuita de TMDB (themoviedb.org → Ajustes → API) salen películas y series de tus servicios. Sin clave, solo series con episodios nuevos.')}], b, 0);
+  }
+
+  function setKeyless(on) {
+    Prefs.set('keylessPicks', on);
+    Data.keyChanged();
+    if (on) toast(tr('Procurando séries nos seus serviços…', 'Looking for shows on your services…', 'Buscando series en tus servicios…'));
+  }
+
+  var KEYS = {
+    tmdb: {pref: 'tmdbKey', name: 'TMDB', get: function () { return Prefs.tmdbKey(); }, check: Data.checkKey, changed: Data.keyChanged, where: 'themoviedb.org/settings/api'},
+    watchmode: {pref: 'watchmodeKey', name: 'Watchmode', get: function () { return Prefs.watchmodeKey(); }, check: Data.checkWatchmodeKey, changed: Data.keyChanged, where: 'api.watchmode.com'},
+    rpdb: {pref: 'rpdbKey', name: 'RPDB', get: function () { return Prefs.rpdbKey(); }, check: Data.checkRpdbKey, changed: Data.rpdbChanged, where: 'ratingposterdb.com'},
+    trakt: {pref: 'traktId', name: 'Trakt', get: function () { return Prefs.traktId(); }, check: function (k, done) { done(null); }, changed: Data.traktChanged, where: 'trakt.tv/oauth/applications'}
+  };
+
+  /** "•••• 1a2b": enough to tell one key from another, never the key. */
+  function keyText(kind) { var k = KEYS[kind].get(); return k ? '•••• ' + k.slice(-4) : tr('Sem chave', 'Not set', 'Sin clave'); }
+
+  /** Kept only when its service says it works (Trakt's is checked by signing in). */
+  function keepKey(kind, text) {
+    var k = KEYS[kind], v = trim(text);
+    if (!v) return;
+    if (!/^[\w.\-]{8,400}$/.test(v)) { toast(tr('Essa chave não parece completa', 'That key does not look complete', 'Esa clave no parece completa')); return; }
+    toast(tr('Conferindo a chave…', 'Checking the key…', 'Comprobando la clave…'));
+    k.check(v, function (err) {
+      if (err) {
+        toast(err.rejected ? k.name + ': ' + tr('chave recusada. Confira e escreva de novo.', 'key refused. Check it and type it again.', 'clave rechazada. Revísala y escríbela otra vez.')
+          : tr('Não deu para conferir a chave: sem conexão', 'Could not check the key: no connection', 'No se pudo comprobar la clave: sin conexión'));
+        return;
+      }
+      Prefs.set(k.pref, v);
+      if (kind === 'rpdb') Prefs.set('rpdbStyle', 'custom');
+      k.changed();
+      toast(k.name + ': ' + tr('chave guardada nesta TV', 'key kept on this TV', 'clave guardada en esta tele'));
+      if (st.zone === Z.SUGG) renderSuggest();
+    });
+  }
+
+  function askKey(kind) {
+    var k = KEYS[kind], typed = Prefs.opt(k.pref, '');
+    if (typed) {
+      showDialog(k.name, [{text: keyText(kind)}], [
+        {label: tr('Escrever outra', 'Type another', 'Escribir otra'), run: function () { typeKey(kind); }},
+        {label: tr('Tirar a chave desta TV', 'Remove the key from this TV', 'Quitar la clave de esta tele'), run: function () { Prefs.set(k.pref, ''); if (kind === 'rpdb') Prefs.set('rpdbStyle', 'off'); if (kind === 'trakt') Trakt.signOut(); k.changed(); toast(k.name + ': ' + tr('chave tirada', 'key removed', 'clave quitada')); }},
+        {label: cancelText()}], 0);
+      return;
+    }
+    typeKey(kind);
+  }
+
+  function typeKey(kind) {
+    var k = KEYS[kind];
+    askText(kind === 'trakt' ? 'Trakt: Client ID' : tr('Chave do ', 'Key for ', 'Clave de ') + k.name, tr('Ela é sua e fica só nesta TV. Gratuita em ', 'It is yours and stays on this TV. Free at ', 'Es tuya y se queda en esta tele. Gratis en ') + k.where
+      + (TV.name === 'webos' ? tr(' · Mais fácil pelo celular: Manutenção → Companion', ' · Easier from your phone: Maintenance → Companion', ' · Más fácil desde el móvil: Mantenimiento → Companion') : ''), '', function (v) { keepKey(kind, v); });
+  }
+
+  /** The weather's city, looked up by name; the person picks which one. */
+  function askCity(text) {
+    if (!text) { askText(tr('Cidade', 'City', 'Ciudad'), tr('Para o clima, o nascer e o pôr do sol.', 'For the weather, the sunrise and the sunset.', 'Para el tiempo, el amanecer y el atardecer.'), '', function (v) { if (trim(v)) askCity(trim(v)); }, tr('Ex.: Recife', 'E.g. Boston', 'Ej.: Sevilla')); return; }
+    toast(tr('Procurando ', 'Looking for ', 'Buscando ') + text + '…');
+    Data.findCity(text.slice(0, 60), function (err, list) {
+      if (err || !list.length) { toast(err ? tr('Sem conexão', 'No connection', 'Sin conexión') : tr('Nenhuma cidade com esse nome', 'No city by that name', 'Ninguna ciudad con ese nombre')); return; }
+      showDialog(tr('Qual delas?', 'Which one?', '¿Cuál?'), [], list.slice(0, 6).map(function (c) {
+        return {label: c.label, run: function () { Data.setPlace(c); checkNight(); renderPanels(); toast(tr('Clima de ', 'Weather for ', 'Tiempo de ') + c.city); if (st.zone === Z.SETTINGS) renderSettings(); }};
+      }).concat([{label: cancelText()}]), 0);
+    });
+  }
+
+  // --- Trakt: a code typed at trakt.tv/activate; it only reads
+
+  function traktText() {
+    if (!Trakt.available()) return tr('Sem configurar', 'Not set up', 'Sin configurar');
+    if (Trakt.code) return Trakt.code;
+    if (Trakt.busy()) return tr('Conectando…', 'Connecting…', 'Conectando…');
+    return Trakt.signedIn() ? Trakt.user() || tr('Sessão iniciada', 'Signed in', 'Sesión iniciada') : tr('Entrar', 'Sign in', 'Iniciar sesión');
+  }
+
+  INFO.trakt = function () {
+    var rows = [];
+    if (!Trakt.available()) rows.push({label: tr('Escrever o Client ID', 'Type the Client ID', 'Escribir el Client ID'), value: '›', run: function () { askKey('trakt'); }});
+    else if (Trakt.signedIn()) rows.push({label: tr('Sair do Trakt', 'Sign out of Trakt', 'Cerrar sesión de Trakt'), value: Trakt.user(), plain: true, run: function () { Trakt.signOut(); Data.traktChanged(); }});
+    else {
+      if (!Trakt.busy()) rows.push({label: tr('Pedir um código', 'Get a code', 'Pedir un código'), value: '›', run: function () { Trakt.signIn(); }});
+      rows.push({label: tr('Trocar o Client ID', 'Change the Client ID', 'Cambiar el Client ID'), value: keyText('trakt'), plain: true, run: function () { askKey('trakt'); }});
+    }
+    return {title: 'Trakt', icon: 'sparkles', rows: rows, visible: 3, back: openSuggest, build: function (box) {
+      setClass(box, 'wide', false);
+      var head = el('div', 'memhead', box);
+      if (Trakt.code) {
+        el('div', 'sub', head, tr('No celular ou no computador, abra ', 'On your phone or computer, open ', 'En el móvil o el ordenador, abre ') + Trakt.url + tr(' e escreva:', ' and type:', ' y escribe:'));
+        el('div', 'bigcode', head, Trakt.code);
+      } else el('div', 'sub', head, Trakt.message() || (Trakt.available()
+        ? tr('O FreeTV só lê: o que você está vendo e a sua lista vão primeiro nas sugestões, e o que já viu não aparece.', 'FreeTV only reads: what you are watching and your watchlist come first in the picks, and what you have seen stays out.', 'FreeTV solo lee: lo que estás viendo y tu lista salen primero en las sugerencias, y lo que ya viste no aparece.')
+        : tr('Precisa do seu próprio aplicativo no Trakt (gratuito, trakt.tv/oauth/applications): o FreeTV só pede o Client ID, nunca o segredo.', 'It needs your own Trakt app (free, trakt.tv/oauth/applications): FreeTV only asks for its Client ID, never the secret.', 'Necesita tu propia app de Trakt (gratis, trakt.tv/oauth/applications): FreeTV solo pide el Client ID, nunca el secreto.')));
+    }};
+  };
+  Trakt.onChange(function () {
+    if (st.zone === Z.INFO && info.kind === 'trakt') renderInfo();
+    if (Trakt.signedIn() || !Trakt.busy()) Data.traktChanged();
+  });
+
+  // --- where a pick opens
+
+  function nuvio() {
+    if (TV.name !== 'webos') return null;   // Samsung's launch passes no data, so Nuvio would open on its own Home
+    for (var i = 0; i < apps.length; i++) if (/nuvio/i.test(apps[i].id) || /^nuvio\b/i.test(apps[i].title)) return apps[i];
+    return null;
+  }
+
+  /** The choices this TV has. Stremio Claude always comes first: no setting sends a pick to a streaming app while it is here. */
+  function openChoices() {
+    var out = ['apps'];
+    if (nuvio()) out.push('nuvio');
+    if (Data.litefin()) out.push('litefin');
+    return out;
+  }
+  function openChoice() { var c = Prefs.openPicks(); return openChoices().indexOf(c) >= 0 ? c : 'apps'; }
+  function openChoiceName(c) {
+    return c === 'nuvio' ? 'Nuvio' : c === 'litefin' ? 'Litefin (Jellyfin)' : !findApp(STREMIO_APP) ? tr('Seu serviço', 'Its own service', 'Su servicio') : 'Stremio Claude';
+  }
+
+  /** Nuvio's and Litefin's own links for a title. */
+  function openerParams(choice, p) {
+    if (choice === 'nuvio') return {contentTarget: 'nuvio://tmdb/' + (p.kind === 'tv' ? 'series' : 'movie') + '/' + p.id};
+    var params = {tmdbId: p.id, mediaType: p.kind === 'tv' ? 'tv' : 'movie', title: p.title};
+    if (p.jellyfinId) params.itemId = p.jellyfinId;
+    if (p.play) params.play = true;
+    return params;
+  }
+
+  /** Can this pick be opened from here at all? (the screensaver's OK) */
+  function canOpenPick(p) { return !!p && !p.local && !!((p.kind && p.source !== 'tvmaze' && openChoice() === 'apps' && findApp(STREMIO_APP)) || Data.appFor(p.app) || p.source === 'jellyfin'); }
+
+  function openPick(p) {
+    if (!p) return;
+    var choice = p.source === 'tvmaze' ? 'service' : openChoice();   // the others' links take a TMDB id, and TVmaze's shows have none
+    if (choice === 'apps' && pickStremio() && p.kind) { openInStremio(p); return; }
+    var via = choice === 'nuvio' ? nuvio() : choice === 'litefin' ? Data.litefin() : null;
+    if (via) { launcher(via.id, via.title, openerParams(choice, p))(); return; }
+    openInService(p);
+  }
+
+  var lookingUp = '';   // the pick whose page Watchmode is being asked for, until something is opened
+
+  /** Its streaming app, on the title's own page where the app takes one (Prime Video, and Apple TV on LG) and Watchmode knows it. */
+  function openInService(p) {
+    var app = Data.appFor(p.app);
+    if (!app) { toast(tr('Este título não está nas apps desta TV', 'This title is not on this TV\'s apps', 'Este título no está en las apps de esta tele')); return; }
+    if (!TV.takesTitle(p.app)) { launcher(app.id, app.title)(); return; }
+    var mine = p.kind + ':' + p.id;
+    if (lookingUp === mine) return;   // OK again while Watchmode answers (up to 4 s): one launch
+    lookingUp = mine;
+    Data.titleLink(p, function (link) {
+      if (lookingUp !== mine) return;   // something else was opened meanwhile
+      launcher(app.id, app.title, link ? {link: link, service: p.app} : null)();
+    });
+  }
+
+  // --- LG: back to FreeTV when an app opened from here is closed (store-service/returnwatch.js)
+
+  function returnOn() { return TV.name === 'webos' && Prefs.opt('returnApp', false) === true && !!Prefs.opt('returnKey', ''); }
+  function returnStep() {
+    if (returnOn()) { Prefs.set('returnApp', false); svcCall('returnWatch', {}, function () {}); return; }
+    toast(tr('A TV pode pedir a sua permissão: aceite no controle.', 'The TV may ask for your permission: accept it with the remote.', 'La tele puede pedirte permiso: acéptalo con el mando.'));
+    svcCall('returnWatch', {ask: true, clientKey: Prefs.opt('returnKey', '')}, function (r) {
+      if (r && r.returnValue && r.clientKey) { Prefs.set('returnKey', r.clientKey); Prefs.set('returnApp', true); toast(tr('Ligado', 'On', 'Activado')); }
+      else toast(tr('A TV não permitiu', "The TV didn't allow it", 'La tele no lo ha permitido'));
+      if (st.zone === Z.SETTINGS) renderSettings();
+    });
+  }
+
+  // --- the picture: a dark layer for a dark room, a thick frame on what has the focus
+
+  function dimName() {
+    return {low: tr('Pouco', 'Low', 'Poco'), medium: tr('Médio', 'Medium', 'Medio'), high: tr('Muito', 'High', 'Mucho'), auto: tr('Automático (22h às 7h)', 'Automatic (10 PM to 7 AM)', 'Automático (de 22 a 7 h)')}[Prefs.opt('dim', 'off')]
+      || tr('Desligado', 'Off', 'Desactivado');
+  }
+  function applyDim() {
+    var v = Prefs.opt('dim', 'off'), h = new Date().getHours(), level = v === 'auto' ? (h >= 22 || h < 7 ? 2 : 0) : v === 'low' ? 1 : v === 'medium' ? 2 : v === 'high' ? 3 : 0;
+    $('dim').className = 'layer' + (level ? ' d' + level : '');
+  }
+
+  // --- the inputs: which show, in what order, and the one the first round button opens
+
+  function inputKeys() { return inputs.map(function (x) { return x.key; }); }
+  function inputHidden(k) { return (Prefs.opt('inputsHidden', []) || []).indexOf(k) >= 0; }
+  /** The person's order, the inputs it doesn't know at the end, without the hidden ones. */
+  function orderedInputs(all) {
+    var order = Prefs.opt('inputsOrder', []) || [];
+    return inputs.map(function (x, i) { var at = order.indexOf(x.key); return {x: x, at: at < 0 ? 100 + i : at}; }).sort(function (a, b) { return a.at - b.at; })
+      .map(function (o) { return o.x; }).filter(function (x) { return all || !inputHidden(x.key); });
+  }
+  function moveInput(k, d) {
+    var order = orderedInputs(true).map(function (x) { return x.key; }), i = order.indexOf(k), to = i + d;
+    if (i < 0 || to < 0 || to >= order.length) return;
+    order.splice(i, 1);
+    order.splice(to, 0, k);
+    Prefs.set('inputsOrder', order);
+    renderDrawer();
+  }
+  function hideInput(k, on) {
+    var l = (Prefs.opt('inputsHidden', []) || []).filter(function (x) { return x !== k; });
+    if (on) l.push(k);
+    Prefs.set('inputsHidden', l);
+    renderDrawer();
+  }
+  /** What the first round button opens: Live TV, or the input the person chose (their decoder's HDMI). */
+  function boxTV() {
+    var want = Prefs.opt('boxInput', 'live');
+    for (var i = 0; i < inputs.length; i++) if (inputs[i].key === want) return inputs[i];
+    return liveTV();
+  }
+
+  // --- about this TV: what to quote when reporting a problem
+
+  INFO.about = function (arg) {
+    var a = arg || {};
+    if (!a.info) { a.info = {}; TV.about(function (r) { a.info = r; if (st.zone === Z.INFO && info.kind === 'about') renderInfo(); }); }
+    function row(label, v) { return {label: label, value: v || '…', plain: true}; }
+    return {title: tr('Sobre esta TV', 'About this TV', 'Acerca de esta tele'), icon: 'tv', visible: 6, back: settingsBack('care'), rows: [
+      row(tr('Modelo', 'Model', 'Modelo'), a.info.model), row('Firmware', a.info.firmware), row(tr('Sistema', 'System', 'Sistema'), a.info.system),
+      row(tr('Endereço IP', 'IP address', 'Dirección IP'), a.info.ip), row(tr('Fuso horário', 'Time zone', 'Zona horaria'), TV.zone()), row('FreeTV', (window.CONFIG && CONFIG.version) || a.info.version)],
+      hint: tr('Voltar fecha', 'Back closes', 'Atrás cierra')};
+  };
+
+  function settingsBack(cat) {
+    return function () { setClass($('infosheet'), 'open', false); openSettings(); settingsCat = cat; renderSettings(); };
+  }
+
+  // --- Android TV: Continue watching as the TV's apps publish it (Netflix, Prime Video, Disney+…), read by the Android side
+
+  function watchingItems() {
+    return TV.watching().filter(function (w) { return w && w.key && w.title; }).map(function (w) {
+      var app = findApp(w.id);
+      return {local: 'watching', id: 'watching:' + w.key, key: w.key, title: w.title, thumb: w.pic || (app && app.icon) || '', color: (app && app.color) || '#5B5F6B',
+        meta: watchMeta({ep: w.ep, left: w.left, at: w.at || Date.now()}) + (w.app ? ' · ' + w.app : ''), pct: w.pct || 0, at: w.at || 0, pkg: w.id};
+    });
+  }
+
   // MARK: - 2.1: info sheets. A wide glass box for the weather, the markets, my widgets, the time of use, the profiles…: something
   // to look at on top, and rows below that work like Home Settings (OK or the arrows).
 
-  var info = {kind: '', arg: null, rows: [], index: 0, back: null};
-  var INFO = {};   // kind → function (arg): {title, icon, build(box), rows, hint, visible, back}
   INFO.repos = infoRepos;
   INFO.astore = infoAStore;   // Android TV's Store
   INFO.memory = infoMemory;
@@ -4640,7 +4991,7 @@
 
   function openInfo(kind, arg) {
     if (kind === 'memory' && TV.name === 'webos') memRefresh();
-    ['settings', 'tilesheet', 'community', 'dialog'].forEach(function (id) { setClass($(id), 'open', false); });
+    ['settings', 'suggest', 'tilesheet', 'community', 'dialog'].forEach(function (id) { setClass($(id), 'open', false); });
     setClass(body, 'drawer-open', false);
     info.kind = kind;
     info.arg = arg;
@@ -4675,7 +5026,7 @@
 
   /** A row like Home Settings' ones: a switch, a value with ‹ ›, a › that opens something, or a plain value (plain: true). */
   function drawRow(r, holder, zone, i) {
-    var row = el('div', 'row' + (r.dim ? ' dim' : '') + (r.icon ? ' hasico' : ''), holder, r.label);
+    var row = el('div', 'row' + under(r) + (r.dim ? ' dim' : '') + (r.icon ? ' hasico' : ''), holder, r.label);
     if (r.icon) sym(r.icon, row).className += ' ico';
     if (r.toggle !== undefined) setClass(el('div', 'toggle', row), 'on', r.toggle);
     else if (r.value !== undefined) {
@@ -4711,6 +5062,13 @@
     if (r.run) r.run();
     else if (r.step) r.step(1);
     if (st.zone === Z.INFO) renderInfo();
+  }
+
+  /** Android TV: the home screen drawn by the app itself, as Free My TV has it. The way back is in the app's own settings. */
+  function askClassic() {
+    showDialog(tr('Visual clássico', 'Classic look', 'Aspecto clásico'), [{text: tr('A tela inicial passa a ser a da própria app Android, mais leve. Para voltar: app FreeTV → Visual da tela inicial.',
+      'The home screen becomes the Android app\'s own, which is lighter. To come back: the FreeTV app → Home look.', 'La pantalla de inicio pasa a ser la propia de la app de Android, más ligera. Para volver: app FreeTV → Aspecto del inicio.')}],
+      [{label: tr('Usar o clássico', 'Use the classic one', 'Usar el clásico'), run: function () { TV.classicLook(); }}, {label: cancelText()}], 1);
   }
 
   /** A line of text typed with the TV's keyboard (a name, a symbol, an address…); done(text) when Enter or Save is pressed. */
@@ -5773,7 +6131,10 @@
   INFO.inputs = function () {
     var rows = [], on = Prefs.opt('inputShelf', []) || [];
     inputs.forEach(function (x) {
-      if (x.key === 'live') return;
+      if (x.key === 'live') {
+        rows.push({label: inputLabel(x) + tr(' na gaveta', ' in the drawer', ' en el cajón'), toggle: !inputHidden('live'), step: function () { hideInput('live', !inputHidden('live')); }});
+        return;
+      }
       rows.push({label: (x.label || x.id) + ' →', value: inputKind(x.id)[1], step: function (d) {
         var names = Prefs.opt('inputNames', {}) || {}, i = 0;
         for (var j = 0; j < INPUT_KINDS.length; j++) if (INPUT_KINDS[j][0] === (names[x.id] || '')) i = j;
@@ -5781,6 +6142,8 @@
         Prefs.set('inputNames', names);
         reloadExtras();
       }});
+      rows.push({label: tr('   na gaveta', '   in the drawer', '   en el cajón'), toggle: !inputHidden(x.key), step: function () { hideInput(x.key, !inputHidden(x.key)); }});
+      rows.push({label: tr('   posição na gaveta', '   place in the drawer', '   posición en el cajón'), value: String(orderedInputs(true).indexOf(x) + 1), step: function (d) { moveInput(x.key, d || 1); }});
       rows.push({label: tr('   na prateleira', '   on the shelf', '   en el estante'), toggle: on.indexOf(x.id) >= 0, step: function () {
         toggleShelf(x.id, on.indexOf(x.id) < 0 ? 'add' : 'remove', 'inputShelf');
       }});
@@ -5846,7 +6209,7 @@
     var k = e.keyCode;
     // 1537: what the TV sends when its screen comes back from LG's screensaver (and FreeTV sends that one away): not a person.
     if (k === 1537) return;
-    if (poke()) { e.preventDefault(); return; }   // the first press only wakes the screen
+    if (poke(k === TV.keys.ok && !screenIsOff)) { e.preventDefault(); return; }   // the first press only wakes the screen (or OK watches)
     if (sleep.warning) { sleepCancel(); e.preventDefault(); return; }   // any key keeps the TV on
     if (pin.on) {
       if (pinKey(k)) { e.preventDefault(); return; }
@@ -5957,6 +6320,21 @@
     return true;
   }
 
+  /** hide_apps in config.properties: app ids or names that never show. */
+  function configShows(a) {
+    return !(((window.CONFIG && CONFIG.hideApps) || []).some(function (x) { x = x.toLowerCase(); return x === a.id.toLowerCase() || x === a.title.toLowerCase(); }));
+  }
+
+  /** shelf_apps in config.properties: the shelf a build starts with, once for each list (then it is the person's). */
+  function configShelf() {
+    var want = (window.CONFIG && CONFIG.shelfApps) || [], key = want.join();
+    if (!want.length || !apps.length || Prefs.opt('shelfConfig', '') === key) return;
+    var ids = [];
+    want.forEach(function (x) { x = x.toLowerCase(); apps.some(function (a) { if (a.id.toLowerCase() !== x && a.title.toLowerCase() !== x) return false; if (ids.indexOf(a.id) < 0) ids.push(a.id); return true; }); });
+    Prefs.set('shelfConfig', key);
+    if (ids.length) Prefs.set('shelf', ids.slice(0, MAX_SHELF));
+  }
+
   /** Asks the TV for its apps and inputs; done(changed) says whether they differ from the ones already drawn. */
   function loadApps(done) {
     TV.apps(function (list) {
@@ -5964,8 +6342,10 @@
         var sig = appsSignature(list, list2), changed = sig !== appsSig;
         appsSig = sig;
         inputs = list2;
+        list = list.filter(configShows);
         apps = list.concat(extraApps());   // inputs and channels the person put on the shelf
         Data.setApps(apps);
+        configShelf();
         pickShelf();
         if (changed) { try { localStorage.setItem(APPS_CACHE, JSON.stringify({apps: list, inputs: list2, lang: I18N.lang})); } catch (e) {} }
         if (done) done(changed);
@@ -5981,6 +6361,7 @@
     st.shelf = 0;
     if (st.tab !== firstTab()) { st.tab = firstTab(); renderCards(); }
     updateFocus();
+    if (Prefs.opt('drawerFirst', false) === true && !Prefs.kids()) openDrawer();
   }
 
   Data.onChange(function () {
@@ -6005,6 +6386,15 @@
   document.addEventListener('freetvhost', function (e) {
     if (TV.name !== 'android') return;
     if (e.detail === 'home') { reopened(); return; }
+    if (e.detail === 'allapps' || e.detail === 'inputs') {   // the remote's Apps and Input keys
+      if (Prefs.kids()) return;
+      hideSaver();
+      closeSheets();
+      if (e.detail === 'allapps') openApps(); else { st.zone = Z.SHELF; openDrawer(); st.drawer = 0; updateFocus(); }
+      return;
+    }
+    if (e.detail === 'watching') { if (st.tab === 1) renderCards(); return; }
+    if (e.detail === 'resume') TV.refreshWatching();
     if (e.detail === 'apps' || e.detail === 'resume') {
       loadApps(function (changed) {
         if (changed) { renderShelf(); renderDrawer(); updateFocus(); }
@@ -6026,6 +6416,7 @@
     }
     watchLgSaver();
     usageStop();
+    TV.noteChannel();   // Samsung: back from the TV's viewer, the antenna channel it had, for Live TV
     setTimeout(function () { stremioRefresh(true); mediaRefresh(true); }, 1500);   // back from Stremio, Jellyfin or Plex: what was just watched is there
     if (saverOn && Date.now() - hiddenAt < 5 * 60000) return;   // back from LG's clock: ours goes on
     idleAt = Date.now();
@@ -6051,6 +6442,9 @@
   }
   askScreen();
   watchLgSaver();
+  function homeReturns() { return Prefs.opt('homeReturns', !!(window.CONFIG && CONFIG.homeButton)) === true; }
+  TV.returnHome(homeReturns());   // Samsung, a build with samsung_home_button
+  TV.refreshWatching();
 
   I18N.set(Prefs.language());
   fit();
@@ -6066,7 +6460,7 @@
   });
   // The settings are kept in two places: this page's storage, which a reinstall of FreeTV empties, and the store service's folder, which a
   // reinstall keeps. A copy goes there a few seconds after a change; an empty page asks for it back once.
-  var SAVED_KEYS = ['fmtv.prefs', 'fmtv.devApps', 'fmtv.ssapKey', 'fmtv.ssapPowerKey2', 'fmtv.ssapRefused', 'fmtv.ssapPowerRefused', 'fmtv.usage', 'fmtv.cfg'], savedLast = '', saveTimer = 0;
+  var SAVED_KEYS = ['fmtv.prefs', 'fmtv.devApps', 'fmtv.ssapKey', 'fmtv.ssapPowerKey2', 'fmtv.ssapRefused', 'fmtv.ssapPowerRefused', 'fmtv.usage', 'fmtv.cfg', 'fmtv.trakt'], savedLast = '', saveTimer = 0;
 
   function snapshot() {
     var out = {}, any = false;
@@ -6146,6 +6540,7 @@
     if (document.hidden) return;   // nothing to draw or fetch while another app is in front
     guarded(renderClock);
     guarded(checkNight);
+    guarded(applyDim);
     guarded(Data.refresh);
     if (saverOn) guarded(function () { tickSaverClock($('saver').querySelector('.clock')); });
     guarded(checkRoutines);
@@ -6164,6 +6559,8 @@
     var after = +Prefs.opt('saverAfter', 2) * 60000;   // 0: never
     if (after && !saverOn && !sheetOpen() && Date.now() - idleAt > after) showSaver();
   }, 5000);
+
+  window.FreeTVService = svcCall;   // data.js: Jellyfin's library
 
   // For the browser preview and tests.
   window.FreeMyTV = {state: st, move: move, activate: activate, back: back, showSaver: showSaver, hideSaver: hideSaver, toast: toast,

@@ -318,6 +318,17 @@ service.register('mediaList', function (message) {
   });
 });
 
+/** The library (or what is under way) of the person's Jellyfin, for the picks that open in Litefin. */
+service.register('jellyfinLibrary', function (message) {
+  var m = require('./mediaservers');
+  m[(message.payload || {}).what === 'continue' ? 'jellyfinContinuing' : 'jellyfinLibrary'](dir, function (err, items) {
+    message.respond(err ? {returnValue: false, error: String(err.message || err)} : {returnValue: true, items: items});
+  });
+});
+
+/** Home Settings > Back to FreeTV when an app closes (returnwatch.js). */
+require('./returnwatch').register(service);
+
 /** The report FreeTV's Diagnostics sheet makes (no keys, no names): kept on the TV with this service's own facts, to read or to attach to an issue. */
 service.register('diagSave', function (message) {
   var text = String((message.payload || {}).text || '').slice(0, 30000), extra = [];

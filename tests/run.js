@@ -293,8 +293,8 @@ Promise.resolve()
     console.log('picks open in Stremio Origin');
     return ok('a pick can open Stremio Origin with its title and year in front of the person (the app reads no title address)', function () {
       var js = fs.readFileSync(path.join(root, 'home', 'home.js'), 'utf8'), data = fs.readFileSync(path.join(root, 'home', 'data.js'), 'utf8');
-      assert.ok(/pickStremio\(\) && p\.kind\) \{ openInStremio\(p\)/.test(js), 'OK on a pick goes there when chosen');
-      assert.ok(/function pickStremio\(\) \{ return !!findApp\(STREMIO_APP\); \}/.test(js), 'always, when the app is on the TV');
+      assert.ok(/choice === 'apps' && pickStremio\(\) && p\.kind\) \{ openInStremio\(p\)/.test(js), 'OK on a pick goes there');
+      assert.ok(/function pickStremio\(\) \{ return openChoice\(\) === 'apps' && !!findApp\(STREMIO_APP\); \}/.test(js) && !/out\.push\('service'\)/.test(js), 'always, when the app is on the TV (only Nuvio or Litefin, picked by the person, go before it)');
       assert.ok(!/cycle\('pickOpen'/.test(js), 'no setting can send them elsewhere');
       var svc = fs.readFileSync(path.join(root, 'store-service', 'service.js'), 'utf8');
       assert.ok(/!\/\^\(movie\|series\)\$\/\.test\(type\) \|\| !\/\^tt\\d\{5,10\}\$\/\.test\(id\)/.test(svc), 'the note takes only movie/series and an IMDb id');
@@ -346,7 +346,7 @@ Promise.resolve()
         launch: function (id, uri) { launched.push([id, uri]); return true; }, canInstall: function (p) { return p === 'tv.stremioorigin.app'; },
         zone: function () { return 'Europe/Madrid'; }};
       var win = {FreeTVHost: host, localStorage: {getItem: function () { return null; }, setItem: function () {}}};
-      var ctx = {window: win, document: doc, localStorage: win.localStorage, setTimeout: function (f) { f(); }, JSON: JSON, Intl: Intl, tr: function (a, b) { return b; }, console: console};
+      var ctx = {window: win, document: doc, localStorage: win.localStorage, setTimeout: function (f) { f(); }, JSON: JSON, Intl: Intl, navigator: {userAgent: ''}, tr: function (a, b) { return b; }, console: console};
       win.window = win; vm.createContext(ctx);
       vm.runInContext(fs.readFileSync(path.join(root, 'home', 'tv.js'), 'utf8') + '\nwindow.TV = TV;', ctx);
       var TV = win.TV;
@@ -586,8 +586,8 @@ Promise.resolve()
   .then(function () {
     console.log('companion');
     var comp = fs.readFileSync(path.join(root, 'store-service', 'companion.js'), 'utf8');
-    return ok('the companion server only takes its three fields, only with the token, and the inbox only from the TV itself', function () {
-      assert.ok(/FIELDS = \{name: 24, note: 140, news: 300\}/.test(comp), 'three fields with a length each');
+    return ok('the companion server only takes its own fields, only with the token, and the inbox only from the TV itself', function () {
+      assert.ok(/FIELDS = \{name: 24, note: 140, news: 300, city: 60, tmdb: 400, trakt: 100, watchmode: 100\}/.test(comp), 'its fields, with a length each');
       assert.ok(/d\.f === 'news' && !\/\^https:\\\/\\\//.test(comp), 'the news address must be https');
       assert.ok(/p === '\/inbox' && local/.test(comp) && /p === '\/bye' && local/.test(comp), 'the inbox and bye answer only 127.0.0.1');
       assert.ok(/if \(!ok\(req, query\)\) \{ res\.writeHead\(403\)/.test(comp), 'every other path needs the token');
@@ -910,6 +910,116 @@ Promise.resolve()
         fs.rmSync(dir, {recursive: true, force: true});
         assert.strictEqual(out[out.length - 1], 'ran', c[0] + ' BusyBox runs the command');
       });
+    });
+  })
+  .then(function () {
+    console.log('2.22: the picks, the city and the prices set up on the TV');
+    var vm = require('vm');
+    /** home/data.js with a made-up internet: `net(url)` → [status, body]. */
+    function data(config, prefs, net) {
+      var kept = {'fmtv.prefs': JSON.stringify(prefs || {})}, asked = [];
+      var storage = {getItem: function (k) { return k in kept ? kept[k] : null; }, setItem: function (k, v) { kept[k] = String(v); }, removeItem: function (k) { delete kept[k]; }};
+      function X() {}
+      X.prototype = {open: function (m, u) { this.u = u; }, setRequestHeader: function () {}, send: function () {
+        asked.push(this.u);
+        var r = net(this.u);
+        if (!r) { this.onerror(); return; }
+        this.readyState = 4; this.status = r[0]; this.responseText = JSON.stringify(r[1]); this.onreadystatechange();
+      }};
+      var win = {CONFIG: config, localStorage: storage, addEventListener: function () {}};
+      var ctx = {window: win, CONFIG: config, localStorage: storage, navigator: {language: 'es-ES', userAgent: ''}, XMLHttpRequest: X, console: console, Intl: Intl,
+        setTimeout: function () { return 1; }, clearTimeout: function () {}, setInterval: function () {}, clearInterval: function () {}, document: {addEventListener: function () {}, hidden: false},
+        TV: {name: 'webos', zone: function () { return 'Europe/Madrid'; }, takesTitle: function () { return false; }}};
+      vm.createContext(ctx);
+      ['strings.js', 'coins.js', 'zones.js', 'data.js', 'sha256.js', 'trakt.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'home', f), 'utf8'), ctx, {filename: f}); });
+      vm.runInContext('window.D = Data; window.P = Prefs;', ctx);
+      return {D: win.D, P: win.P, asked: asked, kept: kept};
+    }
+    var none = function () { return null; };
+    return ok('a photo of one\'s own stays as the background, and a shelf saved with repeats comes back once', function () {
+      var t = data({}, {wallpaper: 'url', shelf: ['a', 'b', 'a', 7]}, none);
+      assert.strictEqual(t.P.wallpaper(), 'url');
+      assert.deepStrictEqual(Array.from(t.P.shelf()), ['a', 'b']);
+    }).then(function () {
+      return ok('the city typed on the TV wins, is looked up by name, and the weather is asked for there (over http when an old TV cannot do https)', function () {
+        var t = data({}, {}, function (u) {
+          return /^http:.*geocoding/.test(u) ? [200, {results: [{name: 'Sevilla', latitude: 37.3891, longitude: -5.9845, admin1: 'Andalucía', country: 'España'}]}] : null;
+        }), found = null;
+        t.D.findCity('Sevilla', function (e, l) { found = l; });
+        assert.strictEqual(found[0].label, 'Sevilla, Andalucía, España');
+        t.D.setPlace(found[0]);
+        assert.strictEqual(t.D.city, 'Sevilla');
+        assert.ok(t.asked.some(function (u) { return /^http:\/\/api\.open-meteo\.com.*latitude=37\.3891&longitude=-5\.9845/.test(u); }), 'its weather');
+        assert.strictEqual(data({}, JSON.parse(t.kept['fmtv.prefs']), none).D.city, 'Sevilla', 'kept');
+      });
+    }).then(function () {
+      return ok('without a TMDB key nobody is asked for picks until the person switches them on; a key typed on the TV wins over the file\'s', function () {
+        var t = data({}, {}, none);
+        t.D.setApps([{id: 'netflix', title: 'Netflix'}]);
+        t.D.refresh();
+        assert.ok(!t.asked.some(function (u) { return /tmdb|tvmaze/.test(u); }), 'neither TMDB nor TVmaze');
+        assert.strictEqual(t.D.hasKey(), false);
+        t.P.set('keylessPicks', true);
+        t.D.keyChanged();
+        assert.ok(t.asked.some(function (u) { return /tvmaze/.test(u); }), 'TVmaze, once switched on');
+        assert.ok(!t.asked.some(function (u) { return /themoviedb|tmdb\.org/.test(u); }));
+        assert.strictEqual(data({tmdbKey: 'file'}, {tmdbKey: 'typed'}, none).P.tmdbKey(), 'typed');
+        assert.strictEqual(data({tmdbKey: 'file'}, {}, none).P.tmdbKey(), 'file');
+      });
+    }).then(function () {
+      return ok('a currency Binance has no pairs in is converted from dollars, and a second refusal ends in dollars', function () {
+        var now = Date.now();
+        function net(fx) {
+          return function (u) {
+            if (!/ticker/.test(u)) return null;
+            var s = JSON.parse(decodeURIComponent(/symbols=([^&]+)/.exec(u)[1]));
+            if (s.some(function (x) { return /MXN$/.test(x) && x !== 'USDTMXN'; }) || (!fx && s.indexOf('USDTMXN') >= 0)) return [400, {}];
+            return [200, s.map(function (x) { return x === 'USDTMXN' ? {symbol: x, lastPrice: '20', openPrice: '10', closeTime: now} : {symbol: x, lastPrice: '100', openPrice: '50', closeTime: now}; })];
+          };
+        }
+        var c = data({currency: 'MXN', showCrypto: true}, {}, net(true));
+        c.D.refresh();
+        assert.strictEqual(c.D.currency, 'MXN');
+        assert.strictEqual(c.D.prices[0], 2000, 'a coin in pesos');
+        assert.strictEqual(c.D.prices[3], 20, 'the dollar');
+        var d = data({currency: 'MXN', showCrypto: true}, {}, net(false));
+        d.D.refresh();
+        assert.strictEqual(d.D.currency, 'USD');
+        assert.strictEqual(d.D.prices[0], 100);
+      });
+    });
+  })
+  .then(function () {
+    return ok('a key is checked before it is kept, and none is in the report', function () {
+      var js = fs.readFileSync(path.join(root, 'home', 'home.js'), 'utf8'), svc = fs.readFileSync(path.join(root, 'store-service', 'service.js'), 'utf8');
+      assert.ok(/k\.check\(v, function \(err\) \{\s+if \(err\) \{[^}]*return;/.test(js), 'a refused key is not kept');
+      var at = js.search(/function \w*[rR]eport\w*\(/);
+      assert.ok(at > 0 && !/(tmdbKey|watchmodeKey|rpdbKey|traktId|traktClientId)/.test(js.slice(at, js.indexOf('\n  }\n', at))), 'no key in the report the page makes');
+      assert.ok(/returnwatch/.test(svc) && /jellyfinLibrary/.test(svc));
+    });
+  })
+  .then(function () {
+    return ok('Jellyfin\'s library comes with TMDB\'s numbers only, and what is under way comes before what is next', async function () {
+      var http = require('http'), os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'freetv-jf-'));
+      var srv = http.createServer(function (q, r) {
+        var items = /Resume/.test(q.url) ? [{Id: 'm1', Type: 'Movie', ProviderIds: {Tmdb: '603'}}] : /NextUp/.test(q.url) ? [{Id: 'e1', Type: 'Episode', SeriesId: 's1', ParentIndexNumber: 2, IndexNumber: 5}]
+          : [{Id: 'a', Type: 'Movie', ProviderIds: {Tmdb: '603'}}, {Id: 'b', Type: 'Series', ProviderIds: {Tmdb: '1399'}}, {Id: 'c', Type: 'Movie', ProviderIds: {Tmdb: 'x/../'}}];
+        r.writeHead(200, {'Content-Type': 'application/json'});
+        r.end(JSON.stringify({Items: items}));
+      });
+      await new Promise(function (d) { srv.listen(0, '127.0.0.1', d); });
+      try {
+        delete require.cache[require.resolve(path.join(root, 'store-service', 'mediaservers.js'))];   // without the mock of the tests above
+        var m = require(path.join(root, 'store-service', 'mediaservers.js'));
+        fs.writeFileSync(path.join(dir, 'jellyfin.json'), JSON.stringify({server: 'http://127.0.0.1:' + srv.address().port, token: 't', userId: 'u', deviceId: 'd'}));
+        var lib = await new Promise(function (d) { m.jellyfinLibrary(dir, function (e, l) { d(e || l); }); });
+        assert.deepStrictEqual(lib, [{kind: 'movie', id: 603, item: 'a'}, {kind: 'tv', id: 1399, item: 'b'}]);
+        var go = await new Promise(function (d) { m.jellyfinContinuing(dir, function (e, l) { d(e || l); }); });
+        assert.deepStrictEqual(go, [{item: 'm1', movie: 603, paused: true}, {item: 'e1', series: 's1', season: 2, episode: 5, paused: false}]);
+      } finally {
+        srv.close();
+        fs.rmSync(dir, {recursive: true, force: true});
+      }
     });
   })
   .then(function () {

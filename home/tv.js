@@ -651,19 +651,6 @@ var TV = (function () {
     } catch (e) {
       samsungLaunch(id, done);
     }
-    // A video in Samsung's YouTube ("v=VIDEOID", what the Custom tab passes as contentTarget): the "view" request with the
-    // video in its PAYLOAD, the way Samsung's YouTube takes a video from outside. If this TV doesn't take it, YouTube just opens.
-    // Not tried on a Samsung by us.
-    var target = params && params.contentTarget;
-    if (target && SAMSUNG_YOUTUBE.test(id)) {
-      try {
-        var data = new window.tizen.ApplicationControlData('PAYLOAD', [JSON.stringify({values: target})]);
-        var control = new window.tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', null, null, null, [data]);
-        window.tizen.application.launchAppControl(control, id, function () { if (done) done(true); }, plain);
-        return;
-      } catch (e) { /* this Tizen has no such request: plain launch */ }
-    }
-    plain();
   }
 
   /*
@@ -1185,6 +1172,14 @@ var TV = (function () {
     openStremio: function (type, id) { return samsung ? samsungStremio(type, id) : android && androidStremio(type, id); },
 
     canInstall: function (id) { try { return android && !!window.FreeTVHost.canInstall(id); } catch (e) { return false; } },
+    /** Continue watching, as the TV's apps publish it: [{key, id, app, title, ep, pct, left (min), at, pic}]; [] elsewhere. */
+    watching: function () { return android && window.FreeTVHost.watching ? hostJson(function () { return window.FreeTVHost.watching(); }, []) : []; },
+    /** Read again in the background: a 'watching' event tells when it changed. */
+    refreshWatching: function () { try { if (android) window.FreeTVHost.refreshWatching(); } catch (e) {} },
+    openWatching: function (key) { try { return android && !!window.FreeTVHost.openWatching(key); } catch (e) { return false; } },
+    /** The app's own settings (remote buttons, power-on, backups), and its own home screen instead of this one. */
+    openOptions: function () { try { return android && !!window.FreeTVHost.openOptions(); } catch (e) { return false; } },
+    classicLook: function () { try { if (android) window.FreeTVHost.classicLook(); } catch (e) {} },
     install: function (id) { try { window.FreeTVHost.install(id); return true; } catch (e) { return false; } },
     /** Android TV's Store: [{id, title, desc: [pt, en, es], version, versionCode, size, installed, installedCode, tooOld}]; uninstalling (Android asks). */
     storeApps: function (refresh) { return android ? hostJson(function () { return window.FreeTVHost.storeApps(!!refresh); }, []) : []; },

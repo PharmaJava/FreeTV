@@ -86,7 +86,7 @@ LG_ONLY = ['renewal.js', 'extras.js', 'extras.css', 'helper-control.js', 'native
 
 def files(config, tizen=False, android=False):
     """The app's files, {path inside the app: bytes}. tizen=True leaves out what only makes sense on LG (the Home button
-    helper's pieces and the Developer Mode renewal) and adds the logos Samsung's apps need. android=True leaves out the
+    helper's pieces and the Developer Mode renewal) and adds Stremio Claude's web version. android=True leaves out the
     same LG pieces for the Android TV app's WebView (android/, assets/freetv)."""
     out = {}
     home = os.path.join(ROOT, 'home')
@@ -104,7 +104,7 @@ def files(config, tizen=False, android=False):
         for name in sorted(os.listdir(base)):
             with open(os.path.join(base, name), 'rb') as f:
                 out['stremio/' + name] = f.read()
-    for folder in ('symbols', 'fonts', 'tiles') + (('samsung-icons',) if tizen else ()):
+    for folder in ('symbols', 'fonts', 'tiles') + (() if android else ('samsung-icons',)):
         base = os.path.join(ROOT, 'assets', folder)
         for name in sorted(os.listdir(base)):
             with open(os.path.join(base, name), 'rb') as f:

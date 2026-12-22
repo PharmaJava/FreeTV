@@ -114,6 +114,50 @@ function jellyfinList(dir, done) {
   });
 }
 
+/**
+ * The person's whole library, for the picks: done(err, [{kind: 'movie' | 'tv', id (TMDB's), item}]), newest first; and what is under way or next:
+ * [{item, movie (TMDB's id) | series, season, episode, paused}]. Read a page at a time, 500 titles each. (From Free My TV's jellyfin.js, MIT.)
+ */
+function jfItems(dir, path, done) {
+  var j = read(dir, 'jellyfin');
+  if (!j.token || !j.server) { done(new Error('not signed in')); return; }
+  var url = j.server + path + '&userId=' + encodeURIComponent(j.userId) + '&EnableImages=false&EnableUserData=false';
+  request('GET', url, {'X-Emby-Authorization': jfAuth(j.deviceId, j.token)}, null, function (err, res) {
+    if (err) { done(err); return; }
+    if (res.status !== 200 || !res.json || !(res.json.Items instanceof Array)) { done(new Error('Jellyfin sent no list (HTTP ' + res.status + ')')); return; }
+    done(null, res.json.Items);
+  });
+}
+function jfTmdb(it) { var ids = (it && it.ProviderIds) || {}, t = String(ids.Tmdb || ids.tmdb || ''); return /^\d{1,9}$/.test(t) ? +t : 0; }
+function jellyfinLibrary(dir, done) {
+  var all = [], PAGE = 500, MAX = 6000;
+  (function page(start) {
+    jfItems(dir, '/Items?Recursive=true&IncludeItemTypes=Movie,Series&Fields=ProviderIds&SortBy=DateCreated&SortOrder=Descending&EnableTotalRecordCount=false&StartIndex=' + start + '&Limit=' + PAGE, function (err, list) {
+      if (err) { if (all.length) done(null, all); else done(err); return; }
+      list.forEach(function (it) {
+        var kind = it && it.Type === 'Movie' ? 'movie' : it && it.Type === 'Series' ? 'tv' : '', id = jfTmdb(it);
+        if (kind && id && it.Id) all.push({kind: kind, id: id, item: String(it.Id)});
+      });
+      if (list.length === PAGE && start + PAGE < MAX) page(start + PAGE); else done(null, all);
+    });
+  })(0);
+}
+function jellyfinContinuing(dir, done) {
+  function entries(list, paused) {
+    var out = [];
+    list.forEach(function (it) {
+      if (!it || !it.Id) return;
+      if (it.Type === 'Movie' && jfTmdb(it)) out.push({item: String(it.Id), movie: jfTmdb(it), paused: paused});
+      else if (it.Type === 'Episode') out.push({item: String(it.Id), series: String(it.SeriesId), season: +it.ParentIndexNumber || 0, episode: +it.IndexNumber || 0, paused: paused});
+    });
+    return out;
+  }
+  jfItems(dir, '/UserItems/Resume?MediaTypes=Video&IncludeItemTypes=Movie,Episode&Limit=12&Fields=ProviderIds', function (err, resume) {
+    if (err) { done(err); return; }
+    jfItems(dir, '/Shows/NextUp?Limit=12&Fields=ProviderIds', function (err2, next) { done(err2 || null, err2 ? null : entries(resume, true).concat(entries(next, false))); });
+  });
+}
+
 // ---------------------------------------------------------------- Plex
 
 function plexHeaders(clientId, token) {
@@ -214,5 +258,5 @@ function list(dir, done) {
   if (!pending) done(null, {items: [], expired: expired, errors: []});
 }
 
-module.exports = {jellyfinLogin: jellyfinLogin, plexStart: plexStart, plexPoll: plexPoll, logout: logout, loggedIn: loggedIn, list: list,
+module.exports = {jellyfinLogin: jellyfinLogin, plexStart: plexStart, plexPoll: plexPoll, logout: logout, loggedIn: loggedIn, list: list, jellyfinLibrary: jellyfinLibrary, jellyfinContinuing: jellyfinContinuing,
   jfPick: jfPick, plexPick: plexPick, plexServer: plexServer, jfServer: jfServer, setRequest: function (fn) { request = fn; }};

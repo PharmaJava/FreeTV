@@ -3,6 +3,44 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.22.0 (2026-12-22)
+
+FreeTV started from [Free My TV](https://github.com/simbasjungles/free-my-tv) (MIT) and that project kept going. This version brings
+what its 2.1 had and FreeTV lacked, on the three platforms, and keeps everything of FreeTV's own. Thanks to its contributors.
+
+### New
+- **The picks work without a computer.** *Home Settings → Home → Suggestions*: type a free TMDB key on the TV (checked with TMDB before it is
+  kept), send it from the phone (*Companion*, LG), or switch on **shows without a key** (from TVmaze; off until you say so). Before, the
+  published FreeTV had no picks at all. While there are none, a card says why and opens the way out.
+- **Your city on the TV:** *Home Settings → Widgets → City* (or from the phone). Before, it came from `config.properties` or the time zone.
+- **Posters** on the tall cards instead of a cropped photo, and, if you want them, with **IMDb, Metacritic and Rotten Tomatoes ratings**
+  (ratingposterdb.com, five free styles or your own key; off at first).
+- **Trakt** (with your own Trakt app's Client ID): what you are watching and your watchlist come first, what you have seen stays out. It only reads.
+- **Only for children** picks; NOW and CANAL+ among the services; picks open in **Nuvio** or **Litefin** if you choose them (Stremio Claude stays first).
+- **Prime Video and Apple TV open on the title** and not on their front page, with a free Watchmode key (*Hold OK → Open…*, or OK without Stremio Claude).
+- **OK on the screensaver opens the title it shows** (off at first).
+- **Back to FreeTV when an app closes** (LG; the TV asks for permission once) and **the Home button comes back** (Samsung, builds with
+  `samsung_home_button`).
+- **Inputs:** choose which ones the drawer shows, their order, and which one the TV button opens (your set-top box's HDMI).
+- **Look:** background blur, a dimmer picture (or only from 22:00 to 7:00), a thick frame on what has the focus. FreeTV can open on the drawer.
+- *Maintenance → About this TV*: model, firmware, system, address.
+- `config.properties`: `kids_picks`, `watchmode_key`, `rpdb_key`, `trakt_client_id`, `hide_apps`, `shelf_apps`, `theme`, `samsung_home_button`,
+  `samsung_hbbtv`, `samsung_hub_shortcut`.
+- **Android TV: Free My TV 2.1's app underneath** FreeTV's home, Store and updates: Continue watching from the TV's own apps (Netflix, Prime
+  Video…) in FreeTV's *Continue watching*, the remote's Apps and Input keys, more remotes (Philips, Skyworth, Google's), power-on into
+  FreeTV, sleep timer, Bluetooth, backups of the settings, 29 languages. Its options open from *Home Settings → Apps*.
+
+### Fixed
+- **"My photo" as the background never worked:** the setting was dropped each time it was read.
+- TVs with little memory (webOS 1 to 3, Tizen 2, about 1 GB) start in *Smooth* and without the effects their graphics chip chokes on.
+- A list of picks that failed to load was asked for again six hours later; now in ten minutes.
+- Prices in currencies Binance has no pairs in (MXN, COP, ARS…) are converted instead of shown in dollars; a coin Binance has halted no longer
+  shows a frozen price; and there is a second address where a network blocks the first.
+- Weather on old Samsungs whose certificates have expired. Spanish titles from TMDB in Spain's Spanish when the TV is in Spain. Bulgaria uses the euro.
+- An app whose icon does not load shows our logo before its bare name; a shelf saved with an app twice shows it once.
+
+Tested: the checks (52), the Android build on GitHub, and the screens in a browser. **Not yet on a real Android TV or Samsung.**
+
 ## 2.21.7 (2026-12-20)
 
 ### New

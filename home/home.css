@@ -874,3 +874,34 @@ body.lite #sysmem, body.lite #sysmem.focus { box-shadow: none; }
 .card .progress { position: absolute; left: 22px; right: 22px; top: 302px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
 .card .progress .bar { height: 8px; border-radius: 4px; background: #FF4D79; }
 body.smallcards .card .progress { top: 242px; }
+
+/* MARK: - 2.22 (from Free My TV 2.1) */
+
+/* Dim the picture: a black layer over everything, since a TV's brightness is not an app's to change. */
+#dim { z-index: 60; background: #000; opacity: 0; pointer-events: none; -webkit-transition: opacity 0.5s; transition: opacity 0.5s; }
+#dim.d1 { opacity: 0.28; }
+#dim.d2 { opacity: 0.42; }
+#dim.d3 { opacity: 0.55; }
+
+/* Thick frame on the focus: white, edged in black, so it shows on the day sky and on the night one. */
+body.thick #tiles .tile.focus, body.thick #apps .cell.focus .face { box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.6), 0 0 0 11px #FFF, 0 0 0 14px rgba(0, 0, 0, 0.6) !important; }
+body.thick .card.focus .img { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.6), 0 0 0 9px #FFF, 0 0 0 12px rgba(0, 0, 0, 0.6) !important; }
+
+/* A card that says something (turn the picks on, looking for them…) */
+.card .cardsym { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; opacity: 0.9; }
+.bigcode { margin: 20px 0 8px; text-align: center; font-size: 84px; font-weight: 700; letter-spacing: 0.12em; color: #FFF; }
+#saver .clock .okhint { margin-top: 8px; font-size: 22px; color: rgba(255, 255, 255, 0.6); }
+#saver .clock .okhint:empty { display: none; }
+
+/* TVs with little memory (tv.js): Tizen 2, webOS 1 to 3 and sets of about 1 GB do without animations; on webOS 3 each tile is its own
+   layer, so the focus can still move. Samsungs up to 2 GB keep the animations but not the soft shadows of what moves. */
+html.lite * { -webkit-transition: none !important; transition: none !important; }
+html.layered .tile, html.layered #cards, html.layered .card { will-change: transform; }
+html.layered .tile { -webkit-transition: -webkit-transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15) !important; transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15) !important; }
+html.layered .card { -webkit-transition: -webkit-transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15) !important; transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15) !important; }
+html.flat .tab, html.flat .card .img, html.flat .key { box-shadow: none; }
+html.flat .tile { box-shadow: none; }
+html.flat .tile.focus { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9); }
+html.flat #home, html.flat #drawer, html.flat #cards, html.flat .card, html.flat #tiles, html.flat .tile { will-change: transform; }
+html.flat #top { will-change: opacity; }
+.box .row.under { padding-left: 64px; font-weight: 500; color: rgba(255, 255, 255, 0.86); }

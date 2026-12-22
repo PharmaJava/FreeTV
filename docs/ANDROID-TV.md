@@ -9,6 +9,12 @@
 > **Tienda (2.15.2):** el icono de la Tienda del estante instala, actualiza y quita apps del catálogo `android/catalog.json` (Stremio Claude,
 > SmartTube, Jellyfin, Moonlight, Nova Video Player, LocalSend). Para añadir una: `android/catalog-sources.json`; el flujo diario hace el resto.
 >
+> **2.22:** por debajo va ya la app de **Free My TV 2.1**. *Continuar viendo* enseña lo que dejaste a medias en Netflix, Prime Video y las
+> demás apps que lo publican en la tele; las teclas *Apps* y *Entrada* del mando abren la lista de apps y las entradas de FreeTV; y sus opciones
+> (botones del mando, encendido directo, temporizador, Bluetooth, copias de seguridad) se abren desde *Ajustes de inicio → Apps → Opciones de
+> Android TV*. Ahí mismo se cambia al aspecto clásico; para volver: app *FreeTV* → *Aspecto del inicio*. Compila en GitHub, **aún sin probar en una
+> tele de verdad**.
+>
 > Lo que en Android TV **no** hay (como en Samsung): la Tienda de webOS, Continuar viendo con Stremio, Jellyfin y Plex, la
 > memoria y la renovación del Modo Desarrollador. Todo eso vive en el servicio que solo existe en LG.
 

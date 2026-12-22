@@ -11,6 +11,17 @@
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Home Settings: language, theme, start tab…"><br><sub>Home Settings: language, theme, start tab…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="The Store lists what you have installed, with its version"><br><sub>The Store lists what you have installed, with its version</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Apps with a new version are marked; Update all"><br><sub>Apps with a new version are marked; Update all</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Developer Mode: time left and automatic renewal"><br><sub>Developer Mode: time left and automatic renewal</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="LG privacy: is the TV listening? (ACR)"><br><sub>LG privacy: is the TV listening? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Hold OK on a channel: open, move, remove"><br><sub>Hold OK on a channel: open, move, remove</sub></td></tr></table>
 
+### FreeTV 2.22: film and series picks with nothing but the TV
+
+- **The picks and your city are set up on the TV** (or from your phone): type a free TMDB key in *Home Settings → Home → Suggestions*, or switch on
+  shows without any key. No computer, no file to edit.
+- **Posters, with IMDb and Rotten Tomatoes ratings if you want them**, picks only for children, your Trakt list first, and OK on the screensaver
+  opens the title it shows.
+- Choose which inputs show and in what order, dim the picture at night, a thick frame that is easy to follow from the sofa, and on LG, closing an
+  app can take you back to FreeTV.
+- **Android TV:** Continue watching from Netflix, Prime Video and the TV's other apps, more remotes, power-on into FreeTV and backups.
+- It brings to FreeTV what [Free My TV](https://github.com/simbasjungles/free-my-tv) 2.1, the project it started from, had added. [All the changes](CHANGELOG.md).
+
 ### FreeTV 2.21.4: the Store updates again
 
 - FreeTV updates itself even when GitHub has answered too many questions from your home that hour (2.21.5).
@@ -367,7 +378,7 @@ about. No rooting: it installs like any app through LG's **Developer Mode**, and
 - A **computer** on the same Wi-Fi as the TV, with **Linux, macOS or Windows with WSL**, and `git`, `python3` (3.9+) and
   `node` (20+) with `npm`. Git Bash on Windows also works: run `bash -l install.sh <IP>` (the `-l` finds `python3`), from a
   folder **outside OneDrive** (OneDrive locks the folders the build makes; `install.sh` stops if it is inside one).
-- Optional: a **free TMDB key** (themoviedb.org → Settings → API) for the picks (and the picks' photos in the screensaver).
+- Optional: a **free TMDB key** (themoviedb.org → Settings → API) for the picks (and the picks' photos in the screensaver). You can also type it on the TV later.
   It is yours and secret. The landscape screensaver and the store do not need it.
 
 ## Install, step by step
@@ -452,7 +463,7 @@ Helper**, which listens for the Home button. Only if you say yes to the question
 the store service's folder; it allows what your computer does (install and remove Developer Mode apps), nothing more, and
 `--forget` takes it away. It does **not** root the TV, change firmware, touch picture, sound or network, or delete anything of
 LG's. Your TV talks to TMDB, Open-Meteo, Binance, Yahoo Finance, Wikimedia Commons (screensaver) and, if you use the store,
-`repo.webosbrew.org` and each package's address; nothing goes to any FreeTV server (there is none).
+`repo.webosbrew.org` and each package's address; only if you switch them on, TVmaze, ratingposterdb.com, Watchmode and Trakt; nothing goes to any FreeTV server (there is none).
 
 ## No coding assistant? Use any AI
 
@@ -547,6 +558,17 @@ affiliated with LG.
 ![FreeTV en una LG OLED](docs/screenshot.png)
 
 <table><tr><td width="33%"><img src="docs/screens/ajustes.jpg" alt="Ajustes de inicio: idioma, tema, pestaña de inicio…"><br><sub>Ajustes de inicio: idioma, tema, pestaña de inicio…</sub></td><td width="33%"><img src="docs/screens/tienda-instaladas.jpg" alt="La Tienda enseña lo que tienes instalado, con su versión"><br><sub>La Tienda enseña lo que tienes instalado, con su versión</sub></td><td width="33%"><img src="docs/screens/tienda-actualizaciones.jpg" alt="Las apps con versión nueva salen marcadas; Actualizar todo"><br><sub>Las apps con versión nueva salen marcadas; Actualizar todo</sub></td></tr><tr><td width="33%"><img src="docs/screens/modo-desarrollador.jpg" alt="Modo Desarrollador: tiempo restante y renovación automática"><br><sub>Modo Desarrollador: tiempo restante y renovación automática</sub></td><td width="33%"><img src="docs/screens/privacidad-lg.jpg" alt="Privacidad de LG: ¿la tele escucha? (ACR)"><br><sub>Privacidad de LG: ¿la tele escucha? (ACR)</sub></td><td width="33%"><img src="docs/screens/menu-mantener-ok.jpg" alt="Mantén OK sobre un canal: abrir, mover, quitar"><br><sub>Mantén OK sobre un canal: abrir, mover, quitar</sub></td></tr></table>
+
+### FreeTV 2.22: sugerencias de cine y series solo con la tele
+
+- **Las sugerencias y tu ciudad se ponen en la propia tele** (o desde el móvil): escribe una clave gratuita de TMDB en *Ajustes de inicio → Inicio →
+  Sugerencias*, o activa las series sin ninguna clave. Sin ordenador ni ficheros que editar.
+- **Carteles, con las notas de IMDb y Rotten Tomatoes si las quieres**, sugerencias solo para niños, tu lista de Trakt primero, y OK en el
+  salvapantallas abre el título que se ve.
+- Elige qué entradas salen y en qué orden, atenúa la pantalla de noche, un marco grueso fácil de seguir desde el sofá y, en LG, al cerrar una app
+  puedes volver a FreeTV.
+- **Android TV:** Continuar viendo de Netflix, Prime Video y las demás apps de la tele, más mandos, encendido directo en FreeTV y copias de seguridad.
+- Trae a FreeTV lo que había añadido [Free My TV](https://github.com/simbasjungles/free-my-tv) 2.1, el proyecto del que nació. [Todos los cambios](CHANGELOG.md).
 
 ### FreeTV 2.21.4: la Tienda vuelve a actualizar
 
@@ -1049,7 +1071,7 @@ Si algo va mal antes: **mantén Home 2 segundos**.
   nada de LG.
 - Lo que sale de tu tele: peticiones a TMDB (recomendaciones), Open-Meteo (tiempo), Binance y Yahoo Finance
   (cotizaciones), Wikimedia Commons (fotos del salvapantallas) y, si usas la tienda, `repo.webosbrew.org` y la dirección de cada
-  paquete. Nada de tus datos se envía a ningún servidor de FreeTV: no hay.
+  paquete. Solo si los activas: TVmaze, ratingposterdb.com, Watchmode y Trakt. Nada de tus datos se envía a ningún servidor de FreeTV: no hay.
 
 ## ¿No tienes Claude Code? Hazlo con cualquier IA
 
