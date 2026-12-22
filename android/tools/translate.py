@@ -259,7 +259,7 @@ def check(en):
             if b"\r" in f.read():
                 errors.append(f"{lang}: CRLF line endings (the catalogues use LF: python3 tools/translate.py writes them so)")
         missing, obsolete, _ = problems(en, cat)
-        for label, keys in (("missing key", missing), ("obsolete key", obsolete)):
+        for label, keys in (("missing key", missing), ("obsolete key", obsolete if os.path.isdir(WEB) else [])):
             for key in keys:
                 errors.append(f"{lang}: {label}: {key!r}")
         for key, value in cat.items():

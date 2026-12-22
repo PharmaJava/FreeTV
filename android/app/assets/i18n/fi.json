@@ -624,5 +624,7 @@
  "{url}, code {code}": "{url}, koodi {code}",
  "{user} · {server}": "{user} · {server}",
  "{version} is out: build it again": "{version} on julkaistu: rakenna se uudelleen",
- "← → to move · OK to drop · Back to cancel": "← → siirrä · OK pudota · Takaisin peruuta"
+ "← → to move · OK to drop · Back to cancel": "← → siirrä · OK pudota · Takaisin peruuta",
+ "Home look": "Aloitusnäytön ulkoasu",
+ "look|Classic": "Klassinen"
 }

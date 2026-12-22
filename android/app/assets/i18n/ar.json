@@ -624,5 +624,7 @@
  "{url}, code {code}": "{url}، الرمز {code}",
  "{user} · {server}": "{user} · {server}",
  "{version} is out: build it again": "صدر الإصدار {version}: أعد بناء التطبيق",
- "← → to move · OK to drop · Back to cancel": "← → للنقل · OK للإفلات · الرجوع للإلغاء"
+ "← → to move · OK to drop · Back to cancel": "← → للنقل · OK للإفلات · الرجوع للإلغاء",
+ "Home look": "مظهر الشاشة الرئيسية",
+ "look|Classic": "كلاسيكي"
 }

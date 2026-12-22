@@ -47,6 +47,12 @@ def read_config(path):
             sys.exit('config.properties: %s must be a number (got "%s")' % (key, v))
         return v
 
+    def yes(key):
+        return values.get(key, 'false').lower() == 'true'
+
+    def names(key):
+        return [s.strip() for s in values.get(key, '').split(',') if s.strip()]
+
     return {
         'tmdbKey': values.get('tmdb_key', ''),
         'tmdbRegion': values.get('tmdb_region', 'ES') or 'ES',
@@ -61,6 +67,17 @@ def read_config(path):
         'channels': kids_channels.for_build(values.get('kids_channels', '')),
         'communityHost': community_host(values.get('community_host', '')),
         'hideServices': [s.strip().lower() for s in values.get('hide_services', '').split(',') if s.strip()],
+        # From Free My TV 2.1 (the same names in config.properties)
+        'theme': values.get('theme', 'auto') or 'auto',
+        'kidsPicks': yes('kids_picks'),   # only titles rated for children (L or 10 in Brazil)
+        'hideApps': names('hide_apps'),
+        'shelfApps': names('shelf_apps'),
+        'watchmodeKey': values.get('watchmode_key', ''),
+        'rpdbKey': values.get('rpdb_key', ''),
+        'traktClientId': values.get('trakt_client_id', ''),
+        'homeButton': yes('samsung_home_button'),
+        'hbbtv': yes('samsung_hbbtv'),
+        'smartHub': yes('samsung_hub_shortcut'),
     }
 
 
@@ -149,7 +166,8 @@ def build(config):
 if __name__ == '__main__':
     cfg = read_config(config_path(sys.argv[1:]))
     if '--generic' in sys.argv:   # a package for everybody (a release): no city, no key; the TV's time zone says where it is
-        cfg.update({'tmdbKey': '', 'latitude': '', 'longitude': '', 'city': '', 'tmdbRegion': '', 'currency': '', 'language': 'auto', 'temperature': 'auto'})
+        cfg.update({'tmdbKey': '', 'latitude': '', 'longitude': '', 'city': '', 'tmdbRegion': '', 'currency': '', 'language': 'auto', 'temperature': 'auto',
+                    'watchmodeKey': '', 'rpdbKey': '', 'traktClientId': ''})
     if '--android' in sys.argv:   # --android DIR: the home for the Android TV app (android/build.sh puts it in assets/freetv)
         dest = os.path.abspath(sys.argv[sys.argv.index('--android') + 1])
         app = files(cfg, android=True)

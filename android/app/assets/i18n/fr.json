@@ -624,5 +624,7 @@
  "{url}, code {code}": "{url}, code {code}",
  "{user} · {server}": "{user} · {server}",
  "{version} is out: build it again": "La {version} est sortie : recompilez-la",
- "← → to move · OK to drop · Back to cancel": "← → déplacer · OK déposer · Retour annuler"
+ "← → to move · OK to drop · Back to cancel": "← → déplacer · OK déposer · Retour annuler",
+ "Home look": "Style de l'accueil",
+ "look|Classic": "Classique"
 }

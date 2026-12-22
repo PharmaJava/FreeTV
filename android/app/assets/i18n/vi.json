@@ -624,5 +624,7 @@
  "{url}, code {code}": "{url}, mã {code}",
  "{user} · {server}": "{user} · {server}",
  "{version} is out: build it again": "Đã có {version}: hãy build lại",
- "← → to move · OK to drop · Back to cancel": "← → di chuyển · OK đặt · Quay lại hủy"
+ "← → to move · OK to drop · Back to cancel": "← → di chuyển · OK đặt · Quay lại hủy",
+ "Home look": "Giao diện màn hình chính",
+ "look|Classic": "Cổ điển"
 }
