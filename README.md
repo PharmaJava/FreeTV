@@ -282,8 +282,9 @@ about. No rooting: it installs like any app through LG's **Developer Mode**, and
 
 - **Home tabs:** **Custom** (the first), **Continue watching**, Explore, Movies and Shows.
   - **Custom:** shortcuts with a cover picture to children's YouTube channels (Bluey, Sofia the First, Minnie's Bow-Toons and Ms Rachel,
-    always in English), opened in **YouTube AdFree** (install it from the Store) **in its TV screen**, not the website. A channel opens
-    its newest video that can be watched now (live streams and premieres that have not started are skipped).
+    always in English), opened in **YouTube AdFree** (install it from the Store) **in its TV screen**, not the website. *Bluey* and
+    *Ms Rachel* take turns among videos seen playing on a TV, since YouTube AdFree refuses some ("this video is not available"); other channels
+    open one about a week old (no live streams, Shorts or premieres), or the ones you choose: `Name|UC…|VIDEOID,VIDEOID`.
     **Add a channel from the TV, no computer:** press **+**, type the name (or @name) with the TV's keyboard and press Enter; the TV
     looks it up on YouTube and you pick the channel with the remote. **Hold OK** (or the Magic Remote's wheel, with the pointer on
     screen) on a channel to *Open*, *Move left/right* or *Remove*
@@ -843,7 +844,9 @@ de LG, y **todo se puede deshacer**.
 - **Pestañas del inicio:** **Personalizado** (la primera), **Continuar viendo**, Explorar, Películas y Series.
   - **Personalizado:** accesos directos con portada a canales de YouTube para los niños (Bluey, Sofia the First, Minnie's Bow-Toons y
     Ms Rachel, siempre en inglés), que se abren en **YouTube AdFree** (se instala desde la Tienda) **en su pantalla de TV**, no en la
-    web. Un canal abre su vídeo más reciente que ya se puede ver (se salta los directos y los estrenos que aún no han empezado).
+    web. *Bluey* y *Ms Rachel* van rotando entre vídeos comprobados en una tele, porque YouTube AdFree rechaza algunos («Este vídeo no está
+    disponible»); los demás canales abren uno de hace más o menos una semana (sin directos, Shorts ni estrenos), o los que tú elijas:
+    `Nombre|UC…|IDVIDEO,IDVIDEO`.
     **Añadir un canal desde la tele, sin ordenador:** pulsa el **+**, escribe el nombre (o el @nombre) con el teclado de la tele y
     pulsa Intro; la tele lo busca en YouTube y eliges el canal con el mando. **Mantén OK** (o la ruedecita del Magic Remote, con el
     puntero en pantalla) sobre un canal para *Abrir*, *Mover a la

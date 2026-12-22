@@ -3,6 +3,15 @@
 FreeTV's version is the one in `home/appinfo.json`; the TV shows it while FreeTV starts (`home/splash.png`) and at the
 bottom of *Home Settings*. Every change is also in the git history of `main`.
 
+## 2.22.1 (2026-12-22)
+
+- **Bluey and Ms Rachel play again.** They said "this video is not available": YouTube AdFree refuses some videos, nearly always the newest, which
+  FreeTV opened. Now they take turns among videos seen playing on a TV. Your own channels can say which ones too
+  (`Name|UC…|VIDEOID,VIDEOID` in `kids_channels`); the others open one about a week old, never a Short or a live stream, which YouTube may still refuse.
+  In the published FreeTV these two only opened YouTube: they open a video, and get their picture, too.
+- **An update from GitHub keeps your own channels** (`kids_channels`) and their pictures, like the rest of your settings.
+- Tested on an LG OLED with YouTube AdFree (Cobalt 2.0.1).
+
 ## 2.22.0 (2026-12-22)
 
 FreeTV started from [Free My TV](https://github.com/simbasjungles/free-my-tv) (MIT) and that project kept going. This version brings

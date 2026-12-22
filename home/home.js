@@ -507,7 +507,16 @@
   /** The Custom tab: one cover per YouTube shortcut (kids_channels.py puts the pictures there), then "+" (LG). */
   /** The shortcuts in the person's order, without the ones they took away; new ones from the configuration go at the end. */
   /** The shortcuts from the configuration (kids_channels.py) and the ones added on the TV. */
-  function allChannels() { return ((window.CONFIG && CONFIG.channels) || []).concat(Prefs.chanExtra()); }
+  function allChannels() {
+    var seen = Prefs.chanSeen(), all = ((window.CONFIG && CONFIG.channels) || []).concat(Prefs.chanExtra());
+    all.forEach(function (c) {
+      var s = seen[c.key];
+      if (!s || c.kind === 'video') return;
+      if (s.latest && !c.plays) c.latest = s.latest;
+      if (!c.thumb && s.thumb) c.thumb = s.thumb;
+    });
+    return all;
+  }
 
   function channelList() {
     var all = allChannels(), hidden = Prefs.chanHidden(), order = Prefs.chanOrder(), out = [], i, j;
@@ -3421,11 +3430,23 @@
       return;
     }
     remember('chan:' + c.key, c.title);
+    if (c.kind !== 'video' && !c.latest && !c.plays && TV.name === 'webos') { toast(c.title + '…'); refreshLatest(c, function () { playChannel(c, youtube); }); return; }   // never looked up yet
+    playChannel(c, youtube);
     refreshLatest(c);
+  }
+
+  function playChannel(c, youtube) {
     // contentTarget: YouTube AdFree adds these parameters to its TV screen (youtube.com/tv). A full youtube.com address would open the
-    // desktop website instead. A channel opens its newest video that plays now (with the uploads playlist after it, it did not load); with no
+    // desktop website instead. A channel opens a recent video (with the uploads playlist after it, it did not load); with no
     // video known, just the app.
-    var target = c.kind === 'video' ? 'v=' + c.id : c.latest ? 'v=' + c.latest : '';
+    var video = c.kind === 'video' ? c.id : c.latest;
+    if (c.kind !== 'video' && c.plays && c.plays.length) {   // videos known to play on the TV, in turns (kids_channels.py)
+      var turns = Prefs.opt('chanTurn', {}) || {}, turn = turns[c.key] || 0;
+      video = c.plays[turn % c.plays.length];
+      turns[c.key] = (turn + 1) % c.plays.length;
+      Prefs.set('chanTurn', turns);
+    }
+    var target = video ? 'v=' + video : '';
     TV.launch(youtube, target ? {contentTarget: target} : {}, function (ok) {
       if (!ok) toast(tr('Não deu para abrir ', "Couldn't open ", 'No se pudo abrir ') + c.title);
     });
@@ -3541,13 +3562,17 @@
     toast(c.title + ': ' + tr('adicionado', 'added', 'añadido'));
   }
 
-  /** A channel added on the TV keeps its newest video up to date for the next time it is opened. */
-  function refreshLatest(c) {
-    if (!c.added) return;
+  /** Looks up which video of the channel plays (store-service/youtube.js), for the next time it is opened. */
+  function refreshLatest(c, then) {
+    if (c.kind === 'video' || TV.name !== 'webos') return;
     svcCall('channels', {query: c.id}, function (r) {
-      var v = r && r.returnValue && r.channels && r.channels[0] && r.channels[0].latest;
-      if (!v || v === c.latest) return;
-      Prefs.set('chanExtra', Prefs.chanExtra().map(function (x) { if (x.key === c.key) x.latest = v; return x; }));
+      var f = r && r.returnValue && r.channels && r.channels[0], seen = Prefs.chanSeen(), v = f && f.latest;
+      if (v && (v !== c.latest || !seen[c.key])) {
+        c.latest = v;
+        seen[c.key] = {latest: v, thumb: /^https:\/\//.test(f.thumb || '') ? f.thumb : ''};
+        Prefs.set('chanSeen', seen);
+      }
+      if (then) then();
     });
   }
 

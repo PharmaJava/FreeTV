@@ -12,7 +12,7 @@ var CONFIG = window.CONFIG || {};
 // build's settings are kept in fmtv.cfg (backed up on the TV with the rest, see home.js), and a build without them takes them back.
 (function () {
   var KEYS = ['tmdbKey', 'tmdbRegion', 'latitude', 'longitude', 'city', 'language', 'currency', 'temperature', 'showCrypto', 'hideAnimation', 'communityHost', 'hideServices',
-    'theme', 'kidsPicks', 'hideApps', 'shelfApps', 'watchmodeKey', 'rpdbKey', 'traktClientId'];
+    'theme', 'kidsPicks', 'hideApps', 'shelfApps', 'watchmodeKey', 'rpdbKey', 'traktClientId', 'channels'];
   try {
     var mine = !!(CONFIG.tmdbKey || CONFIG.city);   // (a release's package has neither)
     if (mine) {
@@ -22,6 +22,7 @@ var CONFIG = window.CONFIG || {};
     } else {
       var saved = JSON.parse(localStorage.getItem('fmtv.cfg') || 'null');
       if (saved && typeof saved === 'object') KEYS.forEach(function (k) { if (saved[k] !== undefined) CONFIG[k] = saved[k]; });
+      if (saved && saved.channels instanceof Array) CONFIG.channels.forEach(function (c) { c.thumb = c.cover || ''; });   // their pictures were files of that build
     }
   } catch (e) {}
 })();
@@ -130,6 +131,8 @@ var Prefs = (function () {
     chanOrder: function () { var r = pick('chanOrder', []); return r instanceof Array ? r : []; },
     /** Channels added from the TV itself (searched on YouTube by the store service): [{key, title, kind, id, thumb, latest, added}]. */
     chanExtra: function () { var r = pick('chanExtra', []); return r instanceof Array ? r : []; },
+    /** What YouTube said last of each channel: {key: {latest, thumb}} (home.js refreshLatest). */
+    chanSeen: function () { var r = pick('chanSeen', {}); return r && typeof r === 'object' ? r : {}; },
     chanHidden: function () { var r = pick('chanHidden', []); return r instanceof Array ? r : []; },
     /** What was opened from FreeTV lately, newest first: [{id: 'app:<id>' or 'chan:<key>', title, at}] ("Continue watching"). */
     recent: function () { var r = pick('recent', []); return r instanceof Array ? r : []; },

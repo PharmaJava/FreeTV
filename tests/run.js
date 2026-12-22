@@ -1023,5 +1023,31 @@ Promise.resolve()
     });
   })
   .then(function () {
+    return ok('YouTube channels: a video a week old, no Shorts, live streams or premieres; settings kept over a public update', async function () {
+      var https = require('https'), real = https.get, asked = [], empty = false;
+      function entry(id, days, title, views, short) {
+        return '<entry><yt:videoId>' + id + '</yt:videoId><title>' + title + '</title><link href="https://www.youtube.com/' + (short ? 'shorts/' : 'watch?v=') + id + '"/><published>' +
+          new Date(Date.now() - days * 864e5).toISOString() + '</published><media:statistics views="' + views + '"/></entry>';
+      }
+      var xml = '<feed>' + entry('premiere001', 0, 'Soon', 0) + entry('newest00001', 1, 'New', 9) + entry('short000001', 8, 'Short', 9, true) + entry('live0000001', 8, '\uD83D\uDD34 Live', 9) +
+        entry('weekold0001', 9, 'Old', 9) + entry('older000001', 20, 'Older', 9) + '</feed>', only = '<feed>' + entry('newest00001', 1, 'New', 9) + entry('threedays01', 3, 'Three', 9) + '</feed>';
+      https.get = function (o, cb) {
+        var E = require('events'), res = new E(), body = /UULF/.test(o.path) && empty ? '<feed></feed>' : empty ? only : xml;
+        asked.push(o.path); res.statusCode = 200; res.headers = {}; res.resume = function () {};
+        setTimeout(function () { cb(res); res.emit('data', Buffer.from(body)); res.emit('end'); }, 1);
+        var q = new E(); q.setTimeout = function () {}; return q;
+      };
+      try {
+        var y = require(path.join(root, 'store-service', 'youtube.js')), id = 'UC' + 'a'.repeat(22);
+        assert.strictEqual(await new Promise(function (d) { y.latest(id, d); }), 'weekold0001');
+        assert.ok(/playlist_id=UULFa/.test(asked[0]), 'the plain videos first');
+        empty = true;
+        assert.strictEqual(await new Promise(function (d) { y.latest(id, d); }), 'threedays01', 'nothing a week old: the oldest there is');
+        assert.ok(/channel_id=UCa/.test(asked[2]), 'then the whole channel');
+      } finally { https.get = real; }
+      assert.ok(/'traktClientId', 'channels'\]/.test(fs.readFileSync(path.join(root, 'home', 'data.js'), 'utf8')), 'the channels are kept too');
+    });
+  })
+  .then(function () {
     console.log('\n' + passed + ' checks passed' + (process.exitCode ? ', some FAILED' : ''));
   });

@@ -12,6 +12,8 @@ var CHANNEL_ID = /^UC[A-Za-z0-9_-]{22}$/;
 var HEADERS = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) FreeTV', 'Accept-Language': 'en-US,en;q=0.9', 'Cookie': 'CONSENT=YES+1; SOCS=CAI'};
 var LIVE = '🔴';   // the red circle YouTube channels put in the title of a live stream
 
+var OLD_ENOUGH = 7 * 864e5;
+
 function get(url, done, hops) {
   var options = require('url').parse(url);   // Node 8 (the TV's) has no https.get(url, options, callback)
   options.headers = HEADERS;
@@ -67,18 +69,27 @@ function meta(html, prop) {
   return m ? m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
 }
 
-/** The channel's newest video that plays now (its RSS feed), or ''. A live stream (marked with the red circle) or a premiere that has
-    not started (0 views) does not open in YouTube's TV screen, so those are skipped. */
+/** A recent video of the channel (its RSS feed), or ''. YouTube AdFree says "this video is not available" to some videos, always the same
+    ones, and nothing public tells which: on 2026-12-22 to all five of the last three days and to one of the six older ones tried. So: one
+    a week old, or the oldest in the feed.
+    Live streams (the red circle), Shorts and premieres that have not started (0 views) are skipped. */
 function latest(id, done) {
-  get('https://www.youtube.com/feeds/videos.xml?channel_id=' + id, function (err, xml) {
-    var entries = (!err && xml || '').split('<entry>').slice(1), i;
+  // UULF…: the channel's list of plain videos, without the live streams and Shorts; the whole channel when there is none
+  feed('playlist_id=UULF' + id.slice(2), function (v) { if (v) done(v); else feed('channel_id=' + id, done); });
+}
+
+function feed(which, done) {
+  get('https://www.youtube.com/feeds/videos.xml?' + which, function (err, xml) {
+    var entries = (!err && xml || '').split('<entry>').slice(1), i, best = '';
     for (i = 0; i < entries.length; i++) {
       var vid = /<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/.exec(entries[i]);
       var views = /<media:statistics views="(\d+)"/.exec(entries[i]);
-      var title = /<title>([\s\S]*?)<\/title>/.exec(entries[i]);
-      if (vid && views && +views[1] > 0 && (title ? title[1] : '').indexOf(LIVE) < 0) { done(vid[1]); return; }
+      var title = /<title>([\s\S]*?)<\/title>/.exec(entries[i]), at = /<published>([^<]+)</.exec(entries[i]);
+      if (!vid || !views || !(+views[1] > 0) || (title ? title[1] : '').indexOf(LIVE) >= 0 || entries[i].indexOf('/shorts/') >= 0) continue;
+      best = vid[1];
+      if (at && Date.now() - Date.parse(at[1]) >= OLD_ENOUGH) break;
     }
-    done('');
+    done(best);
   });
 }
 

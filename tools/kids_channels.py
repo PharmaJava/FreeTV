@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,11 +25,15 @@ BASE = os.environ.get('FREETV_YT_BASE', 'https://www.youtube.com')
 DISNEY_JR = 'UCNcdbMyA59zE-Vk668bKWOg'   # the "Disney Jr." channel
 # English-language channels only. Sofia the First and Minnie's Bow-Toons are shows on the Disney Jr. channel, not channels of their
 # own, so they are shortcuts to a full-length video of the show; it is used only if the page confirms the video is Disney Jr.'s.
+# plays: videos of the channel seen playing on an LG OLED (YouTube AdFree, 2026-12-22), opened in turns. The TV's YouTube refuses many
+# others ("this video is not available") that play in a browser, always the same ones, and nothing public tells them apart.
 DEFAULTS = [
-    {'key': 'bluey', 'title': 'Bluey', 'kind': 'channel', 'id': 'UCVzLLZkDuFGAE2BGdBuBNBg'},
+    {'key': 'bluey', 'title': 'Bluey', 'kind': 'channel', 'id': 'UCVzLLZkDuFGAE2BGdBuBNBg',
+     'plays': ['Dffd5pxKRh8', 'QAAoZOmkFQQ', 'xHEtGfkT7fs']},
     {'key': 'sofia', 'title': 'Sofia the First', 'kind': 'video', 'id': 'jzRE0HXm9NY', 'owner': DISNEY_JR},
     {'key': 'minnie', 'title': "Minnie's Bow-Toons", 'kind': 'video', 'id': '96k9TYXDMrA', 'owner': DISNEY_JR},
-    {'key': 'msrachel', 'title': 'Ms Rachel', 'kind': 'channel', 'id': 'UCG2CL6EUjG8TVT1Tpl9nJdg'},
+    {'key': 'msrachel', 'title': 'Ms Rachel', 'kind': 'channel', 'id': 'UCG2CL6EUjG8TVT1Tpl9nJdg',
+     'plays': ['OUkVaHNzNwY', 'P-QLrDbOl1E', 'w264Mn-2MnQ']},
 ]
 CHANNEL_ID = re.compile(r'^UC[A-Za-z0-9_-]{22}$')
 VIDEO_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
@@ -48,6 +53,11 @@ def parse_extra(value):
         title, ref = [x.strip() for x in part.split('|', 1)]
         title = re.sub(r'[<>"\\]', '', title)[:40]
         entry = {'key': slug(title), 'title': title}
+        if '|' in ref:   # Name|UC…|VIDEOID,VIDEOID: the videos of the channel to open, in turns
+            ref, plays = [x.strip() for x in ref.split('|', 1)]
+            entry['plays'] = [v.strip() for v in plays.split(',') if v.strip()]
+            if not entry['plays'] or not all(VIDEO_ID.match(v) for v in entry['plays']):
+                sys.exit('config.properties: "%s" needs video ids after the second | (got "%s")' % (title, plays))
         if CHANNEL_ID.match(ref):
             entry.update(kind='channel', id=ref)
         elif ref.startswith('video:') and VIDEO_ID.match(ref[6:]):
@@ -88,6 +98,8 @@ def for_build(extra_value):
     for e in all_entries(extra_value):
         s = read_status(e['key'])
         item = {'key': e['key'], 'title': e['title'], 'kind': e['kind'], 'id': e.get('id', '')}
+        if e.get('plays') and e['kind'] == 'channel':
+            item['plays'] = e['plays']
         if s is not None:
             if not s.get('ok'):
                 continue
@@ -96,6 +108,8 @@ def for_build(extra_value):
                 item['latest'] = s['latest']
             if s.get('thumb') and os.path.exists(os.path.join(WORK, s['thumb'])):
                 item['thumb'] = 'channels/' + s['thumb']
+            if (s.get('cover') or '').startswith('https://'):
+                item['cover'] = s['cover']   # the same picture on YouTube, for when an update from GitHub (without them) comes over this build
         elif e['kind'] == 'video' or not item['id']:
             continue
         out.append(item)
@@ -124,19 +138,27 @@ def page_channel_id(html):
 
 
 def latest_video(channel_id):
-    """The channel's newest video that plays now (its public RSS feed), or ''. A live stream (marked 🔴) or a premiere that has not
-    started (0 views) does not open in YouTube's TV screen, so those are skipped."""
-    try:
-        feed = get('%s/feeds/videos.xml?channel_id=%s' % (BASE, channel_id))
-    except Exception:
-        return ''
+    """A recent video of the channel (its public RSS feed), or '': one a week old, or the oldest in the feed, since YouTube AdFree
+    refused every one of the last three days (and some older). No live streams (🔴), Shorts or premieres (0 views). As store-service/youtube.js."""
+    best, week = '', time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(time.time() - 7 * 86400))
+    feed = ''
+    for which in ('playlist_id=UULF' + channel_id[2:], 'channel_id=' + channel_id):   # UULF…: only the plain videos
+        try:
+            feed = get('%s/feeds/videos.xml?%s' % (BASE, which))
+        except Exception:
+            continue
+        if '<entry>' in feed:
+            break
     for entry in re.findall(r'<entry>(.*?)</entry>', feed, re.S):
         vid = re.search(r'<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>', entry)
         views = re.search(r'<media:statistics views="(\d+)"', entry)
         title = re.search(r'<title>(.*?)</title>', entry, re.S)
-        if vid and views and int(views.group(1)) > 0 and '🔴' not in (title.group(1) if title else ''):
-            return vid.group(1)
-    return ''
+        at = re.search(r'<published>([^<]{19})', entry)
+        if vid and views and int(views.group(1)) > 0 and '🔴' not in (title.group(1) if title else '') and '/shorts/' not in entry:
+            best = vid.group(1)
+            if at and at.group(1) <= week:
+                break
+    return best
 
 
 def check(entry):
@@ -164,6 +186,7 @@ def check(entry):
         image = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % entry['id']
     elif entry['kind'] == 'channel' and image:
         image = re.sub(r'=s\d+[^/]*$', '=s512-c-k-c0x00ffffff-no-rj', image)
+    status['cover'] = image
     if image.startswith('https://') or (BASE != 'https://www.youtube.com' and image.startswith('http://')):
         try:
             data, kind = get(image, binary=True)
