@@ -44,13 +44,13 @@
    "id": "org.jellyfin.androidtv",
    "minSdk": 23,
    "repo": "jellyfin/jellyfin-androidtv",
-   "sha256": "c7e2c84f916a43d8403b117d64cfd289d0fac16fa86233e9aa06acdf90ac9701",
-   "size": 29957352,
-   "tag": "v0.20.2",
+   "sha256": "db5c41231de546b9444c2a24d4c6b754f8479ce40bdfce1928ee3261fa00914a",
+   "size": 29957351,
+   "tag": "v0.20.3",
    "title": "Jellyfin",
-   "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.2/jellyfin-androidtv-v0.20.2-release.apk",
-   "version": "0.20.2",
-   "versionCode": 200299
+   "url": "https://github.com/jellyfin/jellyfin-androidtv/releases/download/v0.20.3/jellyfin-androidtv-v0.20.3-release.apk",
+   "version": "0.20.3",
+   "versionCode": 200399
   },
   {
    "desc": [
