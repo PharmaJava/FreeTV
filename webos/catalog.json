@@ -33,13 +33,13 @@
    "stars": 317,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.146",
+    "version": "0.9.148",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.131/com.couchsubs.tv_0.9.146_all.ipk",
-    "ipkSize": 233644,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.132/com.couchsubs.tv_0.9.148_all.ipk",
+    "ipkSize": 234632,
     "ipkHash": {
-     "sha256": "e7c50999482feb4ce9f704d4ad145d97bbdd83fc23c135aeb4cb0fd8b63adfcc"
+     "sha256": "5988744dbc836a40d7a741dbbd40b48e6023ea2c6273909cefd15ccd87755526"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 133,
+   "stars": 135,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.4.7",
+    "version": "2.5.1",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.4.7/apl-tv-lg-webos.ipk",
-    "ipkSize": 2146030,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.5.1/apl-tv-lg-webos.ipk",
+    "ipkSize": 2917086,
     "ipkHash": {
-     "sha256": "af37230a09e3f1f2e0251e3409b9ec4a549b2bb692a68eed8f09479cde98ce09"
+     "sha256": "8eec5cb3dc24c5953aeea4b684be03475a66caf81b3bdc3fab28bc2ec409d7de"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -96,7 +96,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 114,
+   "stars": 115,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -118,16 +118,16 @@
    "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
    "github": true,
    "repo": "github.com/chiotas/lightkeeper",
-   "stars": 111,
+   "stars": 113,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
-    "version": "1.1.3",
+    "version": "1.1.5",
     "title": "Lightkeeper",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.3/io.github.chiotas.lightkeeper_1.1.3_all.ipk",
-    "ipkSize": 7486416,
+    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.5/io.github.chiotas.lightkeeper_1.1.5_all.ipk",
+    "ipkSize": 7486822,
     "ipkHash": {
-     "sha256": "333619da3b85947c2fae728ecba1c38a4e00b9914f692c47cda54a793993becd"
+     "sha256": "b522ab5cf004b410c5617f8811f035868a17f0204ac7ce8ef6b4e8d90bc8984a"
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
@@ -143,13 +143,13 @@
    "stars": 110,
    "manifest": {
     "id": "app.torsher.webos",
-    "version": "1.11.0",
+    "version": "1.12.0",
     "title": "Torsher",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.11.0/app.torsher.webos_1.11.0_all.ipk",
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.12.0/app.torsher.webos_1.12.0_all.ipk",
     "ipkSize": 199432,
     "ipkHash": {
-     "sha256": "0aedd7602fc6dda46ac109539d177109138cc06f55c3206b916c62f339d50d17"
+     "sha256": "f316c41b0043428459a73b7c9f110d772b42d7272b81e19dbf6b947b3c7af35c"
     },
     "sourceUrl": "https://github.com/torsher-app/torsher",
     "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
@@ -162,7 +162,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 104,
+   "stars": 106,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.247",
@@ -297,13 +297,13 @@
    "stars": 82,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
-    "version": "4.8.3",
+    "version": "4.9.3",
     "title": "StremCompat",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.8.3/StremCompat-v4.8.3-1080p.ipk",
-    "ipkSize": 6746602,
+    "ipkUrl": "https://github.com/StremCompat/webos/releases/download/v4.9.3/StremCompat-v4.9.3-1080p.ipk",
+    "ipkSize": 7073448,
     "ipkHash": {
-     "sha256": "cb4a3f337f4d97eafa02460b8298937c558023101e851a351b1a8d387019094f"
+     "sha256": "cbb2857fb9b109ae8e52a5a3dcd460e53bbfac93d6305358337433b202a37bba"
     },
     "sourceUrl": "https://github.com/StremCompat/webos",
     "appDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or LG."
@@ -360,7 +360,7 @@
    "shortDescription": "Minimalist home-screen launcher for LG webOS TVs (webOS 6 / Chrome 79). No root required.",
    "github": true,
    "repo": "github.com/partridgeworks/webos-launcher",
-   "stars": 61,
+   "stars": 62,
    "manifest": {
     "id": "works.partridge.webos-launcher",
     "version": "1.0.0",
@@ -382,7 +382,7 @@
    "shortDescription": "Rootless IPTV player for LG webOS TVs, designed for Developer Mode deployment.",
    "github": true,
    "repo": "github.com/ZUI-WebOS/ZUI-IPTV-Player",
-   "stars": 23,
+   "stars": 24,
    "manifest": {
     "id": "com.zui.player",
     "version": "1.0.1",
@@ -395,6 +395,28 @@
     },
     "sourceUrl": "https://github.com/ZUI-WebOS/ZUI-IPTV-Player",
     "appDescription": "Rootless IPTV player for LG webOS TVs, designed for Developer Mode deployment."
+   }
+  },
+  {
+   "id": "com.israeltv.plus",
+   "title": "ישראל TV פלוס",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.israeltv.plus.png",
+   "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
+   "github": true,
+   "repo": "github.com/dor2500/israel-tv-plus",
+   "stars": 22,
+   "manifest": {
+    "id": "com.israeltv.plus",
+    "version": "4.9.8",
+    "title": "ישראל TV פלוס",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
+    "ipkSize": 32431906,
+    "ipkHash": {
+     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
+    },
+    "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
+    "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
    }
   },
   {
@@ -439,28 +461,6 @@
     },
     "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
     "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
-   }
-  },
-  {
-   "id": "com.israeltv.plus",
-   "title": "ישראל TV פלוס",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.israeltv.plus.png",
-   "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
-   "github": true,
-   "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 21,
-   "manifest": {
-    "id": "com.israeltv.plus",
-    "version": "4.9.8",
-    "title": "ישראל TV פלוס",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
-    "ipkSize": 32431906,
-    "ipkHash": {
-     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
-    },
-    "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
-    "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
    }
   },
   {
