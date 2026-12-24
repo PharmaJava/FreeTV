@@ -10,13 +10,13 @@
    "id": "tv.stremioorigin.app",
    "minSdk": 24,
    "repo": "PharmaJava/webos",
-   "sha256": "c74cf48b191af07df75c048cae736e315de29b282b0899bf8f64886457590a98",
-   "size": 17814932,
-   "tag": "android-tv-v1.7.4",
+   "sha256": "b06ad0d72191689cc7556556d463c5ff5d46d2d9cbee4891120d7d890acd1626",
+   "size": 17823156,
+   "tag": "android-tv-v1.7.6",
    "title": "Stremio Claude",
-   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.7.4/StremioClaude-AndroidTV-1.7.4.apk",
-   "version": "1.7.4",
-   "versionCode": 10704
+   "url": "https://github.com/PharmaJava/webos/releases/download/android-tv-v1.7.6/StremioClaude-AndroidTV-1.7.6.apk",
+   "version": "1.7.6",
+   "versionCode": 10706
   },
   {
    "desc": [
