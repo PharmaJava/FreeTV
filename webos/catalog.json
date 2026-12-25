@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 762,
+   "stars": 766,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,7 +30,7 @@
    "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
    "github": true,
    "repo": "github.com/tolgakurtuluss/awesome-webos",
-   "stars": 446,
+   "stars": 448,
    "manifest": {
     "id": "com.tk.awesomewebos",
     "version": "0.1.0",
@@ -52,16 +52,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 317,
+   "stars": 316,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.149",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.133/com.couchsubs.tv_0.9.149_all.ipk",
-    "ipkSize": 234860,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.134/com.couchsubs.tv_0.9.149_all.ipk",
+    "ipkSize": 234862,
     "ipkHash": {
-     "sha256": "a69e0b52c1cc702e82d6922135d3f3b2c3b771b55719a78d29008dc82221d4e7"
+     "sha256": "07166ff5b4bf1af034177e23d92d4267c1d6b800895986259f0932806af6d127"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 231,
+   "stars": 311,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "2.5.7",
+    "version": "2.5.9",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.5.7/apl-tv-lg-webos.ipk",
-    "ipkSize": 3078516,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.5.9/apl-tv-lg-webos-4k.ipk",
+    "ipkSize": 3118058,
     "ipkHash": {
-     "sha256": "afff04081dee1c85e7e34b3e84cb8e5d831763af06a7ecbcf6c2f6ae87d3a757"
+     "sha256": "fbf7126c6512fb3c0f1f9144f1278958eb41626a34cc5cb493913ebc18b92ff6"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -102,7 +102,7 @@
     "version": "1.0.0",
     "title": "Crunchyroll",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.3.1/com.difix.crunchyroll_1.0.0_all.ipk",
+    "ipkUrl": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.3.2/crunchyroll_1.3.2_lg.ipk",
     "ipkSize": 72076,
     "ipkHash": {
      "sha256": "af8218f0cdbe161d5fb28b80e1f2a3ba5791501a4004fe75f1e294b4ade2a29e"
@@ -118,7 +118,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 117,
+   "stars": 118,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -131,6 +131,28 @@
     },
     "sourceUrl": "https://github.com/funnymataleao/luma-webos-launcher",
     "appDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assistant. Native Rust + OpenGL ES."
+   }
+  },
+  {
+   "id": "app.torsher.webos",
+   "title": "Torsher",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
+   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
+   "github": true,
+   "repo": "github.com/torsher-app/torsher",
+   "stars": 117,
+   "manifest": {
+    "id": "app.torsher.webos",
+    "version": "1.12.0",
+    "title": "Torsher",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.12.0/app.torsher.webos_1.12.0_all.ipk",
+    "ipkSize": 199432,
+    "ipkHash": {
+     "sha256": "f316c41b0043428459a73b7c9f110d772b42d7272b81e19dbf6b947b3c7af35c"
+    },
+    "sourceUrl": "https://github.com/torsher-app/torsher",
+    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
    }
   },
   {
@@ -153,28 +175,6 @@
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
-   }
-  },
-  {
-   "id": "app.torsher.webos",
-   "title": "Torsher",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
-   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
-   "github": true,
-   "repo": "github.com/torsher-app/torsher",
-   "stars": 111,
-   "manifest": {
-    "id": "app.torsher.webos",
-    "version": "1.12.0",
-    "title": "Torsher",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.12.0/app.torsher.webos_1.12.0_all.ipk",
-    "ipkSize": 199432,
-    "ipkHash": {
-     "sha256": "f316c41b0043428459a73b7c9f110d772b42d7272b81e19dbf6b947b3c7af35c"
-    },
-    "sourceUrl": "https://github.com/torsher-app/torsher",
-    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
    }
   },
   {
@@ -272,7 +272,7 @@
    "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
    "github": true,
    "repo": "github.com/silirim/VodMax",
-   "stars": 89,
+   "stars": 90,
    "manifest": {
     "id": "app.vodmax.client",
     "version": "0.6.25",
@@ -382,7 +382,7 @@
    "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a",
    "github": true,
    "repo": "github.com/foxi69/youtube-webos",
-   "stars": 70,
+   "stars": 71,
    "manifest": {
     "id": "io.github.foxi69.foxtended",
     "version": "1.0.1",
@@ -517,13 +517,13 @@
    "stars": 20,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.5.0/io.github.andreswhr.octane.twitch_0.5.0_arm.ipk",
-    "ipkSize": 2340360,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.6.0/io.github.andreswhr.octane.twitch_0.6.0_arm.ipk",
+    "ipkSize": 2365154,
     "ipkHash": {
-     "sha256": "ffa79f5349bfd9558b65811b515f75f7b77f7839bef9cb2f40bff549ad793803"
+     "sha256": "6aaf86695b583bb7368a1832b29202f3557f988dca5bcd6a21836a33fcd8812d"
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
