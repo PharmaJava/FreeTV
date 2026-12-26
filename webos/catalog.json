@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 766,
+   "stars": 768,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,19 +30,41 @@
    "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
    "github": true,
    "repo": "github.com/tolgakurtuluss/awesome-webos",
-   "stars": 448,
+   "stars": 452,
    "manifest": {
     "id": "com.tk.awesomewebos",
-    "version": "0.1.0",
+    "version": "0.2.1",
     "title": "Awesome webOS",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v0.1.0/com.tk.awesomewebos_0.1.0_all.ipk",
-    "ipkSize": 21208,
+    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v0.2.1/com.tk.awesomewebos_0.2.1_all.ipk",
+    "ipkSize": 46266,
     "ipkHash": {
-     "sha256": "cb56c2c7cd58ccd9c8250abff995d555c660c15fb82bb072cd52bb078decb5f4"
+     "sha256": "761d82b0871fc239310245ac64a09263fa9e1b86f40813a76da1dfcd891e6f0e"
     },
     "sourceUrl": "https://github.com/tolgakurtuluss/awesome-webos",
     "appDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs."
+   }
+  },
+  {
+   "id": "com.knikt.apltv",
+   "title": "APL TV",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
+   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
+   "github": true,
+   "repo": "github.com/Knikt/APL-TV",
+   "stars": 329,
+   "manifest": {
+    "id": "com.knikt.apltv",
+    "version": "3.1.0",
+    "title": "APL TV",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.1.0/apl-tv-lg-webos-4k.ipk",
+    "ipkSize": 5050046,
+    "ipkHash": {
+     "sha256": "9e4538a30cc2a691393bf3e925210aecc9afd224f1460f41d15609fc90420213"
+    },
+    "sourceUrl": "https://github.com/Knikt/APL-TV",
+    "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
    }
   },
   {
@@ -55,38 +77,16 @@
    "stars": 316,
    "manifest": {
     "id": "com.couchsubs.tv",
-    "version": "0.9.149",
+    "version": "0.9.150",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.134/com.couchsubs.tv_0.9.149_all.ipk",
-    "ipkSize": 234862,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.135/com.couchsubs.tv_0.9.150_all.ipk",
+    "ipkSize": 237302,
     "ipkHash": {
-     "sha256": "07166ff5b4bf1af034177e23d92d4267c1d6b800895986259f0932806af6d127"
+     "sha256": "89c6084cb0c41e3323a8b968ff5ab290e1dce3fc92ebc28388690274ff6c91b3"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
-   }
-  },
-  {
-   "id": "com.knikt.apltv",
-   "title": "APL TV",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.knikt.apltv.png",
-   "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
-   "github": true,
-   "repo": "github.com/Knikt/APL-TV",
-   "stars": 311,
-   "manifest": {
-    "id": "com.knikt.apltv",
-    "version": "2.5.9",
-    "title": "APL TV",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v2.5.9/apl-tv-lg-webos-4k.ipk",
-    "ipkSize": 3118058,
-    "ipkHash": {
-     "sha256": "fbf7126c6512fb3c0f1f9144f1278958eb41626a34cc5cb493913ebc18b92ff6"
-    },
-    "sourceUrl": "https://github.com/Knikt/APL-TV",
-    "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
    }
   },
   {
@@ -112,6 +112,28 @@
    }
   },
   {
+   "id": "app.torsher.webos",
+   "title": "Torsher",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
+   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
+   "github": true,
+   "repo": "github.com/torsher-app/torsher",
+   "stars": 118,
+   "manifest": {
+    "id": "app.torsher.webos",
+    "version": "1.12.0",
+    "title": "Torsher",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.12.0/app.torsher.webos_1.12.0_all.ipk",
+    "ipkSize": 199432,
+    "ipkHash": {
+     "sha256": "f316c41b0043428459a73b7c9f110d772b42d7272b81e19dbf6b947b3c7af35c"
+    },
+    "sourceUrl": "https://github.com/torsher-app/torsher",
+    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
+   }
+  },
+  {
    "id": "com.denisefremov.luma.player",
    "title": "Luma Player",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.denisefremov.luma.player.png",
@@ -134,28 +156,6 @@
    }
   },
   {
-   "id": "app.torsher.webos",
-   "title": "Torsher",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.torsher.webos.png",
-   "shortDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their",
-   "github": true,
-   "repo": "github.com/torsher-app/torsher",
-   "stars": 117,
-   "manifest": {
-    "id": "app.torsher.webos",
-    "version": "1.12.0",
-    "title": "Torsher",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/torsher-app/torsher/releases/download/v1.12.0/app.torsher.webos_1.12.0_all.ipk",
-    "ipkSize": 199432,
-    "ipkHash": {
-     "sha256": "f316c41b0043428459a73b7c9f110d772b42d7272b81e19dbf6b947b3c7af35c"
-    },
-    "sourceUrl": "https://github.com/torsher-app/torsher",
-    "appDescription": "Your home cinema in one container: a TV showcase, your own library, playback while the file downloads, and new episodes that arrive on their own. Self-hosted, built for the TV first."
-   }
-  },
-  {
    "id": "io.github.chiotas.lightkeeper",
    "title": "Lightkeeper",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.chiotas.lightkeeper.png",
@@ -165,13 +165,13 @@
    "stars": 114,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
-    "version": "1.1.5",
+    "version": "1.1.6",
     "title": "Lightkeeper",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.5/io.github.chiotas.lightkeeper_1.1.5_all.ipk",
-    "ipkSize": 7486822,
+    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.6/io.github.chiotas.lightkeeper_1.1.6_all.ipk",
+    "ipkSize": 7488646,
     "ipkHash": {
-     "sha256": "b522ab5cf004b410c5617f8811f035868a17f0204ac7ce8ef6b4e8d90bc8984a"
+     "sha256": "d1bced22bacd4dbd068818057c4fb4f4228e1ecd15bc50ddb8cacac1a6208864"
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
@@ -338,7 +338,7 @@
    "shortDescription": "Stremio and Nuvio on older LG TVs (webOS 3 and newer). Unofficial, no root: Homebrew Channel install, live channels, addon store and Nuvio p",
    "github": true,
    "repo": "github.com/StremCompat/webos",
-   "stars": 83,
+   "stars": 84,
    "manifest": {
     "id": "io.github.alexesmm.legacytv",
     "version": "4.9.3",
@@ -451,13 +451,13 @@
    "stars": 23,
    "manifest": {
     "id": "com.israeltv.plus",
-    "version": "4.9.8",
+    "version": "4.10.2",
     "title": "ישראל TV פלוס",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.9.8/com.israeltv.plus_4.9.8_all.ipk",
-    "ipkSize": 32431906,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.10.2/com.israeltv.plus_4.10.2_all.ipk",
+    "ipkSize": 32435422,
     "ipkHash": {
-     "sha256": "d25ed040ddb2d36715e26b9c7a16ce6e0e99339ae8b3225a9ffb2b46f19ed23b"
+     "sha256": "dfff2c27fe656908b2804e871cf09b53ec60dfd15672b9e8452e89029c4fc448"
     },
     "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
     "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
