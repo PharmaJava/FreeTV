@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 768,
+   "stars": 771,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -25,21 +25,21 @@
   },
   {
    "id": "com.tk.awesomewebos",
-   "title": "Awesome webOS",
+   "title": "Awesome App Store",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.tk.awesomewebos.png",
    "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
    "github": true,
    "repo": "github.com/tolgakurtuluss/awesome-webos",
-   "stars": 452,
+   "stars": 456,
    "manifest": {
     "id": "com.tk.awesomewebos",
-    "version": "0.2.1",
-    "title": "Awesome webOS",
+    "version": "1.0.0",
+    "title": "Awesome App Store",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v0.2.1/com.tk.awesomewebos_0.2.1_all.ipk",
-    "ipkSize": 46266,
+    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v1.0.0/com.tk.awesomewebos_1.0.0_all.ipk",
+    "ipkSize": 73856,
     "ipkHash": {
-     "sha256": "761d82b0871fc239310245ac64a09263fa9e1b86f40813a76da1dfcd891e6f0e"
+     "sha256": "45cc3942cd3df10c0057ecee78080f095e5a3d195e4faa1325fa83163d45e715"
     },
     "sourceUrl": "https://github.com/tolgakurtuluss/awesome-webos",
     "appDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs."
@@ -52,16 +52,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 329,
+   "stars": 342,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "3.1.0",
+    "version": "3.5.0",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.1.0/apl-tv-lg-webos-4k.ipk",
-    "ipkSize": 5050046,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.5.0/apl-tv-lg-webos-4k.ipk",
+    "ipkSize": 5087450,
     "ipkHash": {
-     "sha256": "9e4538a30cc2a691393bf3e925210aecc9afd224f1460f41d15609fc90420213"
+     "sha256": "4e3beeace6c2ae8913760c585077ca1a8fbfa9b693e85585878271111e16a65a"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -165,13 +165,13 @@
    "stars": 114,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
-    "version": "1.1.6",
+    "version": "1.1.8",
     "title": "Lightkeeper",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.6/io.github.chiotas.lightkeeper_1.1.6_all.ipk",
-    "ipkSize": 7488646,
+    "ipkUrl": "https://github.com/chiotas/lightkeeper/releases/download/v1.1.8/io.github.chiotas.lightkeeper_1.1.8_all.ipk",
+    "ipkSize": 7492832,
     "ipkHash": {
-     "sha256": "d1bced22bacd4dbd068818057c4fb4f4228e1ecd15bc50ddb8cacac1a6208864"
+     "sha256": "2f403ec9f8c89ee6df094b11fe5ab5d36b25e0cf37d7165b6bcdfa200e90071d"
     },
     "sourceUrl": "https://github.com/chiotas/lightkeeper",
     "appDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse"
@@ -244,6 +244,28 @@
    }
   },
   {
+   "id": "app.vodmax.client",
+   "title": "VodMax",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.vodmax.client.png",
+   "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
+   "github": true,
+   "repo": "github.com/silirim/VodMax",
+   "stars": 91,
+   "manifest": {
+    "id": "app.vodmax.client",
+    "version": "0.6.25",
+    "title": "VodMax",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.25/app.vodmax.client_0.6.25_all.ipk",
+    "ipkSize": 19130,
+    "ipkHash": {
+     "sha256": "c7aaf3a6cb26cea9c5332cd8836978997ae53f29232d3f0a72c8abc0ddd4d7e4"
+    },
+    "sourceUrl": "https://github.com/silirim/VodMax",
+    "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
+   }
+  },
+  {
    "id": "com.spacesarmat.torrplayer",
    "title": "OMP",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.spacesarmat.torrplayer.png",
@@ -263,28 +285,6 @@
     },
     "sourceUrl": "https://github.com/spacesarmat/omp",
     "appDescription": "OMP - медиаплеер для LG webOS, Android TV, Android, Windows, macOS и Linux: фильмы и сериалы из TorrServer, телефон как пульт, поиск раздач и подписки на сериалы."
-   }
-  },
-  {
-   "id": "app.vodmax.client",
-   "title": "VodMax",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/app.vodmax.client.png",
-   "shortDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG gu",
-   "github": true,
-   "repo": "github.com/silirim/VodMax",
-   "stars": 90,
-   "manifest": {
-    "id": "app.vodmax.client",
-    "version": "0.6.25",
-    "title": "VodMax",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/silirim/VodMax/releases/download/v0.6.25/app.vodmax.client_0.6.25_all.ipk",
-    "ipkSize": 19130,
-    "ipkHash": {
-     "sha256": "c7aaf3a6cb26cea9c5332cd8836978997ae53f29232d3f0a72c8abc0ddd4d7e4"
-    },
-    "sourceUrl": "https://github.com/silirim/VodMax",
-    "appDescription": "Self-hosted media center for live TV, a Jellyfin and Plex alternative: M3U and Xtream Codes (IPTV) playlists you are entitled to use, EPG guide, timeshift, DVR, movies and series. Apps for Android, Android TV, Fire TV and LG webOS."
    }
   },
   {
@@ -451,13 +451,13 @@
    "stars": 23,
    "manifest": {
     "id": "com.israeltv.plus",
-    "version": "4.10.2",
+    "version": "4.11.0",
     "title": "ישראל TV פלוס",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.10.2/com.israeltv.plus_4.10.2_all.ipk",
-    "ipkSize": 32435422,
+    "ipkUrl": "https://github.com/dor2500/israel-tv-plus/releases/download/v4.11.0/com.israeltv.plus_4.11.0_all.ipk",
+    "ipkSize": 32440398,
     "ipkHash": {
-     "sha256": "dfff2c27fe656908b2804e871cf09b53ec60dfd15672b9e8452e89029c4fc448"
+     "sha256": "15d27bafb6825add0005905897754c87f7e52896b94ce3ed189bae3b071633cd"
     },
     "sourceUrl": "https://github.com/dor2500/israel-tv-plus",
     "appDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברית"
@@ -517,16 +517,38 @@
    "stars": 20,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.6.0",
+    "version": "0.7.1",
     "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.6.0/io.github.andreswhr.octane.twitch_0.6.0_arm.ipk",
-    "ipkSize": 2365154,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.7.1/io.github.andreswhr.octane.twitch_0.7.1_arm.ipk",
+    "ipkSize": 2377482,
     "ipkHash": {
-     "sha256": "6aaf86695b583bb7368a1832b29202f3557f988dca5bcd6a21836a33fcd8812d"
+     "sha256": "70f004d93490f16ad39ed6a9c50e6b88a4eb0df2972bcca5d08ab87e7fdde76a"
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
+   }
+  },
+  {
+   "id": "io.github.batjeciftci.openxcloud",
+   "title": "OpenXCloud",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.batjeciftci.openxcloud.png",
+   "shortDescription": "Native Xbox Cloud Gaming & Remote Play client for older and modern Smart TVs (LG webOS 3.5+ & Samsung Tizen 5.5+). Zero telemetry, free & op",
+   "github": true,
+   "repo": "github.com/batjeciftci/openxcloud",
+   "stars": 20,
+   "manifest": {
+    "id": "io.github.batjeciftci.openxcloud",
+    "version": "1.0.3",
+    "title": "OpenXCloud",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/batjeciftci/openxcloud/releases/download/v1.0.3/io.github.batjeciftci.openxcloud_1.0.3_arm.ipk",
+    "ipkSize": 4745084,
+    "ipkHash": {
+     "sha256": "1bf9a454babe2f41656bc4097d323bc657f48c46af6612bdb716e91895f122af"
+    },
+    "sourceUrl": "https://github.com/batjeciftci/openxcloud",
+    "appDescription": "Native Xbox Cloud Gaming & Remote Play client for older and modern Smart TVs (LG webOS 3.5+ & Samsung Tizen 5.5+). Zero telemetry, free & open source."
    }
   }
  ]
