@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 775,
+   "stars": 777,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -24,22 +24,44 @@
    }
   },
   {
+   "id": "click.cytv.home",
+   "title": "CYTV Home",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/click.cytv.home.png",
+   "shortDescription": "A clean home screen for LG webOS. No root. No always-on computer. On-TV Home-button helper, a customizable app grid and dock, and a way back",
+   "github": true,
+   "repo": "github.com/Razdva122/clean-your-tv-lg-webos",
+   "stars": 576,
+   "manifest": {
+    "id": "click.cytv.home",
+    "version": "1.29.3",
+    "title": "CYTV Home",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos/releases/download/v1.38.3/click.cytv.home_1.29.3_all.ipk",
+    "ipkSize": 32817820,
+    "ipkHash": {
+     "sha256": "91977143272269ac30419014f60c6d7a48d4e39ec3ce6f7158e0ae723801e528"
+    },
+    "sourceUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos",
+    "appDescription": "A clean home screen for LG webOS. No root. No always-on computer. On-TV Home-button helper, a customizable app grid and dock, and a way back to LG Home."
+   }
+  },
+  {
    "id": "com.tk.awesomewebos",
    "title": "Awesome App Store",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.tk.awesomewebos.png",
    "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
    "github": true,
    "repo": "github.com/tolgakurtuluss/awesome-webos",
-   "stars": 505,
+   "stars": 507,
    "manifest": {
     "id": "com.tk.awesomewebos",
-    "version": "1.2.1",
+    "version": "1.2.4",
     "title": "Awesome App Store",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v1.2.1/com.tk.awesomewebos_1.2.1_all.ipk",
-    "ipkSize": 91854,
+    "ipkUrl": "https://github.com/tolgakurtuluss/awesome-webos/releases/download/tv-app-v1.2.4/com.tk.awesomewebos_1.2.4_all.ipk",
+    "ipkSize": 94318,
     "ipkHash": {
-     "sha256": "4570e4615c34cb7855510788342fa525cac8c390bc0f0e11b449af87afbd7718"
+     "sha256": "5532f6615fe22707471f4cd7c5efa9e46144f8dd5ed364672802cb10b02d9001"
     },
     "sourceUrl": "https://github.com/tolgakurtuluss/awesome-webos",
     "appDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs."
@@ -52,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 359,
+   "stars": 365,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "3.8.8",
+    "version": "3.8.15",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.8.8/apl-tv-lg-webos-4k.ipk",
-    "ipkSize": 5491610,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.8.15/apl-tv-lg-webos-4k.ipk",
+    "ipkSize": 5537704,
     "ipkHash": {
-     "sha256": "105a048b6281fe27711157a5b164acec3a61e314ece7456ca4166d06e012f3eb"
+     "sha256": "b0b06a45648f1cb7cded5940a018a4a1dc8464c59625ba7172338abe0b33d052"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -74,7 +96,7 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 319,
+   "stars": 320,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.150",
@@ -96,16 +118,16 @@
    "shortDescription": "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop brow",
    "github": true,
    "repo": "github.com/getvelvet/velvet",
-   "stars": 201,
+   "stars": 211,
    "manifest": {
     "id": "tv.getvelvet",
-    "version": "0.6.0",
+    "version": "0.8.0",
     "title": "Velvet",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/getvelvet/velvet/releases/download/v0.6.0/velvet-webos.ipk",
-    "ipkSize": 959022,
+    "ipkUrl": "https://github.com/getvelvet/velvet/releases/download/v0.8.0/velvet-webos.ipk",
+    "ipkSize": 987730,
     "ipkHash": {
-     "sha256": "6f70dd087c703fea756e6ae757ce3cf64f2adb62601433863d1e4ee4b5375cb0"
+     "sha256": "711ff57ee94f458ceeac85cca33bb11230b80af5897b473fed1b0c2a1dd0d282"
     },
     "sourceUrl": "https://github.com/getvelvet/velvet",
     "appDescription": "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop browser."
@@ -140,7 +162,7 @@
    "shortDescription": "LG webOS TV launcher: a fast, remote-first home screen with live video wallpapers, widgets, Jellyfin, Moonlight game streaming and Home Assi",
    "github": true,
    "repo": "github.com/funnymataleao/luma-webos-launcher",
-   "stars": 120,
+   "stars": 121,
    "manifest": {
     "id": "com.denisefremov.luma.player",
     "version": "0.0.11",
@@ -184,7 +206,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 117,
+   "stars": 118,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.261",
@@ -206,7 +228,7 @@
    "shortDescription": "A calm Home screen for LG TVs on older webOS, made to sit beside GlassHouse",
    "github": true,
    "repo": "github.com/chiotas/lightkeeper",
-   "stars": 114,
+   "stars": 115,
    "manifest": {
     "id": "io.github.chiotas.lightkeeper",
     "version": "1.1.9",
@@ -382,7 +404,7 @@
    "shortDescription": "Tomorrow’s cinema, for the whole house. A free home cinema app for the whole family, on every screen.",
    "github": true,
    "repo": "github.com/itbelikethatbruh/MKCinema",
-   "stars": 81,
+   "stars": 82,
    "manifest": {
     "id": "com.mkcinema.app",
     "version": "1.1.0",
@@ -404,7 +426,7 @@
    "shortDescription": "YouTube Foxtended: ad-free YouTube for LG webOS TVs (webOS 3 → 26+) with SponsorBlock, Return YouTube Dislike, DeArrow, playback speed and a",
    "github": true,
    "repo": "github.com/foxi69/youtube-webos",
-   "stars": 74,
+   "stars": 76,
    "manifest": {
     "id": "io.github.foxi69.foxtended",
     "version": "1.0.1",
@@ -448,16 +470,16 @@
    "shortDescription": "Native C++17 Xbox Cloud Gaming & Remote Play client for LG webOS 3.5+, Samsung Tizen 5.5+, and Android / Android TV. Zero telemetry, free & ",
    "github": true,
    "repo": "github.com/batjeciftci/openxcloud",
-   "stars": 39,
+   "stars": 42,
    "manifest": {
     "id": "io.github.batjeciftci.openxcloud",
-    "version": "1.6.0",
+    "version": "1.8.0",
     "title": "OpenXCloud",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/batjeciftci/openxcloud/releases/download/v1.6.0/io.github.batjeciftci.openxcloud_1.6.0_arm.ipk",
-    "ipkSize": 4897674,
+    "ipkUrl": "https://github.com/batjeciftci/openxcloud/releases/download/v1.8.0/io.github.batjeciftci.openxcloud_1.8.0_arm.ipk",
+    "ipkSize": 4951412,
     "ipkHash": {
-     "sha256": "34e77540c873fabd05e112db4c47e36aa68f574cdeb30780d8fa87b56063cc54"
+     "sha256": "b16bf711cf79f66b1752ac7599c7d967fa0dc50e14a782bc3d634e79ff4b1eee"
     },
     "sourceUrl": "https://github.com/batjeciftci/openxcloud",
     "appDescription": "Native C++17 Xbox Cloud Gaming & Remote Play client for LG webOS 3.5+, Samsung Tizen 5.5+, and Android / Android TV. Zero telemetry, free & open source."
@@ -561,13 +583,13 @@
    "stars": 20,
    "manifest": {
     "id": "io.github.andreswhr.octane.twitch",
-    "version": "0.8.0",
+    "version": "0.8.1",
     "title": "Octane for Twitch",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.8.0/io.github.andreswhr.octane.twitch_0.8.0_arm.ipk",
-    "ipkSize": 2391360,
+    "ipkUrl": "https://github.com/andreswhr/octane-twitch/releases/download/v0.8.1/io.github.andreswhr.octane.twitch_0.8.1_arm.ipk",
+    "ipkSize": 2390882,
     "ipkHash": {
-     "sha256": "600b06bc61e66d11f244aab11848cf93441593aa1ad91fe5ae5560eff49183cb"
+     "sha256": "7f70c008609450c314d9398b093805dc58bf468fb687e18b3f9800fcddc402ce"
     },
     "sourceUrl": "https://github.com/andreswhr/octane-twitch",
     "appDescription": "Octane for Twitch: native ad-free Twitch client for LG webOS TVs (Rust, SDL2, GLES2)"
