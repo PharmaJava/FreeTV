@@ -8,7 +8,7 @@
    "shortDescription": "Unofficial native Nuvio client for LG webOS 3+, Samsung Tizen 4+, GoogleTV 7+. C/SDL2/GLES2 on LG and on Samsung (native .tpk, Tizen 4.0-9),",
    "github": true,
    "repo": "github.com/iqui27/nuvio-native-legacy",
-   "stars": 781,
+   "stars": 784,
    "manifest": {
     "id": "space.nuvio.native.legacy",
     "version": "2.0.8",
@@ -30,16 +30,16 @@
    "shortDescription": "A clean home screen for LG webOS. No root. No always-on computer. On-TV Home-button helper, a customizable app grid and dock, and a way back",
    "github": true,
    "repo": "github.com/Razdva122/clean-your-tv-lg-webos",
-   "stars": 578,
+   "stars": 583,
    "manifest": {
     "id": "click.cytv.home",
-    "version": "1.29.6",
+    "version": "1.30.0",
     "title": "CYTV Home",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos/releases/download/v1.39.0/click.cytv.home_1.29.6_720p_all.ipk",
-    "ipkSize": 32818062,
+    "ipkUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos/releases/download/v1.40.0/click.cytv.home_1.30.0_720p_all.ipk",
+    "ipkSize": 32821976,
     "ipkHash": {
-     "sha256": "def8b775d5a3dee725625016bd2b2e52bd742387d3d0532ac8936dca7339dc17"
+     "sha256": "f0fb0917cc586767cda1f4e61385e86a9f1ff6ab02a6f99adbe5ea9a02c15360"
     },
     "sourceUrl": "https://github.com/Razdva122/clean-your-tv-lg-webos",
     "appDescription": "A clean home screen for LG webOS. No root. No always-on computer. On-TV Home-button helper, a customizable app grid and dock, and a way back to LG Home."
@@ -52,7 +52,7 @@
    "shortDescription": "A curated list of apps, launchers, tv utilities, management tools, guides, and resources for webOS TVs.",
    "github": true,
    "repo": "github.com/tolgakurtuluss/awesome-webos",
-   "stars": 509,
+   "stars": 512,
    "manifest": {
     "id": "com.tk.awesomewebos",
     "version": "1.2.4",
@@ -74,16 +74,16 @@
    "shortDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV,",
    "github": true,
    "repo": "github.com/Knikt/APL-TV",
-   "stars": 371,
+   "stars": 372,
    "manifest": {
     "id": "com.knikt.apltv",
-    "version": "3.9.4",
+    "version": "3.9.8",
     "title": "APL TV",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.9.4/apl-tv-lg-webos-4k.ipk",
-    "ipkSize": 5582218,
+    "ipkUrl": "https://github.com/Knikt/APL-TV/releases/download/v3.9.8/apl-tv-lg-webos-4k.ipk",
+    "ipkSize": 5680694,
     "ipkHash": {
-     "sha256": "effd8674a23dbc0d5c796df222036da0763d8cd2dd44b06e951661b9c2abb3a5"
+     "sha256": "a0730742f2e71995a053a009a8de03719717e327f975dbb5ff4f699b758e3444"
     },
     "sourceUrl": "https://github.com/Knikt/APL-TV",
     "appDescription": "An Apple TV style player for your own playlists (M3U, Xtream, Stalker), Plex, Jellyfin, Emby and Stremio addons. On Samsung, LG, Android TV, Fire TV, iPhone, iPad, Android, Windows, Mac, Linux and Steam Deck."
@@ -96,16 +96,16 @@
    "shortDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV",
    "github": true,
    "repo": "github.com/yorulmazsinan/couchsubs",
-   "stars": 320,
+   "stars": 321,
    "manifest": {
     "id": "com.couchsubs.tv",
     "version": "0.9.150",
     "title": "CouchSubs",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.136/com.couchsubs.tv_0.9.150_all.ipk",
-    "ipkSize": 237288,
+    "ipkUrl": "https://github.com/yorulmazsinan/couchsubs/releases/download/v0.1.0-beta.137/com.couchsubs.tv_0.9.150_all.ipk",
+    "ipkSize": 237284,
     "ipkHash": {
-     "sha256": "63dfa6e2b899d7761adbae65aeaa96014a2fabf13599c64d28fffbb874d59407"
+     "sha256": "1f097b776b899061930661990d2461c36637d4430c5f8ac52c477b6fa89288fc"
     },
     "sourceUrl": "https://github.com/yorulmazsinan/couchsubs",
     "appDescription": "PS5 oyun altyazılarını anlık Türkçeye çevirip TV'de oyunun üstünde gösterir / Real-time translated PS5 subtitles on your TV"
@@ -118,7 +118,7 @@
    "shortDescription": "Free, self-hosted 4K HDR home cinema for all your screens — Android TV, Google TV, Fire TV, LG webOS (preview), and any phone or laptop brow",
    "github": true,
    "repo": "github.com/getvelvet/velvet",
-   "stars": 218,
+   "stars": 221,
    "manifest": {
     "id": "tv.getvelvet",
     "version": "0.8.0",
@@ -206,7 +206,7 @@
    "shortDescription": "Run Android apps on LG webOS TVs without root. Each APK becomes its own webOS app, with hardware video, D-pad focus and the TV's own web eng",
    "github": true,
    "repo": "github.com/sarahahzub/WebOS-ATL",
-   "stars": 119,
+   "stars": 118,
    "manifest": {
     "id": "io.github.sarahahzub.webosatl",
     "version": "0.2.261",
@@ -244,6 +244,28 @@
    }
   },
   {
+   "id": "io.github.betterstremio.origin",
+   "title": "Origin",
+   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.betterstremio.origin.png",
+   "shortDescription": "Fast, native app for Stremio and Nuvio, with personal recommendations. For LG webOS, Android TV, Windows, Mac and more.",
+   "github": true,
+   "repo": "github.com/betterstremio/origin",
+   "stars": 106,
+   "manifest": {
+    "id": "io.github.betterstremio.origin",
+    "version": "3.3.19",
+    "title": "Origin",
+    "rootRequired": false,
+    "ipkUrl": "https://github.com/betterstremio/origin/releases/download/v3.3.19/io.github.betterstremio.origin_3.3.19_arm.ipk",
+    "ipkSize": 7611602,
+    "ipkHash": {
+     "sha256": "5abf7b37cc784e36d4dc86cb7ebe9b0e3e54dd2183d7ecfd4a3d0d40f140a251"
+    },
+    "sourceUrl": "https://github.com/betterstremio/origin",
+    "appDescription": "Fast, native app for Stremio and Nuvio, with personal recommendations. For LG webOS, Android TV, Windows, Mac and more."
+   }
+  },
+  {
    "id": "com.mbs.communityhome",
    "title": "Lg Tv Ha Home Launcher",
    "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/com.mbs.communityhome.png",
@@ -263,28 +285,6 @@
     },
     "sourceUrl": "https://github.com/mbsintegrations/LG-TV-HA-Home-Launcher",
     "appDescription": "Configurable Home Assistant home launcher for LG webOS TVs, with a local setup wizard and optional no-root Home-button helper."
-   }
-  },
-  {
-   "id": "io.github.betterstremio.origin",
-   "title": "Origin",
-   "iconUri": "https://raw.githubusercontent.com/PharmaJava/FreeTV/main/webos/catalog-icons/io.github.betterstremio.origin.png",
-   "shortDescription": "Fast, native app for Stremio and Nuvio, with personal recommendations. For LG webOS, Android TV, Windows, Mac and more.",
-   "github": true,
-   "repo": "github.com/betterstremio/origin",
-   "stars": 101,
-   "manifest": {
-    "id": "io.github.betterstremio.origin",
-    "version": "3.3.18",
-    "title": "Origin",
-    "rootRequired": false,
-    "ipkUrl": "https://github.com/betterstremio/origin/releases/download/v3.3.18/io.github.betterstremio.origin_3.3.18_arm.ipk",
-    "ipkSize": 7422872,
-    "ipkHash": {
-     "sha256": "b3c04bba70e867a501066c0da4b16f4c61036eea2e8c92a7a06d28c1fe890207"
-    },
-    "sourceUrl": "https://github.com/betterstremio/origin",
-    "appDescription": "Fast, native app for Stremio and Nuvio, with personal recommendations. For LG webOS, Android TV, Windows, Mac and more."
    }
   },
   {
@@ -492,16 +492,16 @@
    "shortDescription": "Native C++17 Xbox Cloud Gaming & Remote Play client for LG webOS 3.5+, Samsung Tizen 5.5+, and Android / Android TV. Zero telemetry, free & ",
    "github": true,
    "repo": "github.com/batjeciftci/openxcloud",
-   "stars": 47,
+   "stars": 51,
    "manifest": {
     "id": "io.github.batjeciftci.openxcloud",
-    "version": "1.11.1",
+    "version": "1.12.0",
     "title": "OpenXCloud",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/batjeciftci/openxcloud/releases/download/v1.11.1/io.github.batjeciftci.openxcloud_1.11.1_arm.ipk",
-    "ipkSize": 4934898,
+    "ipkUrl": "https://github.com/batjeciftci/openxcloud/releases/download/v1.12.0/io.github.batjeciftci.openxcloud_1.12.0_arm.ipk",
+    "ipkSize": 4959386,
     "ipkHash": {
-     "sha256": "658d45615a9d85a796e15b52c4491a793cc6b17982bf97ec5eda56c856b84fd2"
+     "sha256": "752462c703b526854083974c12ac6ee1881d370651334eb4612c286d4b57f094"
     },
     "sourceUrl": "https://github.com/batjeciftci/openxcloud",
     "appDescription": "Native C++17 Xbox Cloud Gaming & Remote Play client for LG webOS 3.5+, Samsung Tizen 5.5+, and Android / Android TV. Zero telemetry, free & open source."
@@ -514,7 +514,7 @@
    "shortDescription": "ישראל TV+ – ערוצי טלוויזיה ורדיו ישראליים בשידור חי ללוח LG/סמסונג/Android TV, אנדרואיד, Windows, Mac/Linux, דפדפן ו-Stremio, עם דיבוב לעברי",
    "github": true,
    "repo": "github.com/dor2500/israel-tv-plus",
-   "stars": 24,
+   "stars": 25,
    "manifest": {
     "id": "com.israeltv.plus",
     "version": "4.11.0",
@@ -583,13 +583,13 @@
    "stars": 21,
    "manifest": {
     "id": "io.github.theogal.homehelper.settings",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "title": "Home Helper Settings",
     "rootRequired": false,
-    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.3/io.github.theogal.homehelper.settings_1.2.3_all.ipk",
+    "ipkUrl": "https://github.com/TheoGal/lg-homehelper/releases/download/v1.2.4/io.github.theogal.homehelper.settings_1.2.4_all.ipk",
     "ipkSize": 111156,
     "ipkHash": {
-     "sha256": "e68a0b6da9ad98729e3354ca1d6812af3c4af26c1c101f157740a6f45bcf10cb"
+     "sha256": "8963b77c4dd8e7ffd71be9eb7c129618c06d681301406b29710704c31402484f"
     },
     "sourceUrl": "https://github.com/TheoGal/lg-homehelper",
     "appDescription": "Make the LG webOS remote's Home button open an app of your choice, without root"
